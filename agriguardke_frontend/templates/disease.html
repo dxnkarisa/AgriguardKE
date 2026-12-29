@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}Diseases and pests | AgriGuard-KE{% endblock %}
+
+{% block content %}
+    <p class="eyebrow">Crop health watch</p>
+    <h1>Diseases and pests</h1>
+
+    <p class="lead">
+        Leave rain and temperature as filled to use what is usual for your county.
+    </p>
+
+    <div class="split">
+        <form method="post" class="box form-card">
+            <div class="form-card-heading">
+                <span class="step-number">01</span>
+                <p>Describe the crop conditions</p>
+            </div>
+            <label for="county">County</label>
+            <select class="form-select" id="county" name="county" required>
+                <option value="">Choose county</option>
+
+                {% for o in counties %}
+                    <option {% if form and form.get('county') == o %}selected{% endif %}>
+                        {{ o }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label for="crop">Crop</label>
+            <select class="form-select" id="crop" name="crop" required>
+                <option value="">Choose crop</option>
+
+                {% for o in crops %}
+                    <option {% if form and form.get('crop') == o %}selected{% endif %}>
+                        {{ o }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label for="season">Season</label>
+            <select class="form-select" id="season" name="season" required>
+                <option value="">Choose season</option>
+
+                {% for o in seasons %}
+                    <option {% if form and form.get('season') == o %}selected{% endif %}>
+                        {{ o }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label for="rain_mm">Expected season rainfall (mm)</label>
+            <input
+                class="form-control"
+                type="number"
+                step="any"
+                id="rain_mm"
+                name="rain_mm"
+                value="{{ form.get('rain_mm', '') if form else '' }}"
+            >
+
+            <label for="temp_c">Mean temperature (°C)</label>
+            <input
+                class="form-control"
+                type="number"
+                step="any"
+                id="temp_c"
+                name="temp_c"
+                value="{{ form.get('temp_c', '') if form else '' }}"
+            >
+
+            <button class="btn btn-go">Check risks <span aria-hidden="true">↗</span></button>
+        </form>
+
+        <section aria-live="polite">
+            {% if result %}
+                <div class="result">
+                    <p>For {{ result.rain }} mm and {{ result.temp }} °C.</p>
+
+                    {% for i in result['items'] %}
+                        <div class="row-item">
+                            <div>
+                                <h2>{{ i.disease }}</h2>
+                                {{ i.advice }}
+                            </div>
+
+                            <span class="tag {{ 'high' if i.level == 'Higher concern' }}">
+                                {{ i.level }}
+                            </span>
+                        </div>
+                    {% else %}
+                        <p>
+                            Nothing is listed for this crop and county.
+                            That does not mean there is no risk.
+                        </p>
+                    {% endfor %}
+
+                    <p>These are rules, not a diagnosis.</p>
+                </div>
+            {% else %}
+                <p class="box">Choose a county, crop and season.</p>
+            {% endif %}
+        </section>
+    </div>
+{% endblock %}

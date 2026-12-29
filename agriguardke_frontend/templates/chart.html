@@ -1,0 +1,18 @@
+<div class="chart" role="img" aria-label="Average monthly rainfall">
+    {% for m in chart %}
+        <div title="{{ m.month }}: {{ m.mm }} mm">
+            <small>{{ m.mm }}</small>
+
+            <i
+                class="{{ 'wet' if m.wet }}"
+                {{ 'style="height:' ~ m.height ~ '%"' }}
+            ></i>
+
+            <small>{{ m.month }}</small>
+        </div>
+    {% endfor %}
+</div>
+
+<p class="note">
+    Average millimetres per month, from daily records. Blue bars are the rain seasons.
+</p>

@@ -1,416 +1,97 @@
-
+{% set form = submitted %}
 {% extends 'base.html' %}
 
-{% block title %}
-    Yield prediction | AgriGuard-KE
-{% endblock %}
+{% block title %}Estimate crop yield | AgriGuard-KE{% endblock %}
 
 {% block content %}
+    <p class="eyebrow">Yield estimate</p>
+    <h1>Estimate crop yield</h1>
 
-    <div class="container py-5">
+    <p class="lead">Pick a county, crop and season. Typical rain and temperature fill in, and you can change them.</p>
 
-        <!-- Page Heading -->
-        <div class="mb-4">
-
-            <span class="eyebrow">
-                PREDICTION SERVICE 01
-            </span>
-
-            <h1 class="page-title">
-                Crop yield estimation
-            </h1>
-
-            <p class="text-muted">
-                Enter the expected conditions for the selected county
-                and growing season.
-            </p>
-
-        </div>
-
-        <div class="row g-4">
-
-            <!-- Yield Prediction Form -->
-            <div class="col-lg-7">
-
-                <div class="content-card">
-
-                    <form method="post" id="yieldForm" novalidate>
-
-                        <div class="row g-3">
-
-                            <!-- County -->
-                            <div class="col-md-6">
-
-                                <label for="county" class="form-label">
-                                    County
-                                    <span class="required">*</span>
-                                </label>
-
-                                <select
-                                    class="form-select"
-                                    id="county"
-                                    name="county"
-                                    required
-                                >
-
-                                    <option value="">
-                                        Choose county
-                                    </option>
-
-                                    {% for county in counties %}
-
-                                        <option
-                                            value="{{ county }}"
-                                            {% if submitted and submitted.county == county %}selected{% endif %}
-                                        >
-                                            {{ county }}
-                                        </option>
-
-                                    {% endfor %}
-
-                                </select>
-
-                                <div class="invalid-feedback">
-                                    Please select a county.
-                                </div>
-
-                            </div>
-
-                            <!-- Crop -->
-                            <div class="col-md-6">
-
-                                <label for="crop" class="form-label">
-                                    Crop
-                                    <span class="required">*</span>
-                                </label>
-
-                                <select
-                                    class="form-select"
-                                    id="crop"
-                                    name="crop"
-                                    required
-                                >
-
-                                    <option value="">
-                                        Choose crop
-                                    </option>
-
-                                    {% for crop in ['Maize', 'Beans (mixed)', 'Potato'] %}
-
-                                        <option
-                                            value="{{ crop }}"
-                                            {% if submitted and submitted.crop == crop %}selected{% endif %}
-                                        >
-                                            {{ crop }}
-                                        </option>
-
-                                    {% endfor %}
-
-                                </select>
-
-                                <div class="invalid-feedback">
-                                    Please select a crop.
-                                </div>
-
-                            </div>
-
-                            <!-- Season -->
-                            <div class="col-md-6">
-
-                                <label for="season" class="form-label">
-                                    Season
-                                    <span class="required">*</span>
-                                </label>
-
-                                <select
-                                    class="form-select"
-                                    id="season"
-                                    name="season"
-                                    required
-                                >
-
-                                    <option value="">
-                                        Choose season
-                                    </option>
-
-                                    {% for season in ['Long', 'Short', 'Annual'] %}
-
-                                        <option
-                                            value="{{ season }}"
-                                            {% if submitted and submitted.season == season %}selected{% endif %}
-                                        >
-                                            {{ season }}
-                                        </option>
-
-                                    {% endfor %}
-
-                                </select>
-
-                                <div class="invalid-feedback">
-                                    Please select a season.
-                                </div>
-
-                            </div>
-
-                            <!-- Expected Season Rainfall -->
-                            <div class="col-md-6">
-
-                                <label for="season_rain_mm" class="form-label">
-                                    Expected season rainfall (mm)
-                                    <span class="required">*</span>
-                                </label>
-
-                                <input
-                                    class="form-control"
-                                    type="number"
-                                    id="season_rain_mm"
-                                    name="season_rain_mm"
-                                    min="0"
-                                    max="5000"
-                                    step="0.1"
-                                    placeholder="e.g. 620"
-                                    value="{{ submitted.season_rain_mm if submitted else '' }}"
-                                    required
-                                >
-
-                                <div class="form-text">
-                                    Total expected rainfall for the selected season.
-                                </div>
-
-                                <div class="invalid-feedback">
-                                    Enter rainfall from 0 to 5,000 mm.
-                                </div>
-
-                            </div>
-
-                            <!-- Mean Temperature -->
-                            <div class="col-md-6">
-
-                                <label for="mean_temp_c" class="form-label">
-                                    Mean temperature (°C)
-                                    <span class="required">*</span>
-                                </label>
-
-                                <input
-                                    class="form-control"
-                                    type="number"
-                                    id="mean_temp_c"
-                                    name="mean_temp_c"
-                                    min="-5"
-                                    max="55"
-                                    step="0.1"
-                                    placeholder="e.g. 23.5"
-                                    value="{{ submitted.mean_temp_c if submitted else '' }}"
-                                    required
-                                >
-
-                                <div class="invalid-feedback">
-                                    Enter a temperature from -5 to 55 °C.
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                        <!-- Automatically Retrieved County Information -->
-                        <div class="form-note mt-4">
-
-                            <strong>
-                                County-derived information
-                            </strong>
-
-                            <p class="mb-0">
-                                Agro-ecological zone, dominant FAO soil
-                                and typical soil pH are looked up automatically.
-                                You do not need to enter them.
-                            </p>
-
-                        </div>
-
-                        <!-- Submit Button -->
-                        <button
-                            class="btn btn-agri btn-lg mt-4"
-                            type="submit"
-                        >
-                            Estimate crop yield
-                        </button>
-
-                    </form>
-
-                </div>
-
+    <div class="split">
+        <form method="post" class="box form-card">
+            <div class="form-card-heading">
+                <span class="step-number">01</span>
+                <p>Set the growing context</p>
             </div>
+            <label for="county">County</label>
+            <select class="form-select" id="county" name="county" required>
+                <option value="">Choose county</option>
+                {% for o in counties %}
+                    <option {% if form and form.get('county') == o %}selected{% endif %}>
+                        {{ o }}
+                    </option>
+                {% endfor %}
+            </select>
 
-            <!-- Prediction Results -->
-            <div class="col-lg-5">
+            <label for="crop">Crop</label>
+            <select class="form-select" id="crop" name="crop" required>
+                <option value="">Choose crop</option>
+                {% for o in ['Maize', 'Beans (mixed)', 'Potato'] %}
+                    <option {% if form and form.get('crop') == o %}selected{% endif %}>
+                        {{ o }}
+                    </option>
+                {% endfor %}
+            </select>
 
-                {% if result %}
+            <label for="season">Season</label>
+            <select class="form-select" id="season" name="season" required>
+                <option value="">Choose season</option>
+                {% for o in ['Long', 'Short', 'Annual'] %}
+                    <option {% if form and form.get('season') == o %}selected{% endif %}>
+                        {{ o }}
+                    </option>
+                {% endfor %}
+            </select>
 
-                    <div class="result-card">
+            <label for="season_rain_mm">Expected season rainfall (mm)</label>
+            <input
+                class="form-control"
+                type="number"
+                step="any"
+                id="season_rain_mm"
+                name="season_rain_mm"
+                value="{{ form.get('season_rain_mm', '') if form else '' }}"
+            >
 
-                        <!-- Result Heading and Status -->
-                        <div class="d-flex justify-content-between align-items-center">
+            <label for="mean_temp_c">Mean temperature (°C)</label>
+            <input
+                class="form-control"
+                type="number"
+                step="any"
+                id="mean_temp_c"
+                name="mean_temp_c"
+                value="{{ form.get('mean_temp_c', '') if form else '' }}"
+            >
 
-                            <h2>
-                                Yield result
-                            </h2>
+            <button class="btn btn-go">Estimate yield <span aria-hidden="true">↗</span></button>
+        </form>
 
-                            {% if result.status == 'placeholder' %}
-
-                                <span class="status-pill pending">
-                                    Placeholder
-                                </span>
-
-                            {% else %}
-
-                                <span class="status-pill ready">
-                                    Model output
-                                </span>
-
-                            {% endif %}
-
-                        </div>
-
-                        <!-- Placeholder Result -->
-                        {% if result.status == 'placeholder' %}
-
-                            <div class="placeholder-number">
-                                —
-                                <small>t/ha</small>
-                            </div>
-
-                            <div class="alert alert-warning mb-3">
-
-                                <strong>
-                                    Not a real prediction.
-                                </strong>
-
-                                {{ result.message }}
-
-                            </div>
-
-                        <!-- Actual Model Result -->
-                        {% else %}
-
-                            <div class="yield-number">
-                                {{ result.yield_t_ha }}
-                                <small>t/ha</small>
-                            </div>
-
-                            <p class="text-muted">
-                                Predicted yield from the Random Forest model.
-                            </p>
-
-                        {% endif %}
-
-                        <hr>
-
-                        <!-- County Context -->
-                        <h3>
-                            County context used
-                        </h3>
-
-                        <dl class="context-list">
-
-                            <dt>
-                                Agro-ecological zone
-                            </dt>
-
-                            <dd>
-                                {{ result.agro_ecological_zone }}
-                            </dd>
-
-                            <dt>
-                                Dominant FAO soil
-                            </dt>
-
-                            <dd>
-                                {{ result.dominant_fao_soil }}
-                            </dd>
-
-                            <dt>
-                                Typical soil pH
-                            </dt>
-
-                            <dd>
-                                {{ result.typical_ph }}
-                            </dd>
-
-                        </dl>
-
-                    </div>
-
-                {% else %}
-
-                    <!-- Initial Empty Result State -->
-                    <div class="result-card result-empty">
-
-                        <div class="empty-icon">
-                            ↗
-                        </div>
-
-                        <h2>
-                            Your yield result will appear here
-                        </h2>
-
+        <section aria-live="polite">
+            {% if result %}
+                <div class="result">
+                    {% if result.status == 'model' %}
+                        <p class="figure">{{ result.yield_t_ha }} t/ha</p>
                         <p>
-                            Complete the form and submit it to retrieve
-                            the county context and check model availability.
+                            Estimated {{ submitted.crop }} yield for {{ submitted.county }}.
                         </p>
+                    {% else %}
+                        <p>{{ result.message }}</p>
+                    {% endif %}
 
-                        <div class="mini-status">
-                            <span></span>
-                            Yield model integration
-                        </div>
-
-                    </div>
-
-                {% endif %}
-
-                <!-- Other Advisory Services -->
-                <div class="module-mini mt-3">
-
-                    <strong>
-                        Other advisory services
-                    </strong>
-
-                    <a href="{{ url_for('rainfall_drought') }}">
-                        Rainfall &amp; drought
-                        <span>Coming next</span>
-                    </a>
-
-                    <a href="{{ url_for('disease_risk') }}">
-                        Disease risk
-                        <span>Coming next</span>
-                    </a>
-
+                    <p>
+                        Soil: {{ result.dominant_fao_soil }}, pH {{ result.typical_ph }}<br>
+                        Zone: {{ result.agro_ecological_zone }}
+                    </p>
                 </div>
-
-            </div>
-
-        </div>
-
+            {% else %}
+                <div class="empty-state">
+                    <p class="card-label">Your result will appear here</p>
+                    <h2>Ready when you are.</h2>
+                    <p>Submit the form to see the estimate and the county context used behind it.</p>
+                </div>
+            {% endif %}
+        </section>
     </div>
-
-{% endblock %}
-
-<!-- Form Validation JavaScript -->
-{% block scripts %}
-
-    <script>
-        document.getElementById('yieldForm').addEventListener(
-            'submit',
-            function (e) {
-
-                if (!this.checkValidity()) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                }
-
-                this.classList.add('was-validated');
-
-            }
-        );
-    </script>
-
 {% endblock %}

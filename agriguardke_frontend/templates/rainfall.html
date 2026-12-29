@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block title %}Typical rainfall | AgriGuard-KE{% endblock %}
+
+{% block content %}
+    <p class="eyebrow">Rainfall signal</p>
+    <h1>Seasonal rainfall estimate</h1>
+
+    <p class="lead">
+        An exploratory estimate from the trained rainfall model for the season
+        following the latest year in the climate data.
+    </p>
+
+    <div class="split">
+        <form method="post" class="box form-card">
+            <div class="form-card-heading">
+                <span class="step-number">01</span>
+                <p>Choose a county and season</p>
+            </div>
+            <label for="county">County</label>
+            <select class="form-select" id="county" name="county" required>
+                <option value="">Choose county</option>
+
+                {% for o in counties %}
+                    <option {% if form and form.get('county') == o %}selected{% endif %}>
+                        {{ o }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label for="season">Season</label>
+            <select class="form-select" id="season" name="season" required>
+                <option value="">Choose season</option>
+
+                {% for o in seasons %}
+                    <option {% if form and form.get('season') == o %}selected{% endif %}>
+                        {{ o }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <button class="btn btn-go">Show rainfall <span aria-hidden="true">↗</span></button>
+        </form>
+
+        <section aria-live="polite">
+            {% if result %}
+                <div class="result">
+                    <p>
+                        Model estimate for {{ form.county }}, {{ form.season|lower }}
+                        rains in {{ result.year }}:
+                    </p>
+
+                    <p class="figure">{{ result.rain }} mm</p>
+
+                    <p>
+                        Recent historical average: {{ result.average }} mm.
+                        Drought-signal threshold: {{ result.threshold }} mm.
+                    </p>
+
+                    <p>
+                        Model signal:
+                        <span class="tag {{ 'high' if result.drought }}">
+                            {{ 'Below the drought threshold' if result.drought else 'At or above the drought threshold' }}
+                        </span>
+                    </p>
+
+                    <p class="note">
+                        Uses climate records through {{ result.history_end }} and assumes
+                        normal pre-season temperature and humidity. This is an exploratory
+                        model estimate, not an official forecast or drought warning.
+                    </p>
+                </div>
+            {% else %}
+                <p class="box">Choose a county and season.</p>
+            {% endif %}
+        </section>
+    </div>
+
+    <div class="year" role="img" aria-label="Long rains March to May, short rains October to December">
+        {% for m in 'JFMAMJJASOND' %}
+            <span {% if loop.index in [3, 4, 5, 10, 11, 12] %}class="wet"{% endif %}>
+                {{ m }}
+            </span>
+        {% endfor %}
+    </div>
+
+    <p>Long rains run March to May. Short rains run October to December.</p>
+{% endblock %}

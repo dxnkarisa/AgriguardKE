@@ -1,20 +1,62 @@
+import hmac
+import os
+import secrets
+import sys
 from pathlib import Path
 
 import joblib
 import pandas as pd
 from flask import Flask, flash, redirect, render_template, request, url_for
 
-ROOT = Path(__file__).resolve().parent
-REFERENCE_FILE = ROOT / "data" / "reference" / "county_soil_aez.csv"
-MODEL_FILE = ROOT / "models" / "yield_model.pkl"
+FRONTEND_DIR = Path(__file__).resolve().parent
+if str(FRONTEND_DIR) not in sys.path:
+    sys.path.insert(0, str(FRONTEND_DIR))
 
-# These names and their order must remain aligned with train_yield.py.
+PYTHON_SCRIPTS_DIR = FRONTEND_DIR.parent / "scripts" / "python"
+if str(PYTHON_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(PYTHON_SCRIPTS_DIR))
+
+from disease_advice import assess as assess_disease_risk  # noqa: E402
+from residual_yields import ResidualYieldPipeline  # noqa: E402,F401
+
+ROOT = FRONTEND_DIR.parent
+REFERENCE_FILE = ROOT / "data" / "reference" / "county_soil_aez.csv"
+CLIMATE_FILE = ROOT / "data" / "processed" / "county_climate_yearly.csv"
+MODEL_FILE = ROOT / "models" / "yield_model.pkl"
+RAINFALL_MODEL_FILE = ROOT / "models" / "rainfall_model.pkl"
+
+# Form-facing columns passed to ResidualYieldPipeline.predict().
 TEXT_FEATURES = ["county", "crop", "season", "agro_ecological_zone", "dominant_fao_soil"]
 NUMERIC_FEATURES = ["season_rain_mm", "mean_temp_c", "typical_ph"]
 MODEL_FEATURES = TEXT_FEATURES + NUMERIC_FEATURES
+DISEASE_CROPS = ["Maize", "Beans (mixed)", "Potato"]
+DISEASE_SEASONS = ["Long", "Short", "Annual"]
+RAINFALL_SEASONS = {"Long": "long_rain_mm", "Short": "short_rain_mm"}
 
 app = Flask(__name__)
-app.secret_key = "replace-this-with-a-secure-secret-before-deployment"
+app.secret_key = os.environ.get("FLASK_SECRET_KEY") or secrets.token_hex(32)
+ACCESS_USERNAME = os.environ.get("AGRIGUARD_ACCESS_USERNAME")
+ACCESS_PASSWORD = os.environ.get("AGRIGUARD_ACCESS_PASSWORD")
+if (ACCESS_USERNAME is None) != (ACCESS_PASSWORD is None):
+    raise RuntimeError("Set both AGRIGUARD_ACCESS_USERNAME and AGRIGUARD_ACCESS_PASSWORD.")
+
+
+@app.before_request
+def require_tunnel_authentication():
+    if ACCESS_USERNAME is None or ACCESS_PASSWORD is None:
+        return None
+
+    credentials = request.authorization
+    if (
+        credentials is not None
+        and hmac.compare_digest(credentials.username or "", ACCESS_USERNAME)
+        and hmac.compare_digest(credentials.password or "", ACCESS_PASSWORD)
+    ):
+        return None
+
+    response = app.response_class("Authentication required", status=401)
+    response.headers["WWW-Authenticate"] = 'Basic realm="AgriguardKE demo"'
+    return response
 
 
 def load_county_reference():
@@ -36,6 +78,111 @@ def get_yield_model():
     if not MODEL_FILE.exists():
         return None
     return joblib.load(MODEL_FILE)
+
+
+def load_disease_defaults():
+    if not CLIMATE_FILE.exists():
+        raise FileNotFoundError(f"County climate data not found: {CLIMATE_FILE}")
+
+    climate = pd.read_csv(CLIMATE_FILE)
+    rain_columns = {
+        "Long": "long_rain_mm",
+        "Short": "short_rain_mm",
+        "Annual": "annual_rain_mm",
+    }
+    required = {"county", "mean_temp_c", *rain_columns.values()}
+    missing = required.difference(climate.columns)
+    if missing:
+        raise ValueError(
+            "county_climate_yearly.csv is missing required columns: "
+            + ", ".join(sorted(missing))
+        )
+
+    climate["county"] = climate["county"].astype(str).str.strip()
+    averages = climate.groupby("county")[["mean_temp_c", *rain_columns.values()]].mean()
+    return {
+        county: {
+            **{
+                season: (
+                    None if pd.isna(row[column]) else float(row[column])
+                )
+                for season, column in rain_columns.items()
+            },
+            "temp": None if pd.isna(row["mean_temp_c"]) else float(row["mean_temp_c"]),
+        }
+        for county, row in averages.iterrows()
+    }
+
+
+def predict_rainfall(county, season):
+    if not RAINFALL_MODEL_FILE.exists():
+        raise FileNotFoundError(f"Rainfall model not found: {RAINFALL_MODEL_FILE}")
+
+    bundle = joblib.load(RAINFALL_MODEL_FILE)
+    if not isinstance(bundle, dict):
+        raise ValueError("rainfall_model.pkl does not contain a valid model bundle.")
+
+    models = bundle.get("models")
+    features = bundle.get("features")
+    drought_ratio = bundle.get("drought_ratio")
+    model = models.get(season) if isinstance(models, dict) else None
+    if model is None or not isinstance(features, list):
+        raise ValueError(f"Rainfall model is missing the {season} season model or feature list.")
+    if not 0 < drought_ratio <= 1:
+        raise ValueError("Rainfall model has an invalid drought threshold.")
+
+    if not CLIMATE_FILE.exists():
+        raise FileNotFoundError(f"County climate data not found: {CLIMATE_FILE}")
+
+    column = RAINFALL_SEASONS[season]
+    climate = pd.read_csv(CLIMATE_FILE)
+    required = {"county", "year", column}
+    missing = required.difference(climate.columns)
+    if missing:
+        raise ValueError(
+            "county_climate_yearly.csv is missing required columns: "
+            + ", ".join(sorted(missing))
+        )
+
+    climate["county"] = climate["county"].astype(str).str.strip()
+    history = climate.loc[climate["county"] == county, ["year", column]].copy()
+    history["year"] = pd.to_numeric(history["year"], errors="raise")
+    history[column] = pd.to_numeric(history[column], errors="raise")
+    history = history.dropna().sort_values("year")
+    if len(history) < 5:
+        raise ValueError(f"At least five years of rainfall history are required for {county}.")
+
+    rainfall = history[column]
+    usual = float(rainfall.mean())
+    if usual <= 0:
+        raise ValueError(f"No valid rainfall average for {county} in the {season} season.")
+
+    values = {
+        "last_year": float(rainfall.iloc[-1]),
+        "mean_5y": float(rainfall.tail(5).mean()),
+        "long_run_mean": usual,
+        "temp_anomaly": 0.0,
+        "humidity_anomaly": 0.0,
+    }
+    missing_features = set(features).difference(values)
+    if missing_features:
+        raise ValueError(
+            "Rainfall model has unsupported features: " + ", ".join(sorted(missing_features))
+        )
+
+    prediction = float(model.predict(pd.DataFrame([values], columns=features))[0])
+    if not pd.notna(prediction) or prediction < 0:
+        raise ValueError("Rainfall model returned an invalid negative or non-finite estimate.")
+
+    threshold = usual * float(drought_ratio)
+    return {
+        "rain": round(prediction, 1),
+        "average": round(usual, 1),
+        "threshold": round(threshold, 1),
+        "drought": prediction < threshold,
+        "year": int(history["year"].iloc[-1]) + 1,
+        "history_end": int(history["year"].iloc[-1]),
+    }
 
 
 @app.route("/")
@@ -135,15 +282,116 @@ def yield_prediction():
     return render_template("yield_prediction.html", counties=counties, result=result, submitted=submitted)
 
 
-@app.route("/rainfall-drought")
+@app.route("/rainfall-drought", methods=["GET", "POST"])
 def rainfall_drought():
-    return render_template("module_placeholder.html", page_title="Rainfall & drought outlook", module_name="Rainfall and drought", description="Seasonal rainfall outlook and drought-risk classification will appear here when the rainfall model is trained and integrated.")
+    try:
+        counties = load_county_reference()["county"].tolist()
+    except (FileNotFoundError, ValueError, pd.errors.ParserError) as exc:
+        counties = []
+        flash(f"County reference data could not be loaded: {exc}", "danger")
+
+    seasons = list(RAINFALL_SEASONS)
+    form = None
+    result = None
+    if request.method == "POST":
+        form = {
+            "county": request.form.get("county", "").strip(),
+            "season": request.form.get("season", "").strip(),
+        }
+        errors = []
+        if form["county"] not in counties:
+            errors.append("Select a county available in the county reference dataset.")
+        if form["season"] not in seasons:
+            errors.append("Select Long or Short rains.")
+
+        if errors:
+            for error in errors:
+                flash(error, "danger")
+        else:
+            try:
+                result = predict_rainfall(form["county"], form["season"])
+            except (FileNotFoundError, ValueError, pd.errors.ParserError) as exc:
+                flash(f"Rainfall estimate could not be calculated: {exc}", "danger")
+
+    return render_template(
+        "rainfall.html",
+        counties=counties,
+        seasons=seasons,
+        form=form,
+        result=result,
+    )
 
 
-@app.route("/disease-risk")
+@app.route("/disease-risk", methods=["GET", "POST"])
 def disease_risk():
-    return render_template("module_placeholder.html", page_title="Crop disease risk", module_name="Disease risk", description="Crop disease-risk level, probability and county/crop disease context will appear here when the classifier is trained and integrated.")
+    try:
+        counties = load_county_reference()["county"].tolist()
+        defaults = load_disease_defaults()
+    except (FileNotFoundError, ValueError, pd.errors.ParserError) as exc:
+        counties = []
+        defaults = {}
+        flash(f"Disease risk inputs could not be loaded: {exc}", "danger")
+
+    form = None
+    result = None
+    if request.method == "POST":
+        form = {
+            "county": request.form.get("county", "").strip(),
+            "crop": request.form.get("crop", "").strip(),
+            "season": request.form.get("season", "").strip(),
+            "rain_mm": request.form.get("rain_mm", "").strip(),
+            "temp_c": request.form.get("temp_c", "").strip(),
+        }
+        errors = []
+        if form["county"] not in counties:
+            errors.append("Select a county available in the county reference dataset.")
+        if form["crop"] not in DISEASE_CROPS:
+            errors.append("Select a supported crop.")
+        if form["season"] not in DISEASE_SEASONS:
+            errors.append("Select a valid season.")
+
+        numeric_values = {}
+        for field, label, minimum, maximum in [
+            ("rain_mm", "Expected season rainfall", 0, 5000),
+            ("temp_c", "Mean temperature", -5, 55),
+        ]:
+            try:
+                value = float(form[field])
+                if not minimum <= value <= maximum:
+                    raise ValueError
+                numeric_values[field] = value
+            except (TypeError, ValueError):
+                errors.append(f"{label} must be a number between {minimum} and {maximum}.")
+
+        if errors:
+            for error in errors:
+                flash(error, "danger")
+        else:
+            try:
+                result = {
+                    "rain": numeric_values["rain_mm"],
+                    "temp": numeric_values["temp_c"],
+                    "items": assess_disease_risk(
+                        form["county"],
+                        form["crop"],
+                        form["season"],
+                        numeric_values["rain_mm"],
+                        numeric_values["temp_c"],
+                    ),
+                }
+            except (FileNotFoundError, ValueError, pd.errors.ParserError) as exc:
+                flash(f"Disease risk could not be assessed: {exc}", "danger")
+
+    return render_template(
+        "disease.html",
+        counties=counties,
+        crops=DISEASE_CROPS,
+        seasons=DISEASE_SEASONS,
+        defaults=defaults,
+        form=form,
+        result=result,
+    )
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False, host="127.0.0.1", port=int(os.environ.get("PORT", "5000")))

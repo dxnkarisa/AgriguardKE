@@ -1,144 +1,133 @@
-
 <!doctype html>
 <html lang="en">
-
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>
-        {% block title %}AgriGuardKE{% endblock %}
-    </title>
+    <title>{% block title %}AgriguardKE{% endblock %}</title>
 
-    <!-- Bootstrap CSS -->
-    <link
-    href="{{ url_for('static', filename='vendor/bootstrap/css/bootstrap.min.css') }}"
-    rel="stylesheet"
-    >
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='vendor/bootstrap/css/bootstrap.min.css') }}">
 
-    <!-- Custom CSS -->
-    <link
-        href="{{ url_for('static', filename='css/style.css') }}"
-        rel="stylesheet"
-    >
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- Navigation Bar -->
-    <nav class="navbar navbar-expand-lg navbar-dark agri-nav">
-        <div class="container">
-
-            <a class="navbar-brand fw-bold" href="{{ url_for('home') }}">
-                <span class="brand-mark">A</span>
-                AgriGuardKE
+    <header class="top">
+        <nav class="wrap nav-shell" aria-label="Main">
+            <a class="brand" href="{{ url_for('home') }}">
+                <span class="brand-mark" aria-hidden="true">A</span>
+                <span>AgriGuard<span class="brand-accent">KE</span></span>
             </a>
 
-            <button
-                class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNav"
-                aria-label="Toggle navigation"
-            >
-                <span class="navbar-toggler-icon"></span>
-            </button>
+            <div class="nav-links">
+                <a href="{{ url_for('dashboard') }}"
+                   {% if request.endpoint == 'dashboard' %}aria-current="page"{% endif %}>
+                    Dashboard
+                </a>
 
-            <div class="collapse navbar-collapse" id="mainNav">
-                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                <a href="{{ url_for('yield_prediction') }}"
+                   {% if request.endpoint == 'yield_prediction' %}aria-current="page"{% endif %}>
+                    Yield
+                </a>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('dashboard') }}">
-                            Dashboard
-                        </a>
-                    </li>
+                <a href="{{ url_for('rainfall_drought') }}"
+                   {% if request.endpoint == 'rainfall_drought' %}aria-current="page"{% endif %}>
+                    Rainfall
+                </a>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('yield_prediction') }}">
-                            Yield prediction
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('rainfall_drought') }}">
-                            Rainfall &amp; drought
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('disease_risk') }}">
-                            Disease risk
-                        </a>
-                    </li>
-
-                </ul>
+                <a href="{{ url_for('disease_risk') }}"
+                   {% if request.endpoint == 'disease_risk' %}aria-current="page"{% endif %}>
+                    Disease risk
+                </a>
             </div>
 
-        </div>
-    </nav>
+            <a class="nav-cta" href="{{ url_for('yield_prediction') }}">Start with yield</a>
+        </nav>
+    </header>
 
-    <!-- Main Content -->
-    <main>
+    <main class="wrap" id="main-content">
+        {% for category, message in get_flashed_messages(with_categories=true) %}
+            <div class="alert alert-{{ category }} alert-dismissible" role="alert">
+                {{ message }}
 
-        <!-- Flash Messages -->
-        {% with messages = get_flashed_messages(with_categories=true) %}
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Close"
+                ></button>
+            </div>
+        {% endfor %}
 
-            {% if messages %}
-                <div class="container pt-3">
-
-                    {% for category, message in messages %}
-                        <div
-                            class="alert alert-{{ category }} alert-dismissible fade show"
-                            role="alert"
-                        >
-                            {{ message }}
-
-                            <button
-                                type="button"
-                                class="btn-close"
-                                data-bs-dismiss="alert"
-                                aria-label="Close"
-                            ></button>
-                        </div>
-                    {% endfor %}
-
-                </div>
-            {% endif %}
-
-        {% endwith %}
-
-        <!-- Page Content -->
-        {% block content %}
-        {% endblock %}
-
+        {% block content %}{% endblock %}
     </main>
 
-    <!-- Footer -->
-    <footer class="site-footer">
-        <div class="container d-flex flex-wrap justify-content-between gap-2">
-
-            <span>
-                AgriGuardKE · Kenyan farm advisory prototype
-            </span>
-
-            <span>
-                Decision support — not a replacement for extension advice.
-            </span>
-
+    <footer class="wrap site-footer">
+        <div>
+            <strong>AgriGuard<span class="brand-accent">KE</span></strong>
+            <p>Local context for better farm decisions.</p>
         </div>
+        <p>A student prototype for decision support. Check important choices with an agricultural extension officer.</p>
     </footer>
 
-    <!-- Bootstrap JavaScript -->
-    <script
-    src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.bundle.min.js') }}"
-    ></script>
+    <script type="application/json" id="county-data">
+        {{ defaults|default({}, true)|tojson }}
+    </script>
 
-    <!-- Custom JavaScript -->
-    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
 
-    {% block scripts %}
-    {% endblock %}
+    <script>
+        const defaults = JSON.parse(
+            document.getElementById('county-data').textContent
+        );
 
+        const county = document.getElementById('county');
+        const season = document.getElementById('season');
+
+        if (county) {
+            try {
+                if (!county.value) {
+                    county.value = localStorage.getItem('county') || '';
+                }
+            } catch (e) {}
+
+            const fill = (keepExisting = false) => {
+                try {
+                    localStorage.setItem('county', county.value);
+                } catch (e) {}
+
+                const d = defaults[county.value];
+
+                for (const [id, key] of [
+                    ['season_rain_mm', season && season.value],
+                    ['rain_mm', season && season.value],
+                    ['mean_temp_c', 'temp'],
+                    ['temp_c', 'temp']
+                ]) {
+                    const box = document.getElementById(id);
+
+                    if (box && !box.dataset.typed && !(keepExisting && box.value)) {
+                        box.value = d && key in d ? d[key] : '';
+                    }
+                }
+            };
+
+            document.querySelectorAll('input').forEach(i =>
+                i.addEventListener('input', () => i.dataset.typed = 1)
+            );
+
+            county.addEventListener('change', () => fill());
+
+            if (season) {
+                season.addEventListener('change', () => fill());
+            }
+
+            fill(true);
+        }
+    </script>
 </body>
-
 </html>

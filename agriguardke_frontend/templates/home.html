@@ -1,265 +1,125 @@
-
 {% extends 'base.html' %}
 
-{% block title %}
-    AgriGuard-KE | Farm advisory
-{% endblock %}
+{% block title %}Home | AgriguardKE{% endblock %}
 
 {% block content %}
-
-    <!-- Hero Section -->
-    <section class="hero-section">
-
-        <div class="container py-5">
-
-            <div class="row align-items-center g-4">
-
-                <!-- Hero Text -->
-                <div class="col-lg-7">
-
-                    <span class="eyebrow">
-                        SMARTER FARMING DECISIONS
-                    </span>
-
-                    <h1 class="display-4 fw-bold mt-3">
-                        Plan your season with
-                        <span>local farm insights.</span>
-                    </h1>
-
-                    <p class="lead mt-3">
-                        A Kenya-focused advisory platform designed to bring
-                        crop yield forecasting, rainfall and drought outlooks,
-                        and disease-risk assessment into one place.
-                    </p>
-
-                    <a
-                        class="btn btn-light btn-lg mt-3"
-                        href="{{ url_for('yield_prediction') }}"
-                    >
-                        Start a yield estimate
-                        <span aria-hidden="true">→</span>
-                    </a>
-
-                </div>
-
-                <!-- Hero Illustration -->
-                <div class="col-lg-5">
-
-                    <div class="hero-panel">
-
-                        <div class="panel-sun">
-                            ☀
-                        </div>
-
-                        <div class="field-lines"></div>
-
-                        <div class="panel-caption">
-
-                            <strong>
-                                Grounded in county context
-                            </strong>
-
-                            <small>
-                                Soil · climate · crop · season
-                            </small>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- Advisory Services -->
-    <section class="container py-5">
-
-        <div class="section-heading">
-
-            <span class="eyebrow">
-                ADVISORY SERVICES
-            </span>
-
-            <h2>
-                One dashboard. Three decision areas.
-            </h2>
+    <div class="hero">
+        <div class="hero-copy">
+            <p class="eyebrow">County-level farm intelligence</p>
+            <h1>What to plant. When to act. <em>With local context.</em></h1>
 
             <p>
-                Predictive outputs will become available as the project
-                models are trained and integrated.
+                Use county climate, soil and crop context to explore yield,
+                rainfall and disease risk before the next farm decision.
             </p>
 
+            <a class="btn btn-go" href="{{ url_for('yield_prediction') }}">
+                Start a yield estimate <span aria-hidden="true">↗</span>
+            </a>
+            <span class="microcopy">No account required · Built for Kenyan counties</span>
         </div>
 
-        <div class="row g-4 mt-2">
-
-            <!-- Crop Yield Service -->
-            <div class="col-md-4">
-
-                <a
-                    class="service-card"
-                    href="{{ url_for('yield_prediction') }}"
-                >
-
-                    <div class="service-icon">
-                        ↗
-                    </div>
-
-                    <h3>Crop yield</h3>
-
-                    <p>
-                        Estimate expected crop yield in tonnes per hectare
-                        using county, crop, season and climate conditions.
-                    </p>
-
-                    <span>
-                        Open yield form →
-                    </span>
-
-                </a>
-
+        <aside class="context">
+            <div class="context-topline"><span>AgriGuardKE</span><span>Decision brief</span></div>
+            <div class="context-card">
+                <p class="card-label">Sample advisory</p>
+                <h2>Start with the conditions you know.</h2>
+                <p>County, crop and season give the models a useful starting point.</p>
+                <div class="metric-row">
+                    <span>Soil context</span><strong>Included</strong>
+                </div>
+                <div class="metric-row">
+                    <span>Climate context</span><strong>Included</strong>
+                </div>
+                <div class="metric-row">
+                    <span>Advice status</span><strong class="status-dot">Exploratory</strong>
+                </div>
             </div>
+            <p class="context-note">Model outputs are decision support, not official forecasts or diagnoses.</p>
+        </aside>
+    </div>
 
-            <!-- Rainfall and Drought Service -->
-            <div class="col-md-4">
-
-                <a
-                    class="service-card"
-                    href="{{ url_for('rainfall_drought') }}"
-                >
-
-                    <div class="service-icon">
-                        ☁
-                    </div>
-
-                    <h3>Rainfall &amp; drought</h3>
-
-                    <p>
-                        View the planned seasonal rainfall outlook
-                        and drought-risk classification.
-                    </p>
-
-                    <span>
-                        View module →
-                    </span>
-
-                </a>
-
-            </div>
-
-            <!-- Disease Risk Service -->
-            <div class="col-md-4">
-
-                <a
-                    class="service-card"
-                    href="{{ url_for('disease_risk') }}"
-                >
-
-                    <div class="service-icon">
-                        ⌁
-                    </div>
-
-                    <h3>Disease risk</h3>
-
-                    <p>
-                        View the planned crop disease-risk level
-                        and supporting probability.
-                    </p>
-
-                    <span>
-                        View module →
-                    </span>
-
-                </a>
-
-            </div>
-
-        </div>
-
+    <section class="section-intro">
+        <p class="eyebrow">One place to start</p>
+        <h2>Three signals for the season ahead</h2>
+        <p>Choose the question closest to today’s decision. Each tool keeps the assumptions visible.</p>
     </section>
 
-    <!-- How It Works -->
-    <section class="how-section py-5">
+    <div class="grid3">
+        <article class="box">
+            <h3>Crop yield</h3>
 
-        <div class="container">
+            <p>
+                Explore an estimated tonnes-per-hectare outcome for your county, crop and season.
+            </p>
 
-            <div class="section-heading">
+            <a class="btn btn-go" href="{{ url_for('yield_prediction') }}">
+                Estimate yield <span aria-hidden="true">↗</span>
+            </a>
+        </article>
 
-                <span class="eyebrow">
-                    HOW IT WORKS
-                </span>
+        <article class="box">
+            <h3>Rainfall &amp; drought</h3>
 
-                <h2>
-                    From farm conditions to useful guidance
-                </h2>
+            <p>
+                Compare a model estimate with recent historical rainfall for your county.
+            </p>
 
-            </div>
+            <a class="btn btn-go" href="{{ url_for('rainfall_drought') }}">
+                Review rainfall <span aria-hidden="true">↗</span>
+            </a>
+        </article>
 
-            <div class="row g-3 mt-3">
+        <article class="box">
+            <h3>Disease risk</h3>
 
-                <!-- Step 1 -->
-                <div class="col-md-4">
+            <p>
+                Surface rule-based disease and pest concerns for a crop and season.
+            </p>
 
-                    <div class="step-card">
+            <a class="btn btn-go" href="{{ url_for('disease_risk') }}">
+                Check disease risk <span aria-hidden="true">↗</span>
+            </a>
+        </article>
+    </div>
 
-                        <b>01</b>
-
-                        <h4>Enter conditions</h4>
-
-                        <p>
-                            Choose a county, crop and season, then provide
-                            expected rainfall and mean temperature.
-                        </p>
-
-                    </div>
-
-                </div>
-
-                <!-- Step 2 -->
-                <div class="col-md-4">
-
-                    <div class="step-card">
-
-                        <b>02</b>
-
-                        <h4>Apply county context</h4>
-
-                        <p>
-                            The system retrieves the county’s
-                            agro-ecological zone, dominant FAO soil
-                            and typical pH.
-                        </p>
-
-                    </div>
-
-                </div>
-
-                <!-- Step 3 -->
-                <div class="col-md-4">
-
-                    <div class="step-card">
-
-                        <b>03</b>
-
-                        <h4>Review advisory outputs</h4>
-
-                        <p>
-                            Trained models will provide predictions
-                            and risk indicators when available.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
+    <section class="section-intro process-intro">
+        <p class="eyebrow">A simple workflow</p>
+        <h2>From farm conditions to useful guidance</h2>
     </section>
 
+    <div class="grid3">
+        <article class="box">
+            <span class="num">01</span>
+
+            <h3>Enter conditions</h3>
+
+            <p>
+                Choose a county, crop and season.
+                Typical rain and temperature fill in.
+            </p>
+        </article>
+
+        <article class="box">
+            <span class="num">02</span>
+
+            <h3>Apply county context</h3>
+
+            <p>
+                The app looks up the agro-ecological zone,
+                dominant soil and typical pH.
+            </p>
+        </article>
+
+        <article class="box">
+            <span class="num">03</span>
+
+            <h3>Review the advice</h3>
+
+            <p>
+                Read the yield estimate, typical rainfall
+                and disease warnings.
+            </p>
+        </article>
+    </div>
 {% endblock %}

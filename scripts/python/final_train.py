@@ -36,4 +36,7 @@ for crop, c in test.groupby("crop"):
               f"RMSE={mean_squared_error(c[T], c[m]) ** 0.5:.3f} MAE={mean_absolute_error(c[T], c[m]):.3f}")
 
 (ROOT / "models").mkdir(exist_ok=True)
-joblib.dump({"forest": forest, "columns": list(X.columns), "stats": stats}, ROOT / "models" / "yield_model.pkl")
+# Experimental output only: keep separate so it never overwrites the Flask model artifact.
+joblib.dump({"forest": forest, "columns": list(X.columns), "stats": stats},
+            ROOT / "models" / "experimental_yield_model.pkl")
+print("Saved experimental bundle to models/experimental_yield_model.pkl")

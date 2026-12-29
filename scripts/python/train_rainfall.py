@@ -70,6 +70,13 @@ for season, d in data.groupby("season"):
 results = pd.DataFrame(results).round(3)
 print(f"test years from {cut}")
 print(results.to_string(index=False))
+
+# Refit deployment models on all engineered observations after held-out evaluation.
+models = {
+    season: LinearRegression().fit(season_data[FEATURES], season_data["rain"])
+    for season, season_data in data.groupby("season")
+}
+
 (ROOT / "models").mkdir(exist_ok=True)
 results.to_csv(ROOT / "models" / "rainfall_results.csv", index=False)
 joblib.dump({"models": models, "features": FEATURES, "drought_ratio": DROUGHT},
