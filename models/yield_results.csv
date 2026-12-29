@@ -1,0 +1,9 @@
+crop,method,rows,R2,RMSE,MAE
+All crops,model,825,0.79,0.812,0.59
+All crops,baseline,825,0.808,0.777,0.567
+Beans (mixed),model,355,-0.82,0.549,0.488
+Beans (mixed),baseline,355,-0.774,0.542,0.465
+Maize,model,441,0.389,0.733,0.574
+Maize,baseline,441,0.406,0.723,0.566
+Potato,model,29,0.482,2.627,2.072
+Potato,baseline,29,0.578,2.371,1.826

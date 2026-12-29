@@ -1,0 +1,40 @@
+crop,soil_type,n_kg_ha,p2o5_kg_ha,k2o_kg_ha,product_hint,timing,source_basis
+maize,Nitisols,75,30,0,DAP at planting + CAN top-dress,Split: planting and knee-high,KALRO/MoALD cereal guides (typical smallholder rate)
+maize,Andosols,90,40,20,NPK 23:23:0 or DAP+CAN+MOP,Split N,Volcanic soils often P-fixing; extra P
+maize,Acrisols,60,30,20,DAP + CAN + MOP,Split N,Acid soils; lime if pH < 5.5
+maize,Ferralsols,60,40,20,DAP + CAN,Split N,Strong P fixation
+maize,Vertisols,80,25,0,CAN + DAP,Basal + top-dress,Kano and Homa Bay plains
+maize,Phaeozems,75,25,0,DAP + CAN,Split N,Narok-Laikipia-Nakuru
+maize,Cambisols,50,20,0,DAP + CAN,Planting + top-dress,Lower rates in drier Rift
+maize,Calcisols,40,20,0,DAP,Planting only if rains establish,ASAL; moisture limited
+maize,Arenosols,40,15,15,NPK 17:17:17,Planting,Coastal sands; split if possible
+maize,Luvisols,55,25,0,DAP + CAN,Split N,Ukambani
+maize,Fluvisols,60,25,20,NPK,Planting,Tana and irrigation schemes
+maize,Regosols,30,15,0,DAP,If planting,Very low organic matter
+maize,Solonchaks,0,0,0,Do not fertilize until reclaimed,n/a,Saline soils
+beans,Nitisols,20,40,20,DAP or TSP (beans fix N),Planting,Keep starter N low
+beans,Andosols,20,45,20,TSP/DAP,Planting,High P demand
+beans,Acrisols,18,35,20,DAP + lime if acid,Planting,Western/eastern acids
+beans,Ferralsols,18,40,20,TSP,Planting,P fixation
+beans,Vertisols,20,30,0,DAP,Planting,Watch waterlogging
+beans,Phaeozems,20,30,0,DAP,Planting,
+beans,Cambisols,15,25,0,DAP,Planting,
+beans,Calcisols,10,20,0,DAP,Planting if moisture,ASAL
+beans,Arenosols,15,20,15,NPK 17:17:17,Planting,Coast
+beans,Luvisols,18,30,0,DAP,Planting,
+beans,Fluvisols,20,30,20,DAP,Planting,
+potato,Andosols,90,40,80,NPK 17:17:17 + MOP,Planting + hilling,Nakuru-Nyandarua volcanic
+potato,Nitisols,80,40,70,NPK 17:17:17,Planting + hilling,Meru-Kiambu-Nyeri
+potato,Phaeozems,80,35,60,NPK,Planting,Narok-Laikipia
+potato,Acrisols,70,40,60,NPK + lime if acid,Planting,Western highlands
+potato,Cambisols,60,30,50,NPK,Planting,
+tea,Nitisols,150,30,30,NPKS 25:5:5:5,2-4 splits per year,KTDA/KALRO tea fertilizer
+tea,Andosols,160,35,30,NPKS 25:5:5:5,Splits,Kericho-Nandi-Bomet
+coffee,Nitisols,80,20,40,NPK 22:6:12 or CAN+TSP+MOP,After main flush,CBK/CRF coffee nutrition
+coffee,Andosols,90,25,40,NPK 22:6:12,Splits,Central highlands
+sorghum,Calcisols,30,15,0,DAP + CAN,If rains establish,ASAL cereal
+sorghum,Acrisols,40,20,0,DAP + CAN,Planting + top-dress,
+sorghum,Cambisols,35,15,0,DAP,Planting,
+wheat,Nitisols,70,30,0,DAP + CAN,Tillering top-dress,Uasin Gishu-Trans Nzoia
+wheat,Phaeozems,75,30,0,DAP + CAN,Tillering,Narok
+wheat,Andosols,80,35,20,DAP + CAN,Tillering,Nakuru

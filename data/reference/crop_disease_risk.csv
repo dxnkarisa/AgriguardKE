@@ -1,0 +1,16 @@
+disease_id,crop,disease_name,pathogen_or_pest,endemic_counties,climate_trigger,risk_notes
+MLN,maize,Maize lethal necrosis,MCMV + SCMV synergy,"Bomet,Narok,Nakuru,Baringo,Kericho,Nandi,Trans Nzoia,Uasin Gishu,Kakamega,Bungoma,Baringo,Migori,Kisii",Warm humid long rains; continuous maize,First confirmed in Kenya 2011; avoid maize after maize
+MSV,maize,Maize streak virus,Maize streak virus (leafhopper),"Kakamega,Bungoma,Busia,Vihiga,Siaya,Kisumu,Homa Bay,Migori,Kisii,Nyamira,Nandi,Trans Nzoia",Missed early planting; vector peaks,Use resistant varieties
+GLS,maize,Gray leaf spot,Cercospora zeae-maydis,"Trans Nzoia,Uasin Gishu,Nandi,Nakuru,Narok,Bomet,Kericho,Nyandarua,Nyeri,Meru,Kiambu,Murang'a",Cool wet UH/UM highlands,Highland maize belt
+FAW,maize,Fall armyworm,Spodoptera frugiperda,"Baringo,Bomet,Bungoma,Busia,Elgeyo-Marakwet,Embu,Garissa,Homa Bay,Isiolo,Kajiado,Kakamega,Kericho,Kiambu,Kilifi,Kirinyaga,Kisii,Kisumu,Kitui,Kwale,Laikipia,Lamu,Machakos,Makueni,Mandera,Marsabit,Meru,Migori,Mombasa,Murang'a,Nairobi,Nakuru,Nandi,Narok,Nyamira,Nyandarua,Nyeri,Samburu,Siaya,Taita Taveta,Tana River,Tharaka Nithi,Trans Nzoia,Turkana,Uasin Gishu,Vihiga,Wajir,West Pokot",Erratic rains after a dry spell,Pest yield-risk flag; nationwide since 2017
+CBD,coffee,Coffee berry disease,Colletotrichum kahawae,"Kiambu,Murang'a,Nyeri,Kirinyaga,Meru,Embu,Kericho,Kisii,Nyamira,Tharaka Nithi,Bungoma,Trans Nzoia",Cool wet highlands above about 1600 m,Central and Mt Kenya arabica
+CLR,coffee,Coffee leaf rust,Hemileia vastatrix,"Kiambu,Murang'a,Nyeri,Kirinyaga,Meru,Embu,Machakos,Kitui,Makueni,Kericho,Bungoma,Kisii,Tharaka Nithi,Nandi",Warmer wet seasons,Moving upslope with warming
+LB,potato,Late blight,Phytophthora infestans,"Nyandarua,Nakuru,Meru,Nyeri,Elgeyo-Marakwet,Bomet,Narok,Baringo,West Pokot,Kiambu,Uasin Gishu,Nyeri",Cool wet UH,Spray calendar in the long rains
+BW,potato,Bacterial wilt,Ralstonia solanacearum,"Nyandarua,Nakuru,Meru,Nyeri,Elgeyo-Marakwet,Bomet,Kiambu,Narok",Warm wet soils; degenerated seed,Certified seed is critical
+ANT,beans,Bean anthracnose,Colletotrichum lindemuthianum,"Kakamega,Bungoma,Busia,Vihiga,Kisii,Nyamira,Meru,Embu,Murang'a,Kiambu,Nakuru,Trans Nzoia,Nandi",Wet planting windows,Clean seed and rotation
+BR,beans,Bean rust,Uromyces appendiculatus,"Nyeri,Meru,Kiambu,Murang'a,Nakuru,Uasin Gishu,Trans Nzoia,Nandi,Kericho",Humid UM/UH,Long leaf wetness
+ALS,beans,Angular leaf spot,Phaeoisariopsis griseola,"Kakamega,Bungoma,Busia,Vihiga,Kisii,Nyamira,Homa Bay,Migori,Siaya",Prolonged leaf wetness,Western Kenya bean belt
+BB,tea,Blister blight / stem canker complex,Exobasidium / Phomopsis,"Kericho,Nandi,Bomet,Kisii,Nyamira,Kiambu,Murang'a,Nyeri,Kirinyaga,Meru,Embu,Kakamega,Vihiga,Trans Nzoia",Prolonged mist and rain,Tea belt
+ARM,tea,Armillaria root rot,Armillaria spp.,"Kericho,Nandi,Bomet,Kisii,Nyamira,Kiambu",Waterlogged or recently cleared forest soils,Estate and smallholder tea
+CBSD,cassava,Cassava brown streak,CBSV / UCBSV,"Busia,Siaya,Kisumu,Homa Bay,Migori,Kilifi,Kwale,Mombasa,Taita Taveta,Kakamega,Bungoma",Warm humid LM/CL,Use clean cuttings
+CMD,cassava,Cassava mosaic disease,CMD viruses,"Busia,Siaya,Kisumu,Homa Bay,Migori,Kakamega,Bungoma,Vihiga,Kilifi,Kwale",Whitefly pressure,Resistant varieties

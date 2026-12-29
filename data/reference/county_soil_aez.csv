@@ -1,0 +1,48 @@
+county,region,agro_ecological_zone,climate_zone,asal_class,dominant_fao_soil,secondary_fao_soil,typical_ph,organic_carbon_status,n_status,p_status,k_status,texture,notes
+Baringo,Rift Valley,UM / IL (mixed),Semi-arid,Semi-arid,Cambisols,Calcisols,6.2,Low,Low,Low,Medium,Sandy loam,Rift floor and Tugen hills; livestock-crop mix
+Bomet,Rift Valley,UH / UM,Humid highland,Non-ASAL,Nitisols,Andosols,5.6,Medium,Medium,Low,Medium,Clay loam,Tea-maize transition highlands
+Bungoma,Western,UM / LM,Sub-humid,Non-ASAL,Nitisols,Acrisols,5.5,Medium,Medium,Low,Medium,Clay,Mount Elgon foothills; maize-sugarcane
+Busia,Western,LM,Sub-humid,Non-ASAL,Acrisols,Ferralsols,5.4,Low,Low,Low,Low,Sandy clay,Lake Victoria basin margins
+Elgeyo-Marakwet,Rift Valley,UH / LM escarpment,Highland / semi-arid,Non-ASAL,Nitisols,Cambisols,5.7,Medium,Medium,Low,Medium,Clay loam,Kerio Valley rain shadow vs highland plateau
+Embu,Eastern,UM / LM,Sub-humid to semi-arid,Semi-arid,Nitisols,Andosols,5.6,Medium,Medium,Low,Medium,Clay loam,Mt Kenya east slopes to Mbeere plains
+Garissa,North Eastern,IL / CL,Arid,Arid,Calcisols,Fluvisols,7.4,Very low,Very low,Low,Medium,Sandy,Tana floodplain pockets only
+Homa Bay,Nyanza,LM,Sub-humid,Non-ASAL,Vertisols,Nitisols,6.0,Medium,Low,Low,High,Clay,Lake Victoria plains; cracking clays
+Isiolo,Eastern,IL,Arid,Arid,Calcisols,Cambisols,7.2,Very low,Very low,Low,Medium,Sandy loam,Ewaso Ng'iro rangelands
+Kajiado,Rift Valley,UM / IL,Semi-arid,Semi-arid,Phaeozems,Vertisols,6.8,Low,Low,Low,Medium,Clay loam,Athil-Kapiti plains; livestock and irrigated maize
+Kakamega,Western,UM / LM,Humid,Non-ASAL,Nitisols,Acrisols,5.3,Medium,Medium,Low,Low,Clay,High rainfall; P-fixing acid soils
+Kericho,Rift Valley,UH,Humid highland,Non-ASAL,Nitisols,Andosols,5.4,High,Medium,Low,Medium,Clay,Tea zone; volcanic nitisols
+Kiambu,Central,UM / UH,Sub-humid highland,Non-ASAL,Nitisols,Andosols,5.5,Medium,Medium,Low,Medium,Clay,Central highland coffee-tea-dairy
+Kilifi,Coast,CL / LM,Coastal semi-arid,Semi-arid,Acrisols,Arenosols,6.0,Low,Low,Low,Low,Sandy,Coastal sands; cashew-coconut-maize
+Kirinyaga,Central,UM,Humid highland,Non-ASAL,Nitisols,Andosols,5.5,High,Medium,Low,Medium,Clay,Mt Kenya south; rice at Mwea (vertisols)
+Kisii,Nyanza,UM / UH,Humid highland,Non-ASAL,Nitisols,Acrisols,5.4,High,Medium,Low,Medium,Clay,Highlands; bananas-tea-maize
+Kisumu,Nyanza,LM,Sub-humid,Non-ASAL,Vertisols,Acrisols,6.1,Medium,Low,Low,High,Clay,Kano plains rice and sugarcane
+Kitui,Eastern,LM / IL,Semi-arid,Semi-arid,Acrisols,Ferralsols,6.3,Low,Low,Low,Low,Sandy loam,Bimodal but unreliable rains
+Kwale,Coast,CL,Coastal sub-humid,Semi-arid,Acrisols,Arenosols,5.8,Low,Low,Low,Low,Sandy,Shimba hills to coastal plain
+Laikipia,Rift Valley,UM / IL,Semi-arid highland,Semi-arid,Phaeozems,Vertisols,6.5,Low,Low,Low,Medium,Clay loam,Laikipia plateau; wheat-livestock
+Lamu,Coast,CL,Coastal semi-arid,Semi-arid,Arenosols,Fluvisols,6.8,Low,Low,Low,Low,Sandy,Mangrove hinterland and ranching
+Machakos,Eastern,UM / LM,Semi-arid,Semi-arid,Acrisols,Luvisols,6.1,Low,Low,Low,Low,Sandy clay loam,Ukambani; terracing and drought-tolerant maize
+Makueni,Eastern,LM / IL,Semi-arid,Semi-arid,Acrisols,Luvisols,6.2,Low,Low,Low,Low,Sandy loam,Green grams and pigeon peas important
+Mandera,North Eastern,IL,Arid,Arid,Calcisols,Solonchaks,7.8,Very low,Very low,Low,Medium,Sandy,Pastoral; irrigation along Daua
+Marsabit,Eastern,IL / UH mountain,Arid,Arid,Calcisols,Andosols,7.0,Very low,Very low,Low,Medium,Sandy loam,Mt Marsabit volcanic soils are local exception
+Meru,Eastern,UM / UH,Humid highland,Semi-arid,Nitisols,Andosols,5.5,High,Medium,Low,Medium,Clay,Mt Kenya / Nyambene; tea-coffee-miraa-potato
+Migori,Nyanza,LM,Sub-humid,Non-ASAL,Nitisols,Acrisols,5.6,Medium,Low,Low,Medium,Clay,Sugar-maize-tobacco
+Mombasa,Coast,CL,Coastal sub-humid,Non-ASAL,Arenosols,Acrisols,6.5,Low,Low,Low,Low,Sandy,Urban/peri-urban horticulture
+Murang'a,Central,UM,Humid highland,Non-ASAL,Nitisols,Andosols,5.4,High,Medium,Low,Medium,Clay,Tea-coffee-dairy belt
+Nairobi,Nairobi,UM,Sub-humid,Non-ASAL,Nitisols,Vertisols,6.0,Medium,Low,Low,Medium,Clay loam,Urban agriculture and Athi plains remnants
+Nakuru,Rift Valley,UH / UM,Sub-humid highland,Non-ASAL,Andosols,Phaeozems,6.2,High,Medium,Medium,Medium,Loam,Volcanic rift; potato-wheat-maize
+Nandi,Rift Valley,UH / UM,Humid highland,Non-ASAL,Nitisols,Andosols,5.5,High,Medium,Low,Medium,Clay,Tea-maize-dairy
+Narok,Rift Valley,UH / UM,Sub-humid to semi-arid,Semi-arid,Phaeozems,Andosols,6.4,Medium,Medium,Medium,Medium,Clay loam,Wheat-maize-livestock; Mau slopes
+Nyamira,Nyanza,UM / UH,Humid highland,Non-ASAL,Nitisols,Acrisols,5.4,High,Medium,Low,Medium,Clay,Kisii highlands extension
+Nyandarua,Central,UH,Cool humid highland,Non-ASAL,Andosols,Nitisols,5.6,High,Medium,Medium,Medium,Loam,Potato capital; Aberdare slopes
+Nyeri,Central,UM / UH,Humid highland,Semi-arid,Nitisols,Andosols,5.5,High,Medium,Low,Medium,Clay,Coffee-tea; drier Kieni plateau is semi-arid
+Samburu,Rift Valley,IL / UH,Arid,Arid,Calcisols,Cambisols,7.0,Very low,Very low,Low,Medium,Sandy loam,Pastoral; highland barley/wheat pockets
+Siaya,Nyanza,LM,Sub-humid,Non-ASAL,Acrisols,Ferralsols,5.5,Low,Low,Low,Low,Sandy clay,Lake Victoria basin maize-beans-sorghum
+Taita Taveta,Coast,UM / IL,Semi-arid (Taita hills humid),Semi-arid,Acrisols,Nitisols,6.0,Low,Low,Low,Low,Sandy loam,Taita hills vs Tsavo plains contrast
+Tana River,Coast,IL / CL,Arid,Arid,Fluvisols,Calcisols,7.1,Low,Low,Low,Medium,Silty clay,Tana delta irrigation potential
+Tharaka Nithi,Eastern,UM / LM,Sub-humid to semi-arid,Semi-arid,Nitisols,Acrisols,5.7,Medium,Low,Low,Medium,Clay loam,Chuka highlands to Tharaka lowlands
+Trans Nzoia,Rift Valley,UM,Sub-humid highland,Non-ASAL,Nitisols,Acrisols,5.6,Medium,Medium,Low,Medium,Clay,Kenya grain basket
+Turkana,Rift Valley,IL,Arid,Arid,Calcisols,Regosols,7.6,Very low,Very low,Low,Low,Sandy,Turkana basin; irrigated sorghum/maize along Turkwel
+Uasin Gishu,Rift Valley,UM,Sub-humid highland,Non-ASAL,Nitisols,Phaeozems,5.7,Medium,Medium,Low,Medium,Clay loam,Maize-wheat plateau
+Vihiga,Western,UM,Humid,Non-ASAL,Nitisols,Acrisols,5.3,Medium,Low,Low,Low,Clay,High population density smallholders
+Wajir,North Eastern,IL,Arid,Arid,Calcisols,Arenosols,7.6,Very low,Very low,Low,Low,Sandy,Pastoral; limited rainfed cropping
+West Pokot,Rift Valley,UM / IL,Semi-arid,Semi-arid,Cambisols,Nitisols,6.0,Low,Low,Low,Medium,Sandy clay loam,Cherangany highlands vs dry lowlands

@@ -1,0 +1,10 @@
+step,removed,remaining
+raw rows,0,15795
+other crops,9315,6480
+before 1991,1587,4893
+qc_flag 1,13,4880
+no yield,57,4823
+zero or negative yield,0,4823
+implausibly high yield,42,4781
+Annual row overlapping seasonal rows,883,3898
+duplicate,0,3898

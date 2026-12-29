@@ -1,0 +1,173 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+    Dashboard | AgriGuard-KE
+{% endblock %}
+
+{% block content %}
+
+    <div class="container py-5">
+
+        <!-- Dashboard Header -->
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+
+            <div>
+                <span class="eyebrow">OVERVIEW</span>
+
+                <h1 class="page-title">
+                    Farm advisory dashboard
+                </h1>
+
+                <p class="text-muted mb-0">
+                    Your predictive services at a glance.
+                </p>
+            </div>
+
+            <a
+                class="btn btn-agri"
+                href="{{ url_for('yield_prediction') }}"
+            >
+                New yield request
+            </a>
+
+        </div>
+
+        <!-- Model Status -->
+        {% if not model_ready %}
+
+            <div class="alert alert-warning">
+                <strong>Model status: Not trained yet.</strong>
+                Yield results are not available.
+                The dashboard is showing module placeholders only.
+            </div>
+
+        {% endif %}
+
+        <!-- Advisory Metrics -->
+        <div class="row g-3">
+
+            <!-- Crop Yield -->
+            <div class="col-md-4">
+
+                <div class="metric-card">
+
+                    <span>Crop yield</span>
+
+                    <strong>—</strong>
+
+                    <small>
+                        t/ha · awaiting trained model
+                    </small>
+
+                    <a href="{{ url_for('yield_prediction') }}">
+                        Open yield prediction →
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Rainfall Outlook -->
+            <div class="col-md-4">
+
+                <div class="metric-card">
+
+                    <span>Rainfall outlook</span>
+
+                    <strong>—</strong>
+
+                    <small>
+                        Seasonal outlook · placeholder
+                    </small>
+
+                    <a href="{{ url_for('rainfall_drought') }}">
+                        Open rainfall module →
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Disease Risk -->
+            <div class="col-md-4">
+
+                <div class="metric-card">
+
+                    <span>Disease risk</span>
+
+                    <strong>—</strong>
+
+                    <small>
+                        Risk class · placeholder
+                    </small>
+
+                    <a href="{{ url_for('disease_risk') }}">
+                        Open disease module →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Dashboard Information -->
+        <div class="row g-3 mt-2">
+
+            <!-- Rainfall Trend -->
+            <div class="col-lg-7">
+
+                <div class="content-card h-100">
+
+                    <h2>Rainfall trend</h2>
+
+                    <p class="text-muted">
+                        12-month rainfall chart will be displayed after
+                        rainfall data and model integration.
+                    </p>
+
+                    <div class="chart-placeholder">
+                        <span>Rainfall chart placeholder</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Latest Advisory -->
+            <div class="col-lg-5">
+
+                <div class="content-card h-100">
+
+                    <h2>Latest advisory</h2>
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">
+                            ✦
+                        </div>
+
+                        <strong>
+                            No advisory generated yet
+                        </strong>
+
+                        <p>
+                            Submit a valid farm-condition request to begin.
+                        </p>
+
+                        <a href="{{ url_for('yield_prediction') }}">
+                            Create a request
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+{% endblock %}

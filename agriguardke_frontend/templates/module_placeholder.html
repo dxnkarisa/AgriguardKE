@@ -1,0 +1,57 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+    {{ page_title }} | AgriGuard-KE
+{% endblock %}
+
+{% block content %}
+
+    <div class="container py-5">
+
+        <!-- Page Heading -->
+        <span class="eyebrow">
+            ADVISORY SERVICE
+        </span>
+
+        <h1 class="page-title">
+            {{ page_title }}
+        </h1>
+
+        <!-- Module Content -->
+        <div class="content-card mt-4">
+
+            <span class="status-pill pending">
+                Model not trained
+            </span>
+
+            <h2 class="mt-3">
+                {{ module_name }}
+            </h2>
+
+            <p class="text-muted">
+                {{ description }}
+            </p>
+
+            <!-- Reserved Results Area -->
+            <div class="chart-placeholder">
+
+                <span>
+                    Results area reserved for trained model output
+                </span>
+
+            </div>
+
+            <!-- Dashboard Navigation -->
+            <a
+                class="btn btn-outline-success mt-3"
+                href="{{ url_for('dashboard') }}"
+            >
+                Back to dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+{% endblock %}

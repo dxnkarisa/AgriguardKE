@@ -1,0 +1,265 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+    AgriGuard-KE | Farm advisory
+{% endblock %}
+
+{% block content %}
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+
+        <div class="container py-5">
+
+            <div class="row align-items-center g-4">
+
+                <!-- Hero Text -->
+                <div class="col-lg-7">
+
+                    <span class="eyebrow">
+                        SMARTER FARMING DECISIONS
+                    </span>
+
+                    <h1 class="display-4 fw-bold mt-3">
+                        Plan your season with
+                        <span>local farm insights.</span>
+                    </h1>
+
+                    <p class="lead mt-3">
+                        A Kenya-focused advisory platform designed to bring
+                        crop yield forecasting, rainfall and drought outlooks,
+                        and disease-risk assessment into one place.
+                    </p>
+
+                    <a
+                        class="btn btn-light btn-lg mt-3"
+                        href="{{ url_for('yield_prediction') }}"
+                    >
+                        Start a yield estimate
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                </div>
+
+                <!-- Hero Illustration -->
+                <div class="col-lg-5">
+
+                    <div class="hero-panel">
+
+                        <div class="panel-sun">
+                            ☀
+                        </div>
+
+                        <div class="field-lines"></div>
+
+                        <div class="panel-caption">
+
+                            <strong>
+                                Grounded in county context
+                            </strong>
+
+                            <small>
+                                Soil · climate · crop · season
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Advisory Services -->
+    <section class="container py-5">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">
+                ADVISORY SERVICES
+            </span>
+
+            <h2>
+                One dashboard. Three decision areas.
+            </h2>
+
+            <p>
+                Predictive outputs will become available as the project
+                models are trained and integrated.
+            </p>
+
+        </div>
+
+        <div class="row g-4 mt-2">
+
+            <!-- Crop Yield Service -->
+            <div class="col-md-4">
+
+                <a
+                    class="service-card"
+                    href="{{ url_for('yield_prediction') }}"
+                >
+
+                    <div class="service-icon">
+                        ↗
+                    </div>
+
+                    <h3>Crop yield</h3>
+
+                    <p>
+                        Estimate expected crop yield in tonnes per hectare
+                        using county, crop, season and climate conditions.
+                    </p>
+
+                    <span>
+                        Open yield form →
+                    </span>
+
+                </a>
+
+            </div>
+
+            <!-- Rainfall and Drought Service -->
+            <div class="col-md-4">
+
+                <a
+                    class="service-card"
+                    href="{{ url_for('rainfall_drought') }}"
+                >
+
+                    <div class="service-icon">
+                        ☁
+                    </div>
+
+                    <h3>Rainfall &amp; drought</h3>
+
+                    <p>
+                        View the planned seasonal rainfall outlook
+                        and drought-risk classification.
+                    </p>
+
+                    <span>
+                        View module →
+                    </span>
+
+                </a>
+
+            </div>
+
+            <!-- Disease Risk Service -->
+            <div class="col-md-4">
+
+                <a
+                    class="service-card"
+                    href="{{ url_for('disease_risk') }}"
+                >
+
+                    <div class="service-icon">
+                        ⌁
+                    </div>
+
+                    <h3>Disease risk</h3>
+
+                    <p>
+                        View the planned crop disease-risk level
+                        and supporting probability.
+                    </p>
+
+                    <span>
+                        View module →
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-section py-5">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">
+                    HOW IT WORKS
+                </span>
+
+                <h2>
+                    From farm conditions to useful guidance
+                </h2>
+
+            </div>
+
+            <div class="row g-3 mt-3">
+
+                <!-- Step 1 -->
+                <div class="col-md-4">
+
+                    <div class="step-card">
+
+                        <b>01</b>
+
+                        <h4>Enter conditions</h4>
+
+                        <p>
+                            Choose a county, crop and season, then provide
+                            expected rainfall and mean temperature.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Step 2 -->
+                <div class="col-md-4">
+
+                    <div class="step-card">
+
+                        <b>02</b>
+
+                        <h4>Apply county context</h4>
+
+                        <p>
+                            The system retrieves the county’s
+                            agro-ecological zone, dominant FAO soil
+                            and typical pH.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Step 3 -->
+                <div class="col-md-4">
+
+                    <div class="step-card">
+
+                        <b>03</b>
+
+                        <h4>Review advisory outputs</h4>
+
+                        <p>
+                            Trained models will provide predictions
+                            and risk indicators when available.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+{% endblock %}

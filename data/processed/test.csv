@@ -1,0 +1,826 @@
+county,crop,season,year,season_rain_mm,mean_temp_c,agro_ecological_zone,dominant_fao_soil,typical_ph,yield_t_ha
+Mombasa,Maize,Long,2020,927.7,25.99,CL,Arenosols,6.5,1.35
+Mombasa,Maize,Long,2021,378.3,25.85,CL,Arenosols,6.5,0.18642857142857142
+Mombasa,Maize,Long,2022,268.3,25.94,CL,Arenosols,6.5,0.16339285714285715
+Mombasa,Maize,Long,2023,477.3,26.12,CL,Arenosols,6.5,0.3645
+Mombasa,Maize,Long,2024,563.8,26.63,CL,Arenosols,6.5,1.2913385826771653
+Mombasa,Maize,Short,2020,636.1,26.16,CL,Arenosols,6.5,0.9
+Mombasa,Maize,Short,2021,245.1,25.99,CL,Arenosols,6.5,0.27
+Mombasa,Maize,Short,2022,177.0,25.85,CL,Arenosols,6.5,0.38999999999999996
+Mombasa,Maize,Short,2023,161.1,25.94,CL,Arenosols,6.5,0.2925
+Mombasa,Maize,Short,2024,664.6,26.12,CL,Arenosols,6.5,0.45
+Kwale,Beans (mixed),Long,2020,1131.5,25.93,CL,Acrisols,5.8,0.37218045112781956
+Kwale,Beans (mixed),Long,2021,315.1,26.07,CL,Acrisols,5.8,0.3387931034482759
+Kwale,Beans (mixed),Long,2022,293.4,26.13,CL,Acrisols,5.8,0.16922155688622756
+Kwale,Beans (mixed),Long,2023,555.0,26.17,CL,Acrisols,5.8,0.08181818181818182
+Kwale,Beans (mixed),Long,2024,667.9,26.63,CL,Acrisols,5.8,1.3333333333333333
+Kwale,Beans (mixed),Short,2020,1072.7,26.09,CL,Acrisols,5.8,1.26
+Kwale,Beans (mixed),Short,2021,343.8,25.93,CL,Acrisols,5.8,0.34331125827814574
+Kwale,Beans (mixed),Short,2022,214.8,26.07,CL,Acrisols,5.8,0.405
+Kwale,Beans (mixed),Short,2023,232.1,26.13,CL,Acrisols,5.8,0.405
+Kwale,Beans (mixed),Short,2024,820.1,26.17,CL,Acrisols,5.8,0.36
+Kwale,Maize,Long,2020,1131.5,25.93,CL,Acrisols,5.8,0.5136804398173199
+Kwale,Maize,Long,2021,315.1,26.07,CL,Acrisols,5.8,0.39953410981697174
+Kwale,Maize,Long,2022,293.4,26.13,CL,Acrisols,5.8,0.9626828092659276
+Kwale,Maize,Long,2023,555.0,26.17,CL,Acrisols,5.8,1.2149788967049242
+Kwale,Maize,Long,2024,667.9,26.63,CL,Acrisols,5.8,1.2452996112638663
+Kwale,Maize,Short,2020,1072.7,26.09,CL,Acrisols,5.8,1.08
+Kwale,Maize,Short,2021,343.8,25.93,CL,Acrisols,5.8,0.2126859451951004
+Kwale,Maize,Short,2022,214.8,26.07,CL,Acrisols,5.8,0.334584
+Kwale,Maize,Short,2023,232.1,26.13,CL,Acrisols,5.8,0.09016017523444453
+Kwale,Maize,Short,2024,820.1,26.17,CL,Acrisols,5.8,1.5723938059383433
+Kwale,Potato,Annual,2020,2040.3,25.93,CL,Acrisols,5.8,0.7200000000000001
+Kilifi,Beans (mixed),Long,2020,727.3,26.24,CL / LM,Acrisols,6.0,0.99
+Kilifi,Beans (mixed),Long,2023,476.6,26.43,CL / LM,Acrisols,6.0,0.4597826086956522
+Kilifi,Beans (mixed),Short,2020,676.6,26.31,CL / LM,Acrisols,6.0,1.44
+Kilifi,Beans (mixed),Short,2021,274.1,26.24,CL / LM,Acrisols,6.0,0.702
+Kilifi,Beans (mixed),Short,2024,787.3,26.43,CL / LM,Acrisols,6.0,0.1875
+Kilifi,Maize,Long,2020,727.3,26.24,CL / LM,Acrisols,6.0,0.9946063965609193
+Kilifi,Maize,Long,2021,173.3,26.23,CL / LM,Acrisols,6.0,0.05555934889959154
+Kilifi,Maize,Long,2022,197.8,26.2,CL / LM,Acrisols,6.0,0.8999999999999999
+Kilifi,Maize,Long,2023,476.6,26.43,CL / LM,Acrisols,6.0,0.8179323637637989
+Kilifi,Maize,Long,2024,450.8,27.13,CL / LM,Acrisols,6.0,1.0391958480333559
+Kilifi,Maize,Short,2020,676.6,26.31,CL / LM,Acrisols,6.0,0.9
+Kilifi,Maize,Short,2021,274.1,26.24,CL / LM,Acrisols,6.0,0.3228315896051299
+Kilifi,Maize,Short,2022,212.5,26.23,CL / LM,Acrisols,6.0,0.2158917835671343
+Kilifi,Maize,Short,2023,190.0,26.2,CL / LM,Acrisols,6.0,0.09938461538461539
+Kilifi,Maize,Short,2024,787.3,26.43,CL / LM,Acrisols,6.0,1.4050312183597706
+Tana River,Beans (mixed),Long,2020,234.5,27.84,IL / CL,Fluvisols,7.1,1.0384615384615385
+Tana River,Beans (mixed),Short,2021,190.5,27.84,IL / CL,Fluvisols,7.1,0.9
+Tana River,Maize,Long,2020,234.5,27.84,IL / CL,Fluvisols,7.1,1.8
+Tana River,Maize,Long,2021,50.0,27.84,IL / CL,Fluvisols,7.1,0.04305514157973175
+Tana River,Maize,Long,2022,50.8,27.69,IL / CL,Fluvisols,7.1,1.8
+Tana River,Maize,Long,2023,251.3,27.79,IL / CL,Fluvisols,7.1,2.25
+Tana River,Maize,Long,2024,154.6,28.8,IL / CL,Fluvisols,7.1,1.1699149453219926
+Tana River,Maize,Short,2020,394.5,27.85,IL / CL,Fluvisols,7.1,1.08
+Tana River,Maize,Short,2021,190.5,27.84,IL / CL,Fluvisols,7.1,0.4197295423023578
+Tana River,Maize,Short,2022,117.7,27.84,IL / CL,Fluvisols,7.1,0.343469387755102
+Tana River,Maize,Short,2023,140.3,27.69,IL / CL,Fluvisols,7.1,0.9630259365994237
+Lamu,Maize,Long,2020,524.5,26.98,CL,Arenosols,6.8,2.25
+Lamu,Maize,Long,2021,198.1,26.73,CL,Arenosols,6.8,0.48507428571428574
+Lamu,Maize,Long,2022,236.8,26.62,CL,Arenosols,6.8,0.6778160786581839
+Lamu,Maize,Long,2023,278.8,26.98,CL,Arenosols,6.8,0.91125
+Lamu,Maize,Long,2024,427.0,27.61,CL,Arenosols,6.8,1.468945008898601
+Lamu,Maize,Short,2020,373.1,27.0,CL,Arenosols,6.8,1.08
+Lamu,Maize,Short,2021,149.6,26.98,CL,Arenosols,6.8,0.3311894117647059
+Lamu,Maize,Short,2022,190.1,26.73,CL,Arenosols,6.8,0.8459386281588448
+Lamu,Maize,Short,2023,175.3,26.62,CL,Arenosols,6.8,0.19285714285714284
+Lamu,Maize,Short,2024,683.9,26.98,CL,Arenosols,6.8,3.0785136143230143
+Taita Taveta,Beans (mixed),Long,2020,347.1,25.07,UM / IL,Acrisols,6.0,0.45569620253164556
+Taita Taveta,Beans (mixed),Long,2021,53.5,25.59,UM / IL,Acrisols,6.0,0.1737327935222672
+Taita Taveta,Beans (mixed),Long,2022,84.2,25.62,UM / IL,Acrisols,6.0,0.05008431703204047
+Taita Taveta,Beans (mixed),Short,2020,604.7,25.6,UM / IL,Acrisols,6.0,1.44
+Taita Taveta,Beans (mixed),Short,2021,331.1,25.07,UM / IL,Acrisols,6.0,0.5275735294117647
+Taita Taveta,Beans (mixed),Short,2022,247.2,25.59,UM / IL,Acrisols,6.0,0.20393617021276597
+Taita Taveta,Beans (mixed),Short,2023,198.9,25.62,UM / IL,Acrisols,6.0,0.20404656319290468
+Taita Taveta,Maize,Long,2020,347.1,25.07,UM / IL,Acrisols,6.0,0.72
+Taita Taveta,Maize,Long,2021,53.5,25.59,UM / IL,Acrisols,6.0,0.29423076923076924
+Taita Taveta,Maize,Long,2022,84.2,25.62,UM / IL,Acrisols,6.0,0.05411005434782609
+Taita Taveta,Maize,Long,2023,228.5,25.76,UM / IL,Acrisols,6.0,2.0507142857142857
+Taita Taveta,Maize,Long,2024,222.2,26.25,UM / IL,Acrisols,6.0,0.8807968324672111
+Taita Taveta,Maize,Short,2020,604.7,25.6,UM / IL,Acrisols,6.0,1.08
+Taita Taveta,Maize,Short,2021,331.1,25.07,UM / IL,Acrisols,6.0,0.36
+Taita Taveta,Maize,Short,2022,247.2,25.59,UM / IL,Acrisols,6.0,0.3312557125051932
+Taita Taveta,Maize,Short,2023,198.9,25.62,UM / IL,Acrisols,6.0,0.23660385756676558
+Taita Taveta,Maize,Short,2024,585.6,25.76,UM / IL,Acrisols,6.0,2.888674698795181
+Taita Taveta,Potato,Annual,2020,1095.7,25.07,UM / IL,Acrisols,6.0,1.8428184281842819
+Garissa,Beans (mixed),Long,2023,308.9,27.98,IL / CL,Calcisols,7.4,0.9
+Garissa,Beans (mixed),Short,2024,357.1,27.98,IL / CL,Calcisols,7.4,0.3385416666666667
+Garissa,Maize,Long,2020,304.1,27.92,IL / CL,Calcisols,7.4,0.8217391304347826
+Garissa,Maize,Long,2021,70.9,28.1,IL / CL,Calcisols,7.4,0.15564705882352942
+Garissa,Maize,Long,2022,108.7,27.95,IL / CL,Calcisols,7.4,0.6915789473684211
+Garissa,Maize,Long,2023,308.9,27.98,IL / CL,Calcisols,7.4,0.3375
+Garissa,Maize,Long,2024,193.3,28.89,IL / CL,Calcisols,7.4,1.1117647058823528
+Garissa,Maize,Short,2020,448.9,28.06,IL / CL,Calcisols,7.4,0.54
+Garissa,Maize,Short,2021,184.1,27.92,IL / CL,Calcisols,7.4,0.26386363636363636
+Garissa,Maize,Short,2022,119.5,28.1,IL / CL,Calcisols,7.4,0.40039772727272727
+Garissa,Maize,Short,2023,102.8,27.95,IL / CL,Calcisols,7.4,0.6057692307692307
+Garissa,Maize,Short,2024,357.1,27.98,IL / CL,Calcisols,7.4,0.72
+Wajir,Beans (mixed),Annual,2020,351.6,28.84,IL,Calcisols,7.6,0.3333333333333333
+Wajir,Maize,Long,2020,187.3,28.84,IL,Calcisols,7.6,0.45
+Wajir,Maize,Long,2021,124.2,28.84,IL,Calcisols,7.6,0.18333333333333335
+Wajir,Maize,Long,2023,176.6,28.5,IL,Calcisols,7.6,0.3375
+Wajir,Maize,Long,2024,150.3,29.48,IL,Calcisols,7.6,0.4678651685393258
+Wajir,Maize,Short,2020,370.6,28.65,IL,Calcisols,7.6,0.54
+Wajir,Maize,Short,2021,121.5,28.84,IL,Calcisols,7.6,0.36075949367088606
+Wajir,Maize,Short,2022,80.0,28.84,IL,Calcisols,7.6,0.2761904761904762
+Wajir,Maize,Short,2024,407.9,28.5,IL,Calcisols,7.6,1.7095714285714285
+Mandera,Beans (mixed),Annual,2020,473.4,26.03,IL,Calcisols,7.8,0.05373134328358209
+Mandera,Maize,Long,2020,273.9,26.03,IL,Calcisols,7.8,0.3863098301595471
+Mandera,Maize,Long,2021,160.6,26.14,IL,Calcisols,7.8,0.4129656538969617
+Mandera,Maize,Long,2022,99.1,26.12,IL,Calcisols,7.8,0.32538817480719795
+Mandera,Maize,Long,2023,275.9,25.79,IL,Calcisols,7.8,0.225
+Mandera,Maize,Long,2024,228.1,26.71,IL,Calcisols,7.8,1.047704081632653
+Mandera,Maize,Short,2020,449.2,25.86,IL,Calcisols,7.8,0.54
+Mandera,Maize,Short,2021,129.1,26.03,IL,Calcisols,7.8,0.2184966777408638
+Mandera,Maize,Short,2022,64.4,26.14,IL,Calcisols,7.8,0.23196700507614212
+Mandera,Maize,Short,2023,82.4,26.12,IL,Calcisols,7.8,0.19311377245508982
+Mandera,Maize,Short,2024,439.5,25.79,IL,Calcisols,7.8,0.45
+Marsabit,Beans (mixed),Long,2020,178.5,29.04,IL / UH mountain,Calcisols,7.0,1.0636363636363637
+Marsabit,Beans (mixed),Long,2021,79.7,29.25,IL / UH mountain,Calcisols,7.0,0.08823529411764706
+Marsabit,Beans (mixed),Long,2022,114.7,29.31,IL / UH mountain,Calcisols,7.0,0.0057272727272727275
+Marsabit,Beans (mixed),Long,2023,181.2,28.94,IL / UH mountain,Calcisols,7.0,0.015789473684210527
+Marsabit,Beans (mixed),Long,2024,211.6,29.49,IL / UH mountain,Calcisols,7.0,0.2564102564102564
+Marsabit,Beans (mixed),Short,2020,271.2,29.1,IL / UH mountain,Calcisols,7.0,0.9
+Marsabit,Beans (mixed),Short,2021,61.3,29.04,IL / UH mountain,Calcisols,7.0,0.41710344827586204
+Marsabit,Beans (mixed),Short,2022,39.7,29.25,IL / UH mountain,Calcisols,7.0,0.12980769230769232
+Marsabit,Beans (mixed),Short,2023,32.6,29.31,IL / UH mountain,Calcisols,7.0,0.12994652406417112
+Marsabit,Beans (mixed),Short,2024,202.1,28.94,IL / UH mountain,Calcisols,7.0,0.653125
+Marsabit,Maize,Long,2020,178.5,29.04,IL / UH mountain,Calcisols,7.0,1.6074418604651164
+Marsabit,Maize,Long,2021,79.7,29.25,IL / UH mountain,Calcisols,7.0,0.2554411764705882
+Marsabit,Maize,Long,2022,114.7,29.31,IL / UH mountain,Calcisols,7.0,0.0027
+Marsabit,Maize,Long,2023,181.2,28.94,IL / UH mountain,Calcisols,7.0,0.3375
+Marsabit,Maize,Long,2024,211.6,29.49,IL / UH mountain,Calcisols,7.0,1.1375
+Marsabit,Maize,Short,2020,271.2,29.1,IL / UH mountain,Calcisols,7.0,0.5399999999999999
+Marsabit,Maize,Short,2021,61.3,29.04,IL / UH mountain,Calcisols,7.0,0.15510000000000002
+Marsabit,Maize,Short,2022,39.7,29.25,IL / UH mountain,Calcisols,7.0,0.2781818181818182
+Marsabit,Maize,Short,2024,202.1,28.94,IL / UH mountain,Calcisols,7.0,0.45
+Isiolo,Beans (mixed),Long,2020,282.6,25.56,IL,Calcisols,7.2,0.6966666666666667
+Isiolo,Beans (mixed),Long,2023,292.0,25.98,IL,Calcisols,7.2,0.4588815789473684
+Isiolo,Beans (mixed),Short,2020,578.8,25.85,IL,Calcisols,7.2,1.35
+Isiolo,Beans (mixed),Short,2021,223.7,25.56,IL,Calcisols,7.2,0.14823529411764705
+Isiolo,Beans (mixed),Short,2022,135.2,26.04,IL,Calcisols,7.2,0.16892307692307693
+Isiolo,Beans (mixed),Short,2023,92.8,26.09,IL,Calcisols,7.2,0.16903846153846155
+Isiolo,Beans (mixed),Short,2024,444.0,25.98,IL,Calcisols,7.2,0.4673202614379085
+Isiolo,Maize,Long,2020,282.6,25.56,IL,Calcisols,7.2,1.0689230769230769
+Isiolo,Maize,Long,2021,159.1,26.04,IL,Calcisols,7.2,0.24314516129032257
+Isiolo,Maize,Long,2023,292.0,25.98,IL,Calcisols,7.2,0.8474096385542168
+Isiolo,Maize,Long,2024,260.4,26.61,IL,Calcisols,7.2,1.0597345132743363
+Isiolo,Maize,Short,2020,578.8,25.85,IL,Calcisols,7.2,0.54
+Isiolo,Maize,Short,2021,223.7,25.56,IL,Calcisols,7.2,0.20625
+Isiolo,Maize,Short,2022,135.2,26.04,IL,Calcisols,7.2,0.5690690690690691
+Isiolo,Maize,Short,2023,92.8,26.09,IL,Calcisols,7.2,0.38571428571428573
+Isiolo,Maize,Short,2024,444.0,25.98,IL,Calcisols,7.2,0.7200000000000001
+Meru,Beans (mixed),Long,2020,628.1,24.25,UM / UH,Nitisols,5.5,0.3376323529411765
+Meru,Beans (mixed),Long,2021,265.0,24.87,UM / UH,Nitisols,5.5,1.1456948523728552
+Meru,Beans (mixed),Long,2022,213.0,24.72,UM / UH,Nitisols,5.5,0.57285111590609
+Meru,Beans (mixed),Long,2023,402.5,24.67,UM / UH,Nitisols,5.5,1.2319546730253856
+Meru,Beans (mixed),Short,2020,1083.2,24.68,UM / UH,Nitisols,5.5,1.44
+Meru,Beans (mixed),Short,2021,411.2,24.25,UM / UH,Nitisols,5.5,0.5128659710262384
+Meru,Beans (mixed),Short,2022,333.0,24.87,UM / UH,Nitisols,5.5,0.26999999999999996
+Meru,Beans (mixed),Short,2023,329.1,24.72,UM / UH,Nitisols,5.5,0.270001939947837
+Meru,Beans (mixed),Short,2024,805.7,24.67,UM / UH,Nitisols,5.5,0.5161290322580645
+Meru,Maize,Long,2020,628.1,24.25,UM / UH,Nitisols,5.5,0.7411339581036384
+Meru,Maize,Long,2021,265.0,24.87,UM / UH,Nitisols,5.5,1.8561814516129034
+Meru,Maize,Long,2022,213.0,24.72,UM / UH,Nitisols,5.5,1.4895031706089583
+Meru,Maize,Long,2023,402.5,24.67,UM / UH,Nitisols,5.5,1.0321100917431192
+Meru,Maize,Long,2024,393.4,24.81,UM / UH,Nitisols,5.5,1.239567233384853
+Meru,Maize,Short,2020,1083.2,24.68,UM / UH,Nitisols,5.5,0.9899999999999999
+Meru,Maize,Short,2021,411.2,24.25,UM / UH,Nitisols,5.5,0.475711869866323
+Meru,Maize,Short,2022,333.0,24.87,UM / UH,Nitisols,5.5,0.4780906080832501
+Meru,Maize,Short,2023,329.1,24.72,UM / UH,Nitisols,5.5,0.34149185374277347
+Meru,Maize,Short,2024,805.7,24.67,UM / UH,Nitisols,5.5,0.9514249476566274
+Meru,Potato,Annual,2020,1355.5,24.25,UM / UH,Nitisols,5.5,12.922424103035878
+Tharaka Nithi,Beans (mixed),Long,2020,486.8,25.64,UM / LM,Nitisols,5.7,0.4085379521141111
+Tharaka Nithi,Beans (mixed),Long,2021,287.8,26.01,UM / LM,Nitisols,5.7,0.5062567567567567
+Tharaka Nithi,Beans (mixed),Long,2022,196.3,25.86,UM / LM,Nitisols,5.7,0.36
+Tharaka Nithi,Beans (mixed),Long,2023,406.7,25.83,UM / LM,Nitisols,5.7,0.2250069713400465
+Tharaka Nithi,Beans (mixed),Short,2020,991.7,25.95,UM / LM,Nitisols,5.7,1.26
+Tharaka Nithi,Beans (mixed),Short,2021,350.5,25.64,UM / LM,Nitisols,5.7,0.6798255981550879
+Tharaka Nithi,Beans (mixed),Short,2022,403.4,26.01,UM / LM,Nitisols,5.7,0.26999999999999996
+Tharaka Nithi,Beans (mixed),Short,2023,518.2,25.86,UM / LM,Nitisols,5.7,0.26998748609566187
+Tharaka Nithi,Beans (mixed),Short,2024,757.9,25.83,UM / LM,Nitisols,5.7,1.4210526315789473
+Tharaka Nithi,Maize,Long,2020,486.8,25.64,UM / LM,Nitisols,5.7,0.72
+Tharaka Nithi,Maize,Long,2021,287.8,26.01,UM / LM,Nitisols,5.7,1.076740157480315
+Tharaka Nithi,Maize,Long,2022,196.3,25.86,UM / LM,Nitisols,5.7,0.5399999999999999
+Tharaka Nithi,Maize,Long,2023,406.7,25.83,UM / LM,Nitisols,5.7,0.9
+Tharaka Nithi,Maize,Long,2024,412.6,26.03,UM / LM,Nitisols,5.7,1.5135459308989685
+Tharaka Nithi,Maize,Short,2020,991.7,25.95,UM / LM,Nitisols,5.7,1.08
+Tharaka Nithi,Maize,Short,2021,350.5,25.64,UM / LM,Nitisols,5.7,0.2781962452027798
+Tharaka Nithi,Maize,Short,2022,403.4,26.01,UM / LM,Nitisols,5.7,0.5193533673195599
+Tharaka Nithi,Maize,Short,2023,518.2,25.86,UM / LM,Nitisols,5.7,0.37095592180912224
+Tharaka Nithi,Maize,Short,2024,757.9,25.83,UM / LM,Nitisols,5.7,1.9566021003500582
+Tharaka Nithi,Potato,Annual,2020,1117.7,25.64,UM / LM,Nitisols,5.7,10.5
+Embu,Beans (mixed),Long,2020,650.9,21.58,UM / LM,Nitisols,5.6,0.6750043000477783
+Embu,Beans (mixed),Long,2021,323.7,21.91,UM / LM,Nitisols,5.6,0.5062478664896644
+Embu,Beans (mixed),Long,2022,284.1,21.91,UM / LM,Nitisols,5.6,0.9205323193916349
+Embu,Beans (mixed),Long,2023,413.9,22.08,UM / LM,Nitisols,5.6,0.6750043356778109
+Embu,Beans (mixed),Short,2020,1023.3,21.87,UM / LM,Nitisols,5.6,1.26
+Embu,Beans (mixed),Short,2021,268.6,21.58,UM / LM,Nitisols,5.6,0.6102504613762193
+Embu,Beans (mixed),Short,2022,273.3,21.91,UM / LM,Nitisols,5.6,0.16875107913669066
+Embu,Beans (mixed),Short,2023,293.5,21.91,UM / LM,Nitisols,5.6,0.16874820143884892
+Embu,Beans (mixed),Short,2024,450.6,22.08,UM / LM,Nitisols,5.6,0.6199884955752212
+Embu,Maize,Long,2020,650.9,21.58,UM / LM,Nitisols,5.6,1.5750000000000002
+Embu,Maize,Long,2021,323.7,21.91,UM / LM,Nitisols,5.6,0.9050239449266687
+Embu,Maize,Long,2022,284.1,21.91,UM / LM,Nitisols,5.6,0.4511184755592378
+Embu,Maize,Long,2023,413.9,22.08,UM / LM,Nitisols,5.6,1.17
+Embu,Maize,Long,2024,411.5,22.26,UM / LM,Nitisols,5.6,0.8479654220352354
+Embu,Maize,Short,2020,1023.3,21.87,UM / LM,Nitisols,5.6,1.08
+Embu,Maize,Short,2021,268.6,21.58,UM / LM,Nitisols,5.6,1.35
+Embu,Maize,Short,2022,273.3,21.91,UM / LM,Nitisols,5.6,0.4442622107969152
+Embu,Maize,Short,2023,293.5,21.91,UM / LM,Nitisols,5.6,0.3173208748163865
+Embu,Maize,Short,2024,450.6,22.08,UM / LM,Nitisols,5.6,1.3229772918418838
+Embu,Potato,Annual,2020,1238.4,21.58,UM / LM,Nitisols,5.6,7.518274853801169
+Kitui,Beans (mixed),Long,2020,641.5,24.02,LM / IL,Acrisols,6.3,0.26289355642577433
+Kitui,Beans (mixed),Long,2021,193.2,24.27,LM / IL,Acrisols,6.3,0.04217781926375357
+Kitui,Beans (mixed),Long,2022,183.6,24.21,LM / IL,Acrisols,6.3,0.01065362840967576
+Kitui,Beans (mixed),Long,2023,265.1,24.46,LM / IL,Acrisols,6.3,0.12654812698222728
+Kitui,Beans (mixed),Long,2024,357.5,24.92,LM / IL,Acrisols,6.3,2.0602367382726876
+Kitui,Beans (mixed),Short,2020,741.0,24.28,LM / IL,Acrisols,6.3,1.17
+Kitui,Beans (mixed),Short,2021,404.2,24.02,LM / IL,Acrisols,6.3,1.2780008012820512
+Kitui,Beans (mixed),Short,2022,262.5,24.27,LM / IL,Acrisols,6.3,0.3
+Kitui,Beans (mixed),Short,2023,290.3,24.21,LM / IL,Acrisols,6.3,0.3
+Kitui,Beans (mixed),Short,2024,570.5,24.46,LM / IL,Acrisols,6.3,0.88755201416556
+Kitui,Maize,Long,2020,641.5,24.02,LM / IL,Acrisols,6.3,0.5621205463182898
+Kitui,Maize,Long,2021,193.2,24.27,LM / IL,Acrisols,6.3,0.05449820293060547
+Kitui,Maize,Long,2022,183.6,24.21,LM / IL,Acrisols,6.3,0.0015283425017938294
+Kitui,Maize,Long,2023,265.1,24.46,LM / IL,Acrisols,6.3,0.26331132222395265
+Kitui,Maize,Long,2024,357.5,24.92,LM / IL,Acrisols,6.3,0.40367980418880206
+Kitui,Maize,Short,2020,741.0,24.28,LM / IL,Acrisols,6.3,1.35
+Kitui,Maize,Short,2021,404.2,24.02,LM / IL,Acrisols,6.3,0.48599190101237344
+Kitui,Maize,Short,2022,262.5,24.27,LM / IL,Acrisols,6.3,0.06195197020192119
+Kitui,Maize,Short,2023,290.3,24.21,LM / IL,Acrisols,6.3,0.12856938073394497
+Kitui,Maize,Short,2024,570.5,24.46,LM / IL,Acrisols,6.3,0.9169624020659167
+Machakos,Beans (mixed),Long,2020,633.3,20.57,UM / LM,Acrisols,6.1,0.7782274915665018
+Machakos,Beans (mixed),Long,2021,429.7,20.61,UM / LM,Acrisols,6.1,0.5062510487554769
+Machakos,Beans (mixed),Long,2022,205.3,20.61,UM / LM,Acrisols,6.1,0.253123907554865
+Machakos,Beans (mixed),Long,2023,367.5,20.98,UM / LM,Acrisols,6.1,0.7262230497843982
+Machakos,Beans (mixed),Short,2020,716.4,20.78,UM / LM,Acrisols,6.1,1.17
+Machakos,Beans (mixed),Short,2021,402.1,20.57,UM / LM,Acrisols,6.1,0.5464246805648958
+Machakos,Beans (mixed),Short,2022,302.1,20.61,UM / LM,Acrisols,6.1,0.27
+Machakos,Beans (mixed),Short,2023,281.2,20.61,UM / LM,Acrisols,6.1,0.26999773676004624
+Machakos,Beans (mixed),Short,2024,417.2,20.98,UM / LM,Acrisols,6.1,1.049479003558719
+Machakos,Maize,Long,2020,633.3,20.57,UM / LM,Acrisols,6.1,0.31347210604208225
+Machakos,Maize,Long,2021,429.7,20.61,UM / LM,Acrisols,6.1,0.6749999999999999
+Machakos,Maize,Long,2022,205.3,20.61,UM / LM,Acrisols,6.1,0.08544278852075379
+Machakos,Maize,Long,2023,367.5,20.98,UM / LM,Acrisols,6.1,0.41322508302594335
+Machakos,Maize,Long,2024,408.4,21.13,UM / LM,Acrisols,6.1,1.2894534647723976
+Machakos,Maize,Short,2020,716.4,20.78,UM / LM,Acrisols,6.1,0.9
+Machakos,Maize,Short,2021,402.1,20.57,UM / LM,Acrisols,6.1,0.20835674991095104
+Machakos,Maize,Short,2022,302.1,20.61,UM / LM,Acrisols,6.1,0.32332809430255405
+Machakos,Maize,Short,2023,281.2,20.61,UM / LM,Acrisols,6.1,0.3654387826023338
+Machakos,Maize,Short,2024,417.2,20.98,UM / LM,Acrisols,6.1,1.0771495146783816
+Makueni,Beans (mixed),Long,2020,458.2,23.21,LM / IL,Acrisols,6.2,0.63
+Makueni,Beans (mixed),Long,2021,166.2,23.62,LM / IL,Acrisols,6.2,0.2829198050509526
+Makueni,Beans (mixed),Long,2022,201.5,23.57,LM / IL,Acrisols,6.2,0.26133655774448505
+Makueni,Beans (mixed),Long,2023,286.2,23.96,LM / IL,Acrisols,6.2,0.513
+Makueni,Beans (mixed),Short,2020,775.0,23.66,LM / IL,Acrisols,6.2,1.08
+Makueni,Beans (mixed),Short,2021,406.0,23.21,LM / IL,Acrisols,6.2,0.6843050847457627
+Makueni,Beans (mixed),Short,2022,252.8,23.62,LM / IL,Acrisols,6.2,0.27
+Makueni,Beans (mixed),Short,2023,291.4,23.57,LM / IL,Acrisols,6.2,0.2700047493403694
+Makueni,Beans (mixed),Short,2024,556.7,23.96,LM / IL,Acrisols,6.2,0.526878306878307
+Makueni,Maize,Long,2020,458.2,23.21,LM / IL,Acrisols,6.2,0.4183911759276352
+Makueni,Maize,Long,2021,166.2,23.62,LM / IL,Acrisols,6.2,0.4207438886938527
+Makueni,Maize,Long,2022,201.5,23.57,LM / IL,Acrisols,6.2,0.18
+Makueni,Maize,Long,2023,286.2,23.96,LM / IL,Acrisols,6.2,0.40771480804387566
+Makueni,Maize,Long,2024,316.0,24.26,LM / IL,Acrisols,6.2,0.47137079846631774
+Makueni,Maize,Short,2020,775.0,23.66,LM / IL,Acrisols,6.2,0.9
+Makueni,Maize,Short,2021,406.0,23.21,LM / IL,Acrisols,6.2,0.2822091743119266
+Makueni,Maize,Short,2022,252.8,23.62,LM / IL,Acrisols,6.2,0.2963988583426284
+Makueni,Maize,Short,2023,291.4,23.57,LM / IL,Acrisols,6.2,0.27941117105927105
+Makueni,Maize,Short,2024,556.7,23.96,LM / IL,Acrisols,6.2,0.9
+Makueni,Potato,Annual,2020,1271.9,23.21,LM / IL,Acrisols,6.2,5.695652173913044
+Nyandarua,Beans (mixed),Long,2020,736.6,14.86,UH,Andosols,5.6,0.22230889235569423
+Nyandarua,Beans (mixed),Long,2021,590.6,14.78,UH,Andosols,5.6,0.81
+Nyandarua,Beans (mixed),Long,2022,381.7,14.8,UH,Andosols,5.6,0.864
+Nyandarua,Beans (mixed),Long,2023,528.8,15.16,UH,Andosols,5.6,0.7605296343001261
+Nyandarua,Beans (mixed),Short,2020,1072.0,15.43,UH,Andosols,5.6,1.62
+Nyandarua,Beans (mixed),Short,2021,351.3,14.86,UH,Andosols,5.6,0.2551331058020478
+Nyandarua,Beans (mixed),Short,2022,424.8,14.78,UH,Andosols,5.6,0.2876712328767123
+Nyandarua,Beans (mixed),Short,2023,375.9,14.8,UH,Andosols,5.6,0.28772597526165555
+Nyandarua,Beans (mixed),Short,2024,502.4,15.16,UH,Andosols,5.6,1.08
+Nyandarua,Maize,Long,2020,736.6,14.86,UH,Andosols,5.6,2.25
+Nyandarua,Maize,Long,2021,590.6,14.78,UH,Andosols,5.6,2.1579157894736842
+Nyandarua,Maize,Long,2022,381.7,14.8,UH,Andosols,5.6,1.5807998776009793
+Nyandarua,Maize,Long,2023,528.8,15.16,UH,Andosols,5.6,2.607017142857143
+Nyandarua,Maize,Long,2024,527.7,15.32,UH,Andosols,5.6,2.4197652637124625
+Nyandarua,Maize,Short,2020,1072.0,15.43,UH,Andosols,5.6,1.0799999999999998
+Nyandarua,Maize,Short,2021,351.3,14.86,UH,Andosols,5.6,0.45
+Nyandarua,Maize,Short,2024,502.4,15.16,UH,Andosols,5.6,2.5346938775510206
+Nyandarua,Potato,Annual,2020,1833.6,14.86,UH,Andosols,5.6,11.08244382022472
+Nyeri,Beans (mixed),Long,2020,831.9,17.3,UM / UH,Nitisols,5.5,0.5032037742382272
+Nyeri,Beans (mixed),Long,2021,542.6,16.99,UM / UH,Nitisols,5.5,0.30374882751433036
+Nyeri,Beans (mixed),Long,2022,257.1,17.11,UM / UH,Nitisols,5.5,0.15187927478015417
+Nyeri,Beans (mixed),Long,2023,317.3,17.61,UM / UH,Nitisols,5.5,1.35
+Nyeri,Beans (mixed),Short,2020,1224.4,17.53,UM / UH,Nitisols,5.5,1.44
+Nyeri,Beans (mixed),Short,2021,369.2,17.3,UM / UH,Nitisols,5.5,0.9500459851432613
+Nyeri,Beans (mixed),Short,2022,303.7,16.99,UM / UH,Nitisols,5.5,0.27
+Nyeri,Beans (mixed),Short,2023,226.0,17.11,UM / UH,Nitisols,5.5,0.2699920837364764
+Nyeri,Beans (mixed),Short,2024,373.7,17.61,UM / UH,Nitisols,5.5,0.5434520095430354
+Nyeri,Maize,Long,2020,831.9,17.3,UM / UH,Nitisols,5.5,1.553732491245623
+Nyeri,Maize,Long,2021,542.6,16.99,UM / UH,Nitisols,5.5,1.0020610349402919
+Nyeri,Maize,Long,2022,257.1,17.11,UM / UH,Nitisols,5.5,0.3096533999118813
+Nyeri,Maize,Long,2023,317.3,17.61,UM / UH,Nitisols,5.5,2.4609375
+Nyeri,Maize,Long,2024,576.7,17.64,UM / UH,Nitisols,5.5,1.1131812270954013
+Nyeri,Maize,Short,2020,1224.4,17.53,UM / UH,Nitisols,5.5,1.08
+Nyeri,Maize,Short,2021,369.2,17.3,UM / UH,Nitisols,5.5,1.6406349628055261
+Nyeri,Maize,Short,2022,303.7,16.99,UM / UH,Nitisols,5.5,0.2725004973145017
+Nyeri,Maize,Short,2023,226.0,17.11,UM / UH,Nitisols,5.5,0.11592165898617512
+Nyeri,Maize,Short,2024,373.7,17.61,UM / UH,Nitisols,5.5,0.5371975149632549
+Nyeri,Potato,Annual,2020,1825.8,17.3,UM / UH,Nitisols,5.5,6.784458072742729
+Kirinyaga,Beans (mixed),Long,2020,885.7,20.93,UM,Nitisols,5.5,0.2507501655472519
+Kirinyaga,Beans (mixed),Long,2021,468.7,21.2,UM,Nitisols,5.5,0.2025021284646675
+Kirinyaga,Beans (mixed),Long,2022,257.9,21.28,UM,Nitisols,5.5,0.224995743070665
+Kirinyaga,Beans (mixed),Long,2023,453.1,21.36,UM,Nitisols,5.5,1.4045796460176991
+Kirinyaga,Beans (mixed),Short,2020,1197.6,21.21,UM,Nitisols,5.5,1.26
+Kirinyaga,Beans (mixed),Short,2021,334.9,20.93,UM,Nitisols,5.5,0.16092534599454492
+Kirinyaga,Beans (mixed),Short,2022,269.0,21.2,UM,Nitisols,5.5,0.23435995102707113
+Kirinyaga,Beans (mixed),Short,2023,256.0,21.28,UM,Nitisols,5.5,0.23436628500170045
+Kirinyaga,Beans (mixed),Short,2024,431.7,21.36,UM,Nitisols,5.5,0.9
+Kirinyaga,Maize,Long,2020,885.7,20.93,UM,Nitisols,5.5,1.183018936414786
+Kirinyaga,Maize,Long,2021,468.7,21.2,UM,Nitisols,5.5,1.4009382730947928
+Kirinyaga,Maize,Long,2022,257.9,21.28,UM,Nitisols,5.5,0.910745012468828
+Kirinyaga,Maize,Long,2023,453.1,21.36,UM,Nitisols,5.5,0.5716625271654766
+Kirinyaga,Maize,Long,2024,481.6,21.39,UM,Nitisols,5.5,1.2354181906851986
+Kirinyaga,Maize,Short,2020,1197.6,21.21,UM,Nitisols,5.5,1.26
+Kirinyaga,Maize,Short,2021,334.9,20.93,UM,Nitisols,5.5,0.2999247281851129
+Kirinyaga,Maize,Short,2022,269.0,21.2,UM,Nitisols,5.5,0.657567895002524
+Kirinyaga,Maize,Short,2023,256.0,21.28,UM,Nitisols,5.5,0.6287489139878367
+Kirinyaga,Maize,Short,2024,431.7,21.36,UM,Nitisols,5.5,0.599847365486479
+Kirinyaga,Potato,Annual,2020,1716.8,20.93,UM,Nitisols,5.5,9.610535405872193
+Murang'a,Beans (mixed),Long,2020,994.0,18.87,UM,Nitisols,5.4,0.366059383229972
+Murang'a,Beans (mixed),Long,2021,604.1,18.84,UM,Nitisols,5.4,0.45
+Murang'a,Beans (mixed),Long,2022,260.4,18.83,UM,Nitisols,5.4,0.5850018857645728
+Murang'a,Beans (mixed),Long,2023,369.8,19.18,UM,Nitisols,5.4,0.7694717631136447
+Murang'a,Beans (mixed),Short,2020,1316.2,19.08,UM,Nitisols,5.4,1.6199999999999999
+Murang'a,Beans (mixed),Short,2021,390.3,18.87,UM,Nitisols,5.4,1.3499999999999999
+Murang'a,Beans (mixed),Short,2022,273.1,18.84,UM,Nitisols,5.4,0.35350002490411914
+Murang'a,Beans (mixed),Short,2023,257.6,18.83,UM,Nitisols,5.4,0.35350738834467876
+Murang'a,Beans (mixed),Short,2024,394.5,19.18,UM,Nitisols,5.4,0.562502073923864
+Murang'a,Maize,Long,2020,994.0,18.87,UM,Nitisols,5.4,1.2749734012126759
+Murang'a,Maize,Long,2021,604.1,18.84,UM,Nitisols,5.4,0.8962216193060117
+Murang'a,Maize,Long,2022,260.4,18.83,UM,Nitisols,5.4,0.738
+Murang'a,Maize,Long,2023,369.8,19.18,UM,Nitisols,5.4,0.8993576017130621
+Murang'a,Maize,Long,2024,518.1,19.25,UM,Nitisols,5.4,1.0143222297756627
+Murang'a,Maize,Short,2020,1316.2,19.08,UM,Nitisols,5.4,1.35
+Murang'a,Maize,Short,2021,390.3,18.87,UM,Nitisols,5.4,0.72
+Murang'a,Maize,Short,2022,273.1,18.84,UM,Nitisols,5.4,0.4511272691782159
+Murang'a,Maize,Short,2023,257.6,18.83,UM,Nitisols,5.4,0.32222986475809823
+Murang'a,Maize,Short,2024,394.5,19.18,UM,Nitisols,5.4,0.7200000000000001
+Murang'a,Potato,Annual,2020,2000.1,18.87,UM,Nitisols,5.4,5.180486746407845
+Kiambu,Beans (mixed),Long,2020,802.4,18.93,UM / UH,Nitisols,5.5,0.7252716950527169
+Kiambu,Beans (mixed),Long,2021,489.5,18.96,UM / UH,Nitisols,5.5,0.675
+Kiambu,Beans (mixed),Long,2022,207.4,19.0,UM / UH,Nitisols,5.5,0.3375
+Kiambu,Beans (mixed),Long,2023,316.9,19.47,UM / UH,Nitisols,5.5,0.9
+Kiambu,Beans (mixed),Short,2020,1150.0,19.34,UM / UH,Nitisols,5.5,1.35
+Kiambu,Beans (mixed),Short,2021,306.7,18.93,UM / UH,Nitisols,5.5,0.09476886022842047
+Kiambu,Beans (mixed),Short,2022,236.3,18.96,UM / UH,Nitisols,5.5,0.20249999999999999
+Kiambu,Beans (mixed),Short,2023,185.0,19.0,UM / UH,Nitisols,5.5,0.20250209360751836
+Kiambu,Beans (mixed),Short,2024,279.2,19.47,UM / UH,Nitisols,5.5,0.2238349530393947
+Kiambu,Maize,Long,2020,802.4,18.93,UM / UH,Nitisols,5.5,1.259232449297972
+Kiambu,Maize,Long,2021,489.5,18.96,UM / UH,Nitisols,5.5,1.0406410714285714
+Kiambu,Maize,Long,2022,207.4,19.0,UM / UH,Nitisols,5.5,1.1097931034482758
+Kiambu,Maize,Long,2023,316.9,19.47,UM / UH,Nitisols,5.5,1.215
+Kiambu,Maize,Long,2024,355.8,19.43,UM / UH,Nitisols,5.5,1.0794474513769108
+Kiambu,Maize,Short,2020,1150.0,19.34,UM / UH,Nitisols,5.5,1.35
+Kiambu,Maize,Short,2021,306.7,18.93,UM / UH,Nitisols,5.5,0.39219913759310077
+Kiambu,Maize,Short,2022,236.3,18.96,UM / UH,Nitisols,5.5,0.8343522056269538
+Kiambu,Maize,Short,2023,185.0,19.0,UM / UH,Nitisols,5.5,0.5959806475623372
+Kiambu,Maize,Short,2024,279.2,19.47,UM / UH,Nitisols,5.5,0.7843953351626813
+Kiambu,Potato,Annual,2020,1622.5,18.93,UM / UH,Nitisols,5.5,6.536768662621999
+Turkana,Maize,Long,2020,163.5,28.36,IL,Calcisols,7.6,1.3499999999999999
+Turkana,Maize,Long,2021,57.2,29.68,IL,Calcisols,7.6,0.2834042553191489
+Turkana,Maize,Long,2022,152.9,29.49,IL,Calcisols,7.6,0.312
+Turkana,Maize,Long,2023,204.0,29.5,IL,Calcisols,7.6,0.6328125
+Turkana,Maize,Long,2024,226.0,29.71,IL,Calcisols,7.6,0.7485627836611195
+Turkana,Maize,Short,2020,199.3,29.3,IL,Calcisols,7.6,0.72
+Turkana,Maize,Short,2021,78.6,28.36,IL,Calcisols,7.6,0.4499036402569593
+Turkana,Maize,Short,2022,5.0,29.68,IL,Calcisols,7.6,0.7482446808510638
+Turkana,Maize,Short,2024,162.9,29.5,IL,Calcisols,7.6,1.1082650602409638
+West Pokot,Beans (mixed),Long,2020,219.2,25.97,UM / IL,Cambisols,6.0,0.8537992804676959
+West Pokot,Beans (mixed),Long,2021,127.5,27.68,UM / IL,Cambisols,6.0,0.025295668281561698
+West Pokot,Beans (mixed),Long,2022,104.8,27.65,UM / IL,Cambisols,6.0,0.025295383701944483
+West Pokot,Beans (mixed),Long,2023,198.5,27.96,UM / IL,Cambisols,6.0,0.35764270032930845
+West Pokot,Beans (mixed),Short,2020,255.5,26.91,UM / IL,Cambisols,6.0,1.35
+West Pokot,Beans (mixed),Short,2024,167.2,27.96,UM / IL,Cambisols,6.0,1.2388117283950617
+West Pokot,Maize,Long,2020,219.2,25.97,UM / IL,Cambisols,6.0,2.7
+West Pokot,Maize,Long,2021,127.5,27.68,UM / IL,Cambisols,6.0,1.8
+West Pokot,Maize,Long,2022,104.8,27.65,UM / IL,Cambisols,6.0,1.8213809979494189
+West Pokot,Maize,Long,2023,198.5,27.96,UM / IL,Cambisols,6.0,1.62
+West Pokot,Maize,Long,2024,225.1,27.83,UM / IL,Cambisols,6.0,2.0584483603544736
+West Pokot,Maize,Short,2023,31.2,27.65,UM / IL,Cambisols,6.0,1.8985597826086955
+West Pokot,Potato,Annual,2020,1031.2,25.97,UM / IL,Cambisols,6.0,10.0
+Samburu,Beans (mixed),Long,2020,223.7,21.98,IL / UH,Calcisols,7.0,0.045
+Samburu,Beans (mixed),Long,2021,123.9,23.05,IL / UH,Calcisols,7.0,0.269625
+Samburu,Beans (mixed),Long,2023,218.4,22.8,IL / UH,Calcisols,7.0,0.45
+Samburu,Beans (mixed),Short,2020,419.4,22.55,IL / UH,Calcisols,7.0,1.26
+Samburu,Beans (mixed),Short,2021,186.3,21.98,IL / UH,Calcisols,7.0,0.45694148936170215
+Samburu,Beans (mixed),Short,2022,49.7,23.05,IL / UH,Calcisols,7.0,0.19878402903811251
+Samburu,Beans (mixed),Short,2023,39.5,23.13,IL / UH,Calcisols,7.0,0.19878971255673222
+Samburu,Beans (mixed),Short,2024,199.1,22.8,IL / UH,Calcisols,7.0,0.2925
+Samburu,Maize,Long,2020,223.7,21.98,IL / UH,Calcisols,7.0,0.45
+Samburu,Maize,Long,2021,123.9,23.05,IL / UH,Calcisols,7.0,0.46875
+Samburu,Maize,Long,2022,81.2,23.13,IL / UH,Calcisols,7.0,0.014331210191082803
+Samburu,Maize,Long,2023,218.4,22.8,IL / UH,Calcisols,7.0,0.9
+Samburu,Maize,Long,2024,248.2,22.68,IL / UH,Calcisols,7.0,2.5805362116991644
+Samburu,Maize,Short,2020,419.4,22.55,IL / UH,Calcisols,7.0,0.45
+Samburu,Maize,Short,2021,186.3,21.98,IL / UH,Calcisols,7.0,0.5559763313609467
+Samburu,Maize,Short,2022,49.7,23.05,IL / UH,Calcisols,7.0,0.16229032258064516
+Samburu,Maize,Short,2023,39.5,23.13,IL / UH,Calcisols,7.0,0.11592165898617512
+Samburu,Maize,Short,2024,199.1,22.8,IL / UH,Calcisols,7.0,4.9
+Samburu,Potato,Annual,2020,683.0,21.98,IL / UH,Calcisols,7.0,8.0
+Trans Nzoia,Beans (mixed),Long,2020,495.7,18.5,UM,Nitisols,5.6,0.45
+Trans Nzoia,Beans (mixed),Long,2021,410.5,18.9,UM,Nitisols,5.6,0.45
+Trans Nzoia,Beans (mixed),Long,2022,356.6,18.57,UM,Nitisols,5.6,0.404135264175512
+Trans Nzoia,Beans (mixed),Long,2023,345.3,19.04,UM,Nitisols,5.6,0.36
+Trans Nzoia,Beans (mixed),Short,2020,419.9,19.01,UM,Nitisols,5.6,1.53
+Trans Nzoia,Beans (mixed),Short,2021,281.3,18.5,UM,Nitisols,5.6,0.5152294603490033
+Trans Nzoia,Beans (mixed),Short,2022,166.5,18.9,UM,Nitisols,5.6,0.6075054651445226
+Trans Nzoia,Beans (mixed),Short,2023,190.4,18.57,UM,Nitisols,5.6,0.6075546558704453
+Trans Nzoia,Beans (mixed),Short,2024,309.8,19.04,UM,Nitisols,5.6,0.36
+Trans Nzoia,Maize,Long,2020,495.7,18.5,UM,Nitisols,5.6,4.794474355341457
+Trans Nzoia,Maize,Long,2021,410.5,18.9,UM,Nitisols,5.6,3.878750832461231
+Trans Nzoia,Maize,Long,2022,356.6,18.57,UM,Nitisols,5.6,3.96
+Trans Nzoia,Maize,Long,2023,345.3,19.04,UM,Nitisols,5.6,4.75785896346644
+Trans Nzoia,Maize,Long,2024,398.2,18.94,UM,Nitisols,5.6,3.7751150944457392
+Trans Nzoia,Maize,Short,2021,281.3,18.5,UM,Nitisols,5.6,4.05
+Trans Nzoia,Potato,Annual,2020,1853.9,18.5,UM,Nitisols,5.6,5.654152445961319
+Uasin Gishu,Beans (mixed),Long,2020,543.0,17.25,UM,Nitisols,5.7,0.72
+Uasin Gishu,Beans (mixed),Long,2021,300.6,17.69,UM,Nitisols,5.7,0.9
+Uasin Gishu,Beans (mixed),Long,2022,170.4,17.67,UM,Nitisols,5.7,0.8354295837023915
+Uasin Gishu,Beans (mixed),Long,2023,311.3,18.13,UM,Nitisols,5.7,0.7340302613480055
+Uasin Gishu,Beans (mixed),Short,2020,303.5,17.95,UM,Nitisols,5.7,1.62
+Uasin Gishu,Beans (mixed),Short,2021,97.2,17.25,UM,Nitisols,5.7,0.98796992481203
+Uasin Gishu,Beans (mixed),Short,2024,156.2,18.13,UM,Nitisols,5.7,1.0360213204951856
+Uasin Gishu,Maize,Long,2020,543.0,17.25,UM,Nitisols,5.7,4.5
+Uasin Gishu,Maize,Long,2021,300.6,17.69,UM,Nitisols,5.7,3.30283846970291
+Uasin Gishu,Maize,Long,2022,170.4,17.67,UM,Nitisols,5.7,3.6
+Uasin Gishu,Maize,Long,2023,311.3,18.13,UM,Nitisols,5.7,4.238787235042534
+Uasin Gishu,Maize,Long,2024,280.7,17.94,UM,Nitisols,5.7,4.253788638759479
+Uasin Gishu,Potato,Annual,2020,1605.6,17.25,UM,Nitisols,5.7,7.829072820229377
+Elgeyo-Marakwet,Beans (mixed),Long,2020,493.8,23.84,UH / LM escarpment,Nitisols,5.7,0.5116732213085449
+Elgeyo-Marakwet,Beans (mixed),Long,2021,263.6,25.16,UH / LM escarpment,Nitisols,5.7,0.5376
+Elgeyo-Marakwet,Beans (mixed),Long,2022,278.1,25.03,UH / LM escarpment,Nitisols,5.7,0.5160981818181819
+Elgeyo-Marakwet,Beans (mixed),Long,2023,384.1,25.39,UH / LM escarpment,Nitisols,5.7,0.738
+Elgeyo-Marakwet,Beans (mixed),Short,2020,650.1,24.79,UH / LM escarpment,Nitisols,5.7,1.08
+Elgeyo-Marakwet,Beans (mixed),Short,2021,198.1,23.84,UH / LM escarpment,Nitisols,5.7,0.511661456007146
+Elgeyo-Marakwet,Beans (mixed),Short,2022,137.7,25.16,UH / LM escarpment,Nitisols,5.7,0.6058234456573327
+Elgeyo-Marakwet,Beans (mixed),Short,2023,79.7,25.03,UH / LM escarpment,Nitisols,5.7,0.6059335443037974
+Elgeyo-Marakwet,Beans (mixed),Short,2024,433.5,25.39,UH / LM escarpment,Nitisols,5.7,0.48214285714285715
+Elgeyo-Marakwet,Maize,Long,2020,493.8,23.84,UH / LM escarpment,Nitisols,5.7,3.1072674418604653
+Elgeyo-Marakwet,Maize,Long,2021,263.6,25.16,UH / LM escarpment,Nitisols,5.7,2.993543046357616
+Elgeyo-Marakwet,Maize,Long,2022,278.1,25.03,UH / LM escarpment,Nitisols,5.7,3.15
+Elgeyo-Marakwet,Maize,Long,2023,384.1,25.39,UH / LM escarpment,Nitisols,5.7,3.024
+Elgeyo-Marakwet,Maize,Long,2024,297.0,24.81,UH / LM escarpment,Nitisols,5.7,3.8470730482583644
+Elgeyo-Marakwet,Maize,Short,2021,198.1,23.84,UH / LM escarpment,Nitisols,5.7,2.8981208053691274
+Elgeyo-Marakwet,Maize,Short,2022,137.7,25.16,UH / LM escarpment,Nitisols,5.7,1.3366759776536312
+Elgeyo-Marakwet,Maize,Short,2023,79.7,25.03,UH / LM escarpment,Nitisols,5.7,0.9534262948207172
+Elgeyo-Marakwet,Maize,Short,2024,433.5,25.39,UH / LM escarpment,Nitisols,5.7,1.8522137404580152
+Elgeyo-Marakwet,Potato,Annual,2020,1320.8,23.84,UH / LM escarpment,Nitisols,5.7,13.5787057698438
+Nandi,Beans (mixed),Long,2020,882.3,17.77,UH / UM,Nitisols,5.5,0.5265686208065063
+Nandi,Beans (mixed),Long,2021,642.2,17.91,UH / UM,Nitisols,5.5,0.9027777777777778
+Nandi,Beans (mixed),Long,2022,638.6,17.55,UH / UM,Nitisols,5.5,0.8775
+Nandi,Beans (mixed),Long,2023,622.7,17.94,UH / UM,Nitisols,5.5,0.20225054945054943
+Nandi,Beans (mixed),Short,2020,977.9,18.24,UH / UM,Nitisols,5.5,1.62
+Nandi,Beans (mixed),Short,2021,564.4,17.77,UH / UM,Nitisols,5.5,1.226152761601177
+Nandi,Beans (mixed),Short,2022,302.9,17.91,UH / UM,Nitisols,5.5,0.7708961627458542
+Nandi,Beans (mixed),Short,2023,501.8,17.55,UH / UM,Nitisols,5.5,0.7708914152573012
+Nandi,Beans (mixed),Short,2024,655.3,17.94,UH / UM,Nitisols,5.5,0.7587664907651714
+Nandi,Maize,Long,2020,882.3,17.77,UH / UM,Nitisols,5.5,2.895780821917808
+Nandi,Maize,Long,2021,642.2,17.91,UH / UM,Nitisols,5.5,2.756508422664625
+Nandi,Maize,Long,2022,638.6,17.55,UH / UM,Nitisols,5.5,3.035721643991333
+Nandi,Maize,Long,2023,622.7,17.94,UH / UM,Nitisols,5.5,2.786893019726859
+Nandi,Maize,Long,2024,632.9,17.9,UH / UM,Nitisols,5.5,2.482671650569589
+Nandi,Maize,Short,2020,977.9,18.24,UH / UM,Nitisols,5.5,2.16
+Nandi,Maize,Short,2021,564.4,17.77,UH / UM,Nitisols,5.5,0.7533698920926942
+Nandi,Maize,Short,2022,302.9,17.91,UH / UM,Nitisols,5.5,0.5193589743589744
+Nandi,Maize,Short,2023,501.8,17.55,UH / UM,Nitisols,5.5,0.370989010989011
+Nandi,Maize,Short,2024,655.3,17.94,UH / UM,Nitisols,5.5,1.6915269886363637
+Nandi,Potato,Annual,2020,2428.8,17.77,UH / UM,Nitisols,5.5,12.653530377668309
+Baringo,Beans (mixed),Long,2020,583.8,21.1,UM / IL (mixed),Cambisols,6.2,0.9470612709502688
+Baringo,Beans (mixed),Long,2021,266.6,22.25,UM / IL (mixed),Cambisols,6.2,0.6749999999999999
+Baringo,Beans (mixed),Long,2022,319.2,22.18,UM / IL (mixed),Cambisols,6.2,0.2817076487252125
+Baringo,Beans (mixed),Long,2023,384.2,22.67,UM / IL (mixed),Cambisols,6.2,1.35
+Baringo,Beans (mixed),Short,2020,526.3,22.06,UM / IL (mixed),Cambisols,6.2,1.26
+Baringo,Beans (mixed),Short,2021,201.3,21.1,UM / IL (mixed),Cambisols,6.2,0.5184000000000001
+Baringo,Beans (mixed),Short,2022,187.3,22.25,UM / IL (mixed),Cambisols,6.2,0.5203407190635452
+Baringo,Beans (mixed),Short,2023,136.1,22.18,UM / IL (mixed),Cambisols,6.2,0.5203257272252221
+Baringo,Beans (mixed),Short,2024,389.5,22.67,UM / IL (mixed),Cambisols,6.2,1.35
+Baringo,Maize,Long,2020,583.8,21.1,UM / IL (mixed),Cambisols,6.2,2.310142386122603
+Baringo,Maize,Long,2021,266.6,22.25,UM / IL (mixed),Cambisols,6.2,1.0604526590097483
+Baringo,Maize,Long,2022,319.2,22.18,UM / IL (mixed),Cambisols,6.2,1.35
+Baringo,Maize,Long,2023,384.2,22.67,UM / IL (mixed),Cambisols,6.2,1.8
+Baringo,Maize,Long,2024,408.4,22.17,UM / IL (mixed),Cambisols,6.2,2.3724949417092205
+Baringo,Maize,Short,2020,526.3,22.06,UM / IL (mixed),Cambisols,6.2,1.0799999999999998
+Baringo,Maize,Short,2021,201.3,21.1,UM / IL (mixed),Cambisols,6.2,0.8921739130434783
+Baringo,Maize,Short,2022,187.3,22.25,UM / IL (mixed),Cambisols,6.2,1.011601229088426
+Baringo,Maize,Short,2023,136.1,22.18,UM / IL (mixed),Cambisols,6.2,0.7225018288222385
+Baringo,Maize,Short,2024,389.5,22.67,UM / IL (mixed),Cambisols,6.2,1.7823913043478259
+Baringo,Potato,Annual,2020,1795.0,21.1,UM / IL (mixed),Cambisols,6.2,13.444840915848944
+Laikipia,Beans (mixed),Long,2020,438.2,18.07,UM / IL,Phaeozems,6.5,0.72
+Laikipia,Beans (mixed),Long,2021,153.7,18.46,UM / IL,Phaeozems,6.5,0.34051459805359285
+Laikipia,Beans (mixed),Long,2022,199.2,18.48,UM / IL,Phaeozems,6.5,0.22993717179294826
+Laikipia,Beans (mixed),Long,2023,251.6,18.82,UM / IL,Phaeozems,6.5,0.4373504784688995
+Laikipia,Beans (mixed),Short,2020,557.1,18.56,UM / IL,Phaeozems,6.5,1.35
+Laikipia,Beans (mixed),Short,2021,302.0,18.07,UM / IL,Phaeozems,6.5,0.5446883005977797
+Laikipia,Beans (mixed),Short,2022,100.6,18.46,UM / IL,Phaeozems,6.5,0.19106816584680253
+Laikipia,Beans (mixed),Short,2023,122.5,18.48,UM / IL,Phaeozems,6.5,0.1910128805620609
+Laikipia,Beans (mixed),Short,2024,232.8,18.82,UM / IL,Phaeozems,6.5,0.8035714285714286
+Laikipia,Maize,Long,2020,438.2,18.07,UM / IL,Phaeozems,6.5,1.62
+Laikipia,Maize,Long,2021,153.7,18.46,UM / IL,Phaeozems,6.5,1.1168823529411764
+Laikipia,Maize,Long,2022,199.2,18.48,UM / IL,Phaeozems,6.5,0.45
+Laikipia,Maize,Long,2023,251.6,18.82,UM / IL,Phaeozems,6.5,1.0517241379310345
+Laikipia,Maize,Long,2024,272.7,18.83,UM / IL,Phaeozems,6.5,1.6838893086513034
+Laikipia,Maize,Short,2020,557.1,18.56,UM / IL,Phaeozems,6.5,1.35
+Laikipia,Maize,Short,2021,302.0,18.07,UM / IL,Phaeozems,6.5,0.891145703611457
+Laikipia,Maize,Short,2022,100.6,18.46,UM / IL,Phaeozems,6.5,0.3849945385035499
+Laikipia,Maize,Short,2023,122.5,18.48,UM / IL,Phaeozems,6.5,0.25823076923076926
+Laikipia,Maize,Short,2024,232.8,18.82,UM / IL,Phaeozems,6.5,3.4447956403269755
+Laikipia,Potato,Annual,2020,1199.4,18.07,UM / IL,Phaeozems,6.5,11.083743842364532
+Nakuru,Beans (mixed),Long,2020,401.1,17.15,UH / UM,Andosols,6.2,0.4970460901087519
+Nakuru,Beans (mixed),Long,2021,235.2,17.41,UH / UM,Andosols,6.2,0.42768132403050463
+Nakuru,Beans (mixed),Long,2022,109.8,17.46,UH / UM,Andosols,6.2,0.4253346774193549
+Nakuru,Beans (mixed),Long,2023,145.5,18.03,UH / UM,Andosols,6.2,0.8825806451612903
+Nakuru,Beans (mixed),Short,2020,550.8,17.88,UH / UM,Andosols,6.2,1.62
+Nakuru,Beans (mixed),Short,2021,163.6,17.15,UH / UM,Andosols,6.2,0.790282819755171
+Nakuru,Beans (mixed),Short,2022,166.9,17.41,UH / UM,Andosols,6.2,0.47527376553577433
+Nakuru,Beans (mixed),Short,2023,121.5,17.46,UH / UM,Andosols,6.2,0.4752554233729881
+Nakuru,Beans (mixed),Short,2024,216.2,18.03,UH / UM,Andosols,6.2,0.6695058429884139
+Nakuru,Maize,Long,2020,401.1,17.15,UH / UM,Andosols,6.2,2.508874770473742
+Nakuru,Maize,Long,2021,235.2,17.41,UH / UM,Andosols,6.2,1.9875282475444944
+Nakuru,Maize,Long,2022,109.8,17.46,UH / UM,Andosols,6.2,2.0995450229569608
+Nakuru,Maize,Long,2023,145.5,18.03,UH / UM,Andosols,6.2,2.9158456093361393
+Nakuru,Maize,Long,2024,329.9,17.9,UH / UM,Andosols,6.2,2.568495380828491
+Nakuru,Maize,Short,2022,166.9,17.41,UH / UM,Andosols,6.2,0.1159990574929312
+Nakuru,Maize,Short,2023,121.5,17.46,UH / UM,Andosols,6.2,0.08290909090909092
+Nakuru,Maize,Short,2024,216.2,18.03,UH / UM,Andosols,6.2,1.5304290822407627
+Nakuru,Potato,Annual,2020,1065.8,17.15,UH / UM,Andosols,6.2,10.480501427330271
+Narok,Beans (mixed),Long,2020,467.8,17.7,UH / UM,Phaeozems,6.4,0.44343636363636363
+Narok,Beans (mixed),Long,2021,185.5,18.03,UH / UM,Phaeozems,6.4,0.5062514159848962
+Narok,Beans (mixed),Long,2022,97.4,17.71,UH / UM,Phaeozems,6.4,0.45
+Narok,Beans (mixed),Long,2023,248.9,18.58,UH / UM,Phaeozems,6.4,0.5774419290445513
+Narok,Beans (mixed),Short,2020,601.7,18.58,UH / UM,Phaeozems,6.4,1.44
+Narok,Beans (mixed),Short,2021,123.5,17.7,UH / UM,Phaeozems,6.4,0.36
+Narok,Beans (mixed),Short,2022,115.1,18.03,UH / UM,Phaeozems,6.4,0.27
+Narok,Beans (mixed),Short,2023,150.7,17.71,UH / UM,Phaeozems,6.4,0.27000450157555145
+Narok,Beans (mixed),Short,2024,196.4,18.58,UH / UM,Phaeozems,6.4,0.7346605832665392
+Narok,Maize,Long,2020,467.8,17.7,UH / UM,Phaeozems,6.4,2.4174828519855596
+Narok,Maize,Long,2021,185.5,18.03,UH / UM,Phaeozems,6.4,1.5733089679600707
+Narok,Maize,Long,2022,97.4,17.71,UH / UM,Phaeozems,6.4,1.35
+Narok,Maize,Long,2023,248.9,18.58,UH / UM,Phaeozems,6.4,0.91125
+Narok,Maize,Long,2024,324.2,18.13,UH / UM,Phaeozems,6.4,1.9548324928111316
+Narok,Maize,Short,2020,601.7,18.58,UH / UM,Phaeozems,6.4,2.7
+Narok,Maize,Short,2021,123.5,17.7,UH / UM,Phaeozems,6.4,1.7106829130065175
+Narok,Maize,Short,2022,115.1,18.03,UH / UM,Phaeozems,6.4,0.4756052001368457
+Narok,Maize,Short,2023,150.7,17.71,UH / UM,Phaeozems,6.4,0.06428509364742228
+Narok,Maize,Short,2024,196.4,18.58,UH / UM,Phaeozems,6.4,1.35
+Narok,Potato,Annual,2020,1153.2,17.7,UH / UM,Phaeozems,6.4,7.046634615384615
+Kajiado,Beans (mixed),Long,2020,473.1,18.73,UM / IL,Phaeozems,6.8,0.6750478316326531
+Kajiado,Beans (mixed),Long,2021,211.9,18.99,UM / IL,Phaeozems,6.8,0.4969697771661462
+Kajiado,Beans (mixed),Long,2022,70.5,18.96,UM / IL,Phaeozems,6.8,0.14296875
+Kajiado,Beans (mixed),Long,2023,233.3,19.64,UM / IL,Phaeozems,6.8,0.22299893572717597
+Kajiado,Beans (mixed),Short,2020,687.1,19.34,UM / IL,Phaeozems,6.8,1.26
+Kajiado,Beans (mixed),Short,2021,112.1,18.73,UM / IL,Phaeozems,6.8,0.8932912215135882
+Kajiado,Beans (mixed),Short,2022,95.2,18.99,UM / IL,Phaeozems,6.8,0.28014416775884665
+Kajiado,Beans (mixed),Short,2023,111.6,18.96,UM / IL,Phaeozems,6.8,0.28014416775884665
+Kajiado,Beans (mixed),Short,2024,196.2,19.64,UM / IL,Phaeozems,6.8,0.8925191854190815
+Kajiado,Maize,Long,2020,473.1,18.73,UM / IL,Phaeozems,6.8,0.715352581898945
+Kajiado,Maize,Long,2021,211.9,18.99,UM / IL,Phaeozems,6.8,0.6432908545727136
+Kajiado,Maize,Long,2022,70.5,18.96,UM / IL,Phaeozems,6.8,0.46774362818590703
+Kajiado,Maize,Long,2023,233.3,19.64,UM / IL,Phaeozems,6.8,0.09515301085883514
+Kajiado,Maize,Long,2024,223.7,19.71,UM / IL,Phaeozems,6.8,0.3808857808857809
+Kajiado,Maize,Short,2020,687.1,19.34,UM / IL,Phaeozems,6.8,1.08
+Kajiado,Maize,Short,2021,112.1,18.73,UM / IL,Phaeozems,6.8,0.4499954249694998
+Kajiado,Maize,Short,2022,95.2,18.99,UM / IL,Phaeozems,6.8,0.15683838912133893
+Kajiado,Maize,Short,2023,111.6,18.96,UM / IL,Phaeozems,6.8,0.11203138133931073
+Kajiado,Maize,Short,2024,196.2,19.64,UM / IL,Phaeozems,6.8,2.103552029295087
+Kajiado,Potato,Annual,2020,936.9,18.73,UM / IL,Phaeozems,6.8,0.40823008849557524
+Kericho,Beans (mixed),Long,2020,818.6,16.65,UH,Nitisols,5.4,0.8087222188941472
+Kericho,Beans (mixed),Long,2021,612.1,16.72,UH,Nitisols,5.4,1.0680296087416286
+Kericho,Beans (mixed),Long,2022,488.1,16.47,UH,Nitisols,5.4,0.7877945292046583
+Kericho,Beans (mixed),Long,2023,620.6,16.84,UH,Nitisols,5.4,1.17
+Kericho,Beans (mixed),Short,2020,802.1,17.15,UH,Nitisols,5.4,1.53
+Kericho,Beans (mixed),Short,2021,463.5,16.65,UH,Nitisols,5.4,0.72
+Kericho,Beans (mixed),Short,2022,295.8,16.72,UH,Nitisols,5.4,0.5748186528497409
+Kericho,Beans (mixed),Short,2023,410.7,16.47,UH,Nitisols,5.4,0.5748470672903923
+Kericho,Beans (mixed),Short,2024,625.3,16.84,UH,Nitisols,5.4,0.9
+Kericho,Maize,Long,2020,818.6,16.65,UH,Nitisols,5.4,2.7473326162165304
+Kericho,Maize,Long,2021,612.1,16.72,UH,Nitisols,5.4,2.834237766624843
+Kericho,Maize,Long,2022,488.1,16.47,UH,Nitisols,5.4,2.88
+Kericho,Maize,Long,2023,620.6,16.84,UH,Nitisols,5.4,2.542595449286541
+Kericho,Maize,Long,2024,535.1,16.97,UH,Nitisols,5.4,2.8782282134135815
+Kericho,Maize,Short,2021,463.5,16.65,UH,Nitisols,5.4,0.3760738507912585
+Kericho,Maize,Short,2022,295.8,16.72,UH,Nitisols,5.4,1.0673875432525952
+Kericho,Maize,Short,2023,410.7,16.47,UH,Nitisols,5.4,0.7617777777777778
+Kericho,Potato,Annual,2020,2209.2,16.65,UH,Nitisols,5.4,11.0
+Bomet,Beans (mixed),Long,2020,622.5,17.03,UH / UM,Nitisols,5.6,0.4714285714285714
+Bomet,Beans (mixed),Long,2021,473.1,16.92,UH / UM,Nitisols,5.6,0.5625
+Bomet,Beans (mixed),Long,2022,465.3,16.71,UH / UM,Nitisols,5.6,0.9
+Bomet,Beans (mixed),Long,2023,593.6,17.29,UH / UM,Nitisols,5.6,1.0862068965517242
+Bomet,Beans (mixed),Short,2020,730.7,17.81,UH / UM,Nitisols,5.6,1.44
+Bomet,Beans (mixed),Short,2021,429.5,17.03,UH / UM,Nitisols,5.6,0.6157966963151207
+Bomet,Beans (mixed),Short,2022,327.8,16.92,UH / UM,Nitisols,5.6,1.185176271360394
+Bomet,Beans (mixed),Short,2023,382.6,16.71,UH / UM,Nitisols,5.6,1.185195005131714
+Bomet,Beans (mixed),Short,2024,570.8,17.29,UH / UM,Nitisols,5.6,1.35
+Bomet,Maize,Long,2020,622.5,17.03,UH / UM,Nitisols,5.6,1.5287428571428572
+Bomet,Maize,Long,2021,473.1,16.92,UH / UM,Nitisols,5.6,2.0249985372037838
+Bomet,Maize,Long,2022,465.3,16.71,UH / UM,Nitisols,5.6,1.575
+Bomet,Maize,Long,2023,593.6,17.29,UH / UM,Nitisols,5.6,2.8899
+Bomet,Maize,Long,2024,516.1,17.41,UH / UM,Nitisols,5.6,2.560597014925373
+Bomet,Maize,Short,2021,429.5,17.03,UH / UM,Nitisols,5.6,1.2059634286969414
+Bomet,Maize,Short,2022,327.8,16.92,UH / UM,Nitisols,5.6,0.6451906877010262
+Bomet,Maize,Short,2023,382.6,16.71,UH / UM,Nitisols,5.6,0.06428571428571428
+Bomet,Maize,Short,2024,570.8,17.29,UH / UM,Nitisols,5.6,3.031025957972806
+Bomet,Potato,Annual,2020,1781.7,17.03,UH / UM,Nitisols,5.6,10.300623936471922
+Kakamega,Beans (mixed),Long,2020,787.1,20.21,UM / LM,Nitisols,5.3,0.41380667824120804
+Kakamega,Beans (mixed),Long,2021,468.4,20.45,UM / LM,Nitisols,5.3,0.414
+Kakamega,Beans (mixed),Long,2022,393.5,20.07,UM / LM,Nitisols,5.3,0.413999284351145
+Kakamega,Beans (mixed),Long,2023,466.3,20.58,UM / LM,Nitisols,5.3,0.31681381957773513
+Kakamega,Beans (mixed),Short,2020,652.1,20.63,UM / LM,Nitisols,5.3,1.6199999999999999
+Kakamega,Beans (mixed),Short,2021,345.5,20.21,UM / LM,Nitisols,5.3,0.3760738507912585
+Kakamega,Beans (mixed),Short,2022,148.4,20.45,UM / LM,Nitisols,5.3,0.54
+Kakamega,Beans (mixed),Short,2023,343.6,20.07,UM / LM,Nitisols,5.3,0.54
+Kakamega,Beans (mixed),Short,2024,393.9,20.58,UM / LM,Nitisols,5.3,0.27
+Kakamega,Maize,Long,2020,787.1,20.21,UM / LM,Nitisols,5.3,2.785301698670606
+Kakamega,Maize,Long,2021,468.4,20.45,UM / LM,Nitisols,5.3,2.4453
+Kakamega,Maize,Long,2022,393.5,20.07,UM / LM,Nitisols,5.3,2.522292993630573
+Kakamega,Maize,Long,2023,466.3,20.58,UM / LM,Nitisols,5.3,2.88
+Kakamega,Maize,Long,2024,451.3,20.63,UM / LM,Nitisols,5.3,1.8204641254930298
+Kakamega,Maize,Short,2020,652.1,20.63,UM / LM,Nitisols,5.3,0.945
+Kakamega,Maize,Short,2021,345.5,20.21,UM / LM,Nitisols,5.3,1.6693633177570093
+Kakamega,Maize,Short,2022,148.4,20.45,UM / LM,Nitisols,5.3,0.34201912858661
+Kakamega,Maize,Short,2023,343.6,20.07,UM / LM,Nitisols,5.3,0.24426229508196723
+Kakamega,Maize,Short,2024,393.9,20.58,UM / LM,Nitisols,5.3,1.3812442223610244
+Kakamega,Potato,Annual,2020,1958.2,20.21,UM / LM,Nitisols,5.3,8.5
+Vihiga,Beans (mixed),Long,2020,760.7,19.46,UM,Nitisols,5.3,0.9554392666157373
+Vihiga,Beans (mixed),Long,2021,500.8,19.75,UM,Nitisols,5.3,0.45
+Vihiga,Beans (mixed),Long,2022,463.1,19.29,UM,Nitisols,5.3,0.45
+Vihiga,Beans (mixed),Long,2023,550.7,19.82,UM,Nitisols,5.3,1.08
+Vihiga,Beans (mixed),Short,2020,719.3,20.01,UM,Nitisols,5.3,1.44
+Vihiga,Beans (mixed),Short,2021,363.9,19.46,UM,Nitisols,5.3,0.7116048879837067
+Vihiga,Beans (mixed),Short,2022,258.6,19.75,UM,Nitisols,5.3,0.3375
+Vihiga,Beans (mixed),Short,2023,474.9,19.29,UM,Nitisols,5.3,0.3375
+Vihiga,Beans (mixed),Short,2024,535.3,19.82,UM,Nitisols,5.3,0.45
+Vihiga,Maize,Long,2020,760.7,19.46,UM,Nitisols,5.3,2.004103930712858
+Vihiga,Maize,Long,2021,500.8,19.75,UM,Nitisols,5.3,1.8099470468431773
+Vihiga,Maize,Long,2022,463.1,19.29,UM,Nitisols,5.3,1.53
+Vihiga,Maize,Long,2023,550.7,19.82,UM,Nitisols,5.3,0.807975
+Vihiga,Maize,Long,2024,366.9,19.88,UM,Nitisols,5.3,1.5839276085198168
+Vihiga,Maize,Short,2020,719.3,20.01,UM,Nitisols,5.3,1.08
+Vihiga,Maize,Short,2021,363.9,19.46,UM,Nitisols,5.3,0.5892857142857143
+Vihiga,Maize,Short,2022,258.6,19.75,UM,Nitisols,5.3,0.4181387220098307
+Vihiga,Maize,Short,2023,474.9,19.29,UM,Nitisols,5.3,0.29867051572130765
+Vihiga,Maize,Short,2024,535.3,19.82,UM,Nitisols,5.3,1.1785714285714286
+Bungoma,Beans (mixed),Long,2020,653.4,20.23,UM / LM,Nitisols,5.5,0.928
+Bungoma,Beans (mixed),Long,2021,381.1,20.72,UM / LM,Nitisols,5.5,0.7487712287712288
+Bungoma,Beans (mixed),Long,2022,369.0,20.39,UM / LM,Nitisols,5.5,0.7487712287712287
+Bungoma,Beans (mixed),Long,2023,389.3,20.81,UM / LM,Nitisols,5.5,0.8157873522409256
+Bungoma,Beans (mixed),Short,2020,571.5,20.83,UM / LM,Nitisols,5.5,1.35
+Bungoma,Beans (mixed),Short,2021,267.7,20.23,UM / LM,Nitisols,5.5,0.9
+Bungoma,Beans (mixed),Short,2022,145.2,20.72,UM / LM,Nitisols,5.5,0.40499999999999997
+Bungoma,Beans (mixed),Short,2023,252.4,20.39,UM / LM,Nitisols,5.5,0.405
+Bungoma,Beans (mixed),Short,2024,341.9,20.81,UM / LM,Nitisols,5.5,0.7173065636168173
+Bungoma,Maize,Long,2020,653.4,20.23,UM / LM,Nitisols,5.5,3.4134608030592735
+Bungoma,Maize,Long,2021,381.1,20.72,UM / LM,Nitisols,5.5,2.68419173553719
+Bungoma,Maize,Long,2022,369.0,20.39,UM / LM,Nitisols,5.5,3.15
+Bungoma,Maize,Long,2023,389.3,20.81,UM / LM,Nitisols,5.5,3.24
+Bungoma,Maize,Long,2024,365.8,20.69,UM / LM,Nitisols,5.5,2.7916323015719
+Bungoma,Maize,Short,2020,571.5,20.83,UM / LM,Nitisols,5.5,0.26153415453527434
+Bungoma,Maize,Short,2021,267.7,20.23,UM / LM,Nitisols,5.5,0.9
+Bungoma,Maize,Short,2022,145.2,20.72,UM / LM,Nitisols,5.5,0.7710076530612245
+Bungoma,Maize,Short,2023,252.4,20.39,UM / LM,Nitisols,5.5,1.1197083410737507
+Bungoma,Maize,Short,2024,341.9,20.81,UM / LM,Nitisols,5.5,1.8228698686748095
+Bungoma,Potato,Annual,2020,1660.5,20.23,UM / LM,Nitisols,5.5,13.242697822623473
+Busia,Beans (mixed),Long,2020,765.7,21.35,LM,Acrisols,5.4,0.5516470588235294
+Busia,Beans (mixed),Long,2021,505.9,21.53,LM,Acrisols,5.4,0.9
+Busia,Beans (mixed),Long,2022,497.4,21.24,LM,Acrisols,5.4,0.9375
+Busia,Beans (mixed),Long,2023,553.3,21.84,LM,Acrisols,5.4,0.9
+Busia,Beans (mixed),Short,2020,605.9,21.76,LM,Acrisols,5.4,1.26
+Busia,Beans (mixed),Short,2021,446.0,21.35,LM,Acrisols,5.4,0.9
+Busia,Beans (mixed),Short,2022,303.2,21.53,LM,Acrisols,5.4,0.8099999999999999
+Busia,Beans (mixed),Short,2023,435.2,21.24,LM,Acrisols,5.4,0.8100165183077911
+Busia,Beans (mixed),Short,2024,477.4,21.84,LM,Acrisols,5.4,0.8640000000000001
+Busia,Maize,Long,2020,765.7,21.35,LM,Acrisols,5.4,1.4770588235294118
+Busia,Maize,Long,2021,505.9,21.53,LM,Acrisols,5.4,1.3577516129032259
+Busia,Maize,Long,2022,497.4,21.24,LM,Acrisols,5.4,1.4112
+Busia,Maize,Long,2023,553.3,21.84,LM,Acrisols,5.4,0.9642857142857143
+Busia,Maize,Long,2024,363.7,22.07,LM,Acrisols,5.4,1.9168747406932447
+Busia,Maize,Short,2020,605.9,21.76,LM,Acrisols,5.4,1.08
+Busia,Maize,Short,2021,446.0,21.35,LM,Acrisols,5.4,1.08
+Busia,Maize,Short,2022,303.2,21.53,LM,Acrisols,5.4,0.4816604799151531
+Busia,Maize,Short,2023,435.2,21.24,LM,Acrisols,5.4,0.8546954887218046
+Siaya,Beans (mixed),Long,2020,715.0,20.97,LM,Acrisols,5.5,0.6007394418374907
+Siaya,Beans (mixed),Long,2021,503.4,21.27,LM,Acrisols,5.5,0.901584522162317
+Siaya,Beans (mixed),Long,2022,476.8,20.75,LM,Acrisols,5.5,0.45078276427612946
+Siaya,Beans (mixed),Long,2023,586.8,21.39,LM,Acrisols,5.5,1.0252983293556086
+Siaya,Beans (mixed),Short,2020,673.3,21.36,LM,Acrisols,5.5,1.53
+Siaya,Beans (mixed),Short,2021,446.0,20.97,LM,Acrisols,5.5,0.712165909090909
+Siaya,Beans (mixed),Short,2022,275.7,21.27,LM,Acrisols,5.5,0.4893392912172573
+Siaya,Beans (mixed),Short,2023,459.9,20.75,LM,Acrisols,5.5,0.48933744221879816
+Siaya,Beans (mixed),Short,2024,504.6,21.39,LM,Acrisols,5.5,1.2946201372997712
+Siaya,Maize,Long,2020,715.0,20.97,LM,Acrisols,5.5,1.4090524718674928
+Siaya,Maize,Long,2021,503.4,21.27,LM,Acrisols,5.5,0.7195714285714286
+Siaya,Maize,Long,2022,476.8,20.75,LM,Acrisols,5.5,1.19999929220243
+Siaya,Maize,Long,2023,586.8,21.39,LM,Acrisols,5.5,1.8
+Siaya,Maize,Long,2024,367.3,21.47,LM,Acrisols,5.5,1.738972458253652
+Siaya,Maize,Short,2020,673.3,21.36,LM,Acrisols,5.5,1.35
+Siaya,Maize,Short,2021,446.0,20.97,LM,Acrisols,5.5,0.712165909090909
+Siaya,Maize,Short,2022,275.7,21.27,LM,Acrisols,5.5,0.4613695652173913
+Siaya,Maize,Short,2023,459.9,20.75,LM,Acrisols,5.5,0.4568900335522896
+Siaya,Maize,Short,2024,504.6,21.39,LM,Acrisols,5.5,1.5640797186400939
+Kisumu,Beans (mixed),Long,2020,706.1,22.2,LM,Vertisols,6.1,0.35856573705179284
+Kisumu,Beans (mixed),Long,2021,499.9,22.77,LM,Vertisols,6.1,0.3404867256637168
+Kisumu,Beans (mixed),Long,2022,380.0,22.35,LM,Vertisols,6.1,0.3404867256637168
+Kisumu,Beans (mixed),Long,2023,446.6,23.09,LM,Vertisols,6.1,0.45
+Kisumu,Beans (mixed),Short,2020,557.9,22.75,LM,Vertisols,6.1,1.44
+Kisumu,Beans (mixed),Short,2021,407.3,22.2,LM,Vertisols,6.1,0.4318487394957983
+Kisumu,Beans (mixed),Short,2022,262.3,22.77,LM,Vertisols,6.1,0.19273374613003094
+Kisumu,Beans (mixed),Short,2023,329.2,22.35,LM,Vertisols,6.1,0.19272445820433437
+Kisumu,Beans (mixed),Short,2024,310.3,23.09,LM,Vertisols,6.1,0.81
+Kisumu,Maize,Long,2020,706.1,22.2,LM,Vertisols,6.1,0.804
+Kisumu,Maize,Long,2021,499.9,22.77,LM,Vertisols,6.1,0.4293665518155314
+Kisumu,Maize,Long,2022,380.0,22.35,LM,Vertisols,6.1,0.72
+Kisumu,Maize,Long,2023,446.6,23.09,LM,Vertisols,6.1,1.0125
+Kisumu,Maize,Long,2024,415.5,23.07,LM,Vertisols,6.1,2.0533339091380203
+Kisumu,Maize,Short,2020,557.9,22.75,LM,Vertisols,6.1,0.49606299212598426
+Kisumu,Maize,Short,2021,407.3,22.2,LM,Vertisols,6.1,0.618
+Kisumu,Maize,Short,2022,262.3,22.77,LM,Vertisols,6.1,0.246424
+Kisumu,Maize,Short,2023,329.2,22.35,LM,Vertisols,6.1,0.945
+Kisumu,Maize,Short,2024,310.3,23.09,LM,Vertisols,6.1,2.6179069148936174
+Homa Bay,Beans (mixed),Long,2020,744.4,20.58,LM,Vertisols,6.0,0.9254651455414814
+Homa Bay,Beans (mixed),Long,2021,450.1,20.96,LM,Vertisols,6.0,1.125
+Homa Bay,Beans (mixed),Long,2022,424.5,20.53,LM,Vertisols,6.0,0.1215
+Homa Bay,Beans (mixed),Long,2023,496.3,21.16,LM,Vertisols,6.0,0.5869031416942254
+Homa Bay,Beans (mixed),Short,2020,873.4,21.05,LM,Vertisols,6.0,1.44
+Homa Bay,Beans (mixed),Short,2021,437.5,20.58,LM,Vertisols,6.0,0.7968708122722463
+Homa Bay,Beans (mixed),Short,2022,263.1,20.96,LM,Vertisols,6.0,0.5633324061196106
+Homa Bay,Beans (mixed),Short,2023,424.2,20.53,LM,Vertisols,6.0,0.5633344923504867
+Homa Bay,Beans (mixed),Short,2024,493.4,21.16,LM,Vertisols,6.0,0.491125584502338
+Homa Bay,Maize,Long,2020,744.4,20.58,LM,Vertisols,6.0,1.3499999999999999
+Homa Bay,Maize,Long,2021,450.1,20.96,LM,Vertisols,6.0,1.0823548206036009
+Homa Bay,Maize,Long,2022,424.5,20.53,LM,Vertisols,6.0,1.3499999999999999
+Homa Bay,Maize,Long,2023,496.3,21.16,LM,Vertisols,6.0,1.3437481747256874
+Homa Bay,Maize,Long,2024,353.3,21.4,LM,Vertisols,6.0,1.818005354752343
+Homa Bay,Maize,Short,2020,873.4,21.05,LM,Vertisols,6.0,1.08
+Homa Bay,Maize,Short,2021,437.5,20.58,LM,Vertisols,6.0,1.17
+Homa Bay,Maize,Short,2022,263.1,20.96,LM,Vertisols,6.0,0.3448146279949558
+Homa Bay,Maize,Short,2023,424.2,20.53,LM,Vertisols,6.0,0.8372361059306228
+Homa Bay,Maize,Short,2024,493.4,21.16,LM,Vertisols,6.0,1.1307138499084808
+Migori,Beans (mixed),Long,2020,611.7,20.99,LM,Nitisols,5.6,0.5439415721106947
+Migori,Beans (mixed),Long,2021,402.1,21.19,LM,Nitisols,5.6,0.36
+Migori,Beans (mixed),Long,2022,382.9,20.83,LM,Nitisols,5.6,0.36
+Migori,Beans (mixed),Long,2023,553.9,21.49,LM,Nitisols,5.6,0.54
+Migori,Beans (mixed),Short,2020,720.8,21.54,LM,Nitisols,5.6,1.62
+Migori,Beans (mixed),Short,2021,434.3,20.99,LM,Nitisols,5.6,0.45
+Migori,Beans (mixed),Short,2022,267.0,21.19,LM,Nitisols,5.6,0.39215476699444207
+Migori,Beans (mixed),Short,2023,407.3,20.83,LM,Nitisols,5.6,0.3921733966745843
+Migori,Beans (mixed),Short,2024,336.4,21.49,LM,Nitisols,5.6,1.2
+Migori,Maize,Long,2020,611.7,20.99,LM,Nitisols,5.6,1.44
+Migori,Maize,Long,2021,402.1,21.19,LM,Nitisols,5.6,1.3475230603448276
+Migori,Maize,Long,2022,382.9,20.83,LM,Nitisols,5.6,1.35
+Migori,Maize,Long,2023,553.9,21.49,LM,Nitisols,5.6,1.6545547445255475
+Migori,Maize,Long,2024,344.1,21.67,LM,Nitisols,5.6,1.3929354640162308
+Migori,Maize,Short,2020,720.8,21.54,LM,Nitisols,5.6,0.2571428571428571
+Migori,Maize,Short,2021,434.3,20.99,LM,Nitisols,5.6,0.8099999999999999
+Migori,Maize,Short,2022,267.0,21.19,LM,Nitisols,5.6,0.8787878301356666
+Migori,Maize,Short,2023,407.3,20.83,LM,Nitisols,5.6,1.2857142857142858
+Migori,Maize,Short,2024,336.4,21.49,LM,Nitisols,5.6,1.0612062552831782
+Kisii,Beans (mixed),Long,2020,874.4,17.76,UM / UH,Nitisols,5.4,0.45
+Kisii,Beans (mixed),Long,2021,614.6,17.76,UM / UH,Nitisols,5.4,0.315
+Kisii,Beans (mixed),Long,2022,343.1,17.62,UM / UH,Nitisols,5.4,0.315
+Kisii,Beans (mixed),Long,2023,534.7,18.1,UM / UH,Nitisols,5.4,0.7168141592920354
+Kisii,Beans (mixed),Short,2020,807.6,18.15,UM / UH,Nitisols,5.4,1.62
+Kisii,Beans (mixed),Short,2021,498.8,17.76,UM / UH,Nitisols,5.4,0.7197489039457952
+Kisii,Beans (mixed),Short,2022,310.9,17.76,UM / UH,Nitisols,5.4,0.6720986842105263
+Kisii,Beans (mixed),Short,2023,366.6,17.62,UM / UH,Nitisols,5.4,0.6720975232198143
+Kisii,Beans (mixed),Short,2024,480.9,18.1,UM / UH,Nitisols,5.4,0.7419011406844106
+Kisii,Maize,Long,2020,874.4,17.76,UM / UH,Nitisols,5.4,1.8
+Kisii,Maize,Long,2021,614.6,17.76,UM / UH,Nitisols,5.4,1.62
+Kisii,Maize,Long,2022,343.1,17.62,UM / UH,Nitisols,5.4,1.62
+Kisii,Maize,Long,2023,534.7,18.1,UM / UH,Nitisols,5.4,1.8
+Kisii,Maize,Long,2024,416.2,18.18,UM / UH,Nitisols,5.4,2.0821534265653105
+Kisii,Maize,Short,2021,498.8,17.76,UM / UH,Nitisols,5.4,1.8
+Kisii,Maize,Short,2022,310.9,17.76,UM / UH,Nitisols,5.4,0.8099999999999999
+Kisii,Maize,Short,2023,366.6,17.62,UM / UH,Nitisols,5.4,1.2170874353412315
+Kisii,Maize,Short,2024,480.9,18.1,UM / UH,Nitisols,5.4,1.88158580801105
+Kisii,Potato,Annual,2020,2197.7,17.76,UM / UH,Nitisols,5.4,13.837209302325581
+Nyamira,Beans (mixed),Long,2020,755.7,16.59,UM / UH,Nitisols,5.4,0.843460773480663
+Nyamira,Beans (mixed),Long,2021,597.1,16.62,UM / UH,Nitisols,5.4,0.794688796680498
+Nyamira,Beans (mixed),Long,2022,360.4,16.42,UM / UH,Nitisols,5.4,0.72
+Nyamira,Beans (mixed),Long,2023,518.1,16.99,UM / UH,Nitisols,5.4,0.9590727689564406
+Nyamira,Beans (mixed),Short,2020,756.4,17.21,UM / UH,Nitisols,5.4,1.53
+Nyamira,Beans (mixed),Short,2021,362.1,16.59,UM / UH,Nitisols,5.4,0.73247488317757
+Nyamira,Beans (mixed),Short,2022,277.8,16.62,UM / UH,Nitisols,5.4,0.54
+Nyamira,Beans (mixed),Short,2023,309.7,16.42,UM / UH,Nitisols,5.4,0.5400038083953961
+Nyamira,Beans (mixed),Short,2024,459.2,16.99,UM / UH,Nitisols,5.4,0.43871216041397154
+Nyamira,Maize,Long,2020,755.7,16.59,UM / UH,Nitisols,5.4,1.8
+Nyamira,Maize,Long,2021,597.1,16.62,UM / UH,Nitisols,5.4,2.0710263720598716
+Nyamira,Maize,Long,2022,360.4,16.42,UM / UH,Nitisols,5.4,1.0701990669847938
+Nyamira,Maize,Long,2023,518.1,16.99,UM / UH,Nitisols,5.4,1.155120683517266
+Nyamira,Maize,Long,2024,417.9,17.12,UM / UH,Nitisols,5.4,1.4101684088269455
+Nyamira,Maize,Short,2020,756.4,17.21,UM / UH,Nitisols,5.4,1.26
+Nyamira,Maize,Short,2021,362.1,16.59,UM / UH,Nitisols,5.4,1.62
+Nyamira,Maize,Short,2022,277.8,16.62,UM / UH,Nitisols,5.4,0.5183512352309345
+Nyamira,Maize,Short,2023,309.7,16.42,UM / UH,Nitisols,5.4,0.37024209359815874
+Nyamira,Maize,Short,2024,459.2,16.99,UM / UH,Nitisols,5.4,1.3995517084971274
+Nyamira,Potato,Annual,2020,1880.7,16.59,UM / UH,Nitisols,5.4,10.857142857142858
+Nairobi,Beans (mixed),Long,2020,732.6,18.61,UM,Nitisols,6.0,0.6240789473684211
+Nairobi,Beans (mixed),Long,2021,412.5,18.75,UM,Nitisols,6.0,0.18
+Nairobi,Beans (mixed),Long,2022,175.0,18.81,UM,Nitisols,6.0,0.1796341463414634
+Nairobi,Beans (mixed),Long,2023,325.3,19.36,UM,Nitisols,6.0,0.23667268351383874
+Nairobi,Beans (mixed),Short,2020,1147.2,19.26,UM,Nitisols,6.0,1.26
+Nairobi,Beans (mixed),Short,2021,244.7,18.61,UM,Nitisols,6.0,0.6184232365145228
+Nairobi,Beans (mixed),Short,2022,178.7,18.75,UM,Nitisols,6.0,0.5426470588235294
+Nairobi,Beans (mixed),Short,2023,161.9,18.81,UM,Nitisols,6.0,0.5426470588235294
+Nairobi,Beans (mixed),Short,2024,304.0,19.36,UM,Nitisols,6.0,0.2814373897707231
+Nairobi,Maize,Long,2020,732.6,18.61,UM,Nitisols,6.0,0.647391304347826
+Nairobi,Maize,Long,2021,412.5,18.75,UM,Nitisols,6.0,0.13057553956834533
+Nairobi,Maize,Long,2022,175.0,18.81,UM,Nitisols,6.0,0.16628175519630484
+Nairobi,Maize,Long,2023,325.3,19.36,UM,Nitisols,6.0,0.54945
+Nairobi,Maize,Long,2024,341.5,19.35,UM,Nitisols,6.0,0.9777472527472527
+Nairobi,Maize,Short,2020,1147.2,19.26,UM,Nitisols,6.0,0.72
+Nairobi,Maize,Short,2021,244.7,18.61,UM,Nitisols,6.0,0.2432764505119454
+Nairobi,Maize,Short,2022,178.7,18.75,UM,Nitisols,6.0,0.5268396226415094
+Nairobi,Maize,Short,2023,161.9,18.81,UM,Nitisols,6.0,0.32651162790697674
+Nairobi,Maize,Short,2024,304.0,19.36,UM,Nitisols,6.0,0.7199538343164914
+Nairobi,Potato,Annual,2020,1582.8,18.61,UM,Nitisols,6.0,7.0085470085470085
