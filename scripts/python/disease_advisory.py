@@ -9,7 +9,6 @@ CROP = {"Maize": "maize", "Beans (mixed)": "beans", "Potato": "potato"}
 RAIN = {"Long": "long_rain_mm", "Short": "short_rain_mm", "Annual": "annual_rain_mm"}
 
 # Weather that raises concern. rain_ratio = expected rain / county average; temp in deg C.
-# PROJECT ASSUMPTIONS: confirm each with KALRO or an extension officer.
 TRIGGERS = {
     "MLN": lambda ratio, temp: ratio >= 1 and temp >= 18,   # warm and humid
     "GLS": lambda ratio, temp: ratio >= 1 and temp <= 22,   # cool and wet
