@@ -28,7 +28,7 @@
             <label for="crop">Crop</label>
             <select class="form-select" id="crop" name="crop" required>
                 <option value="">Choose crop</option>
-                {% for o in ['Maize', 'Beans (mixed)', 'Potato'] %}
+                {% for o in crops %}
                     <option {% if form and form.get('crop') == o %}selected{% endif %}>
                         {{ o }}
                     </option>
@@ -72,6 +72,7 @@
             {% if result %}
                 <div class="result">
                     {% if result.status == 'model' %}
+                        <p class="card-label">{{ result.basis }}</p>
                         <p class="figure">{{ result.yield_t_ha }} t/ha</p>
                         <p>
                             Estimated {{ submitted.crop }} yield for {{ submitted.county }}.

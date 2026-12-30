@@ -1,9 +1,27 @@
 crop,method,rows,R2,RMSE,MAE
-All crops,model,825,0.77,0.85,0.597
-All crops,baseline,825,0.808,0.777,0.567
-Beans (mixed),model,355,-1.537,0.648,0.578
+All crops,model,1157,0.804,3.096,1.25
+All crops,baseline,1157,0.804,3.103,1.277
+Banana,model,82,0.305,9.929,7.536
+Banana,baseline,82,0.305,9.929,7.536
+Beans (mixed),model,355,-0.774,0.542,0.465
 Beans (mixed),baseline,355,-0.774,0.542,0.465
-Maize,model,441,0.528,0.644,0.498
+Cassava,model,36,0.292,5.532,4.226
+Cassava,baseline,36,0.292,5.532,4.226
+Cowpea,model,39,-0.933,0.493,0.398
+Cowpea,baseline,39,-0.933,0.493,0.398
+Maize,model,441,0.531,0.642,0.497
 Maize,baseline,441,0.406,0.723,0.566
-Potato,model,29,0.316,3.019,2.336
+Millet,model,31,0.532,0.282,0.234
+Millet,baseline,31,0.532,0.282,0.234
+Mung bean,model,31,0.226,0.323,0.258
+Mung bean,baseline,31,0.226,0.323,0.258
+Potato,model,29,0.578,2.371,1.826
 Potato,baseline,29,0.578,2.371,1.826
+Rice,model,14,0.438,1.001,0.84
+Rice,baseline,14,0.438,1.001,0.84
+Sorghum,model,43,0.371,0.428,0.331
+Sorghum,baseline,43,0.371,0.428,0.331
+Sweet Potatoes,model,41,0.228,5.865,4.211
+Sweet Potatoes,baseline,41,0.228,5.865,4.211
+Wheat,model,15,0.313,0.806,0.663
+Wheat,baseline,15,0.313,0.806,0.663
