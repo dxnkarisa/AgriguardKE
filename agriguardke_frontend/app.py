@@ -33,7 +33,7 @@ if str(PYTHON_SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(PYTHON_SCRIPTS_DIR))
 
 
-from disease_advice import assess as assess_disease_risk  # noqa: E402
+from disease_advice import assess_details as assess_disease_risk  # noqa: E402
 from residual_yields import ResidualYieldPipeline  # noqa: E402,F401
 
 
@@ -41,6 +41,7 @@ ROOT = FRONTEND_DIR.parent
 
 REFERENCE_FILE = ROOT / "data" / "reference" / "county_soil_aez.csv"
 CLIMATE_FILE = ROOT / "data" / "processed" / "county_climate_yearly.csv"
+YIELD_HISTORY_FILE = ROOT / "data" / "processed" / "yield_clean.csv"
 COUNTY_CENTROIDS_FILE = ROOT / "data" / "reference" / "county_centroids.csv"
 CROP_IMAGE_FILES = {
     "maize.jpg",
@@ -212,6 +213,51 @@ def get_yield_model():
         return None
 
     return joblib.load(MODEL_FILE)
+
+
+def load_yield_history(county, crop, season):
+    """Return observed county/crop/season yields from 2020 through this year."""
+    if not YIELD_HISTORY_FILE.exists():
+        raise FileNotFoundError(
+            f"Historical yield data not found: {YIELD_HISTORY_FILE}"
+        )
+
+    history = pd.read_csv(YIELD_HISTORY_FILE)
+    required = {"admin_1", "product", "season_name", "harvest_year", "yield"}
+    missing = required.difference(history.columns)
+
+    if missing:
+        raise ValueError(
+            "yield_clean.csv is missing required columns: "
+            + ", ".join(sorted(missing))
+        )
+
+    history = history.loc[
+        (history["admin_1"] == county)
+        & (history["product"] == crop)
+        & (history["season_name"] == season)
+    ].copy()
+    history["harvest_year"] = pd.to_numeric(
+        history["harvest_year"],
+        errors="coerce",
+    )
+    history["yield"] = pd.to_numeric(history["yield"], errors="coerce")
+    history = history.dropna(subset=["harvest_year", "yield"])
+    current_year = pd.Timestamp.now().year
+    available_through = int(
+        history.loc[history["harvest_year"] <= current_year, "harvest_year"].max()
+    )
+    history = history.loc[
+        history["harvest_year"].between(2020, current_year)
+    ].sort_values("harvest_year")
+
+    return {
+        "points": [
+            {"year": int(year), "yield": round(float(value), 2)}
+            for year, value in zip(history["harvest_year"], history["yield"])
+        ],
+        "through": available_through,
+    }
 
 
 def load_disease_defaults():
@@ -629,6 +675,42 @@ def yield_prediction():
                     "typical_ph": typical_ph,
                 }
 
+                try:
+                    history = load_yield_history(
+                        submitted["county"],
+                        submitted["crop"],
+                        submitted["season"],
+                    )
+                    result["history"] = history["points"]
+                    result["history_through"] = history["through"]
+                    if history["points"]:
+                        latest = history["points"][-1]
+                        observed = latest["yield"]
+                        if observed > 0:
+                            difference = abs(result["yield_t_ha"] - observed)
+                            result["comparison"] = {
+                                "year": latest["year"],
+                                "yield_t_ha": observed,
+                                "score": round(max(0, 100 * (1 - difference / observed))),
+                                "difference_pct": round(100 * difference / observed, 1),
+                                "direction": (
+                                    "above" if result["yield_t_ha"] > observed
+                                    else "below" if result["yield_t_ha"] < observed
+                                    else "matches"
+                                ),
+                            }
+                except (
+                    FileNotFoundError,
+                    ValueError,
+                    TypeError,
+                    pd.errors.ParserError,
+                ) as exc:
+                    result["history"] = []
+                    flash(
+                        f"Historical yield data could not be loaded: {exc}",
+                        "warning",
+                    )
+
     return render_template(
         "yield_prediction.html",
         counties=counties,
@@ -777,16 +859,19 @@ def disease_risk():
 
         else:
             try:
+                assessment = assess_disease_risk(
+                    form["county"],
+                    form["crop"],
+                    form["season"],
+                    numeric_values["rain_mm"],
+                    numeric_values["temp_c"],
+                )
                 result = {
                     "rain": numeric_values["rain_mm"],
                     "temp": numeric_values["temp_c"],
-                    "items": assess_disease_risk(
-                        form["county"],
-                        form["crop"],
-                        form["season"],
-                        numeric_values["rain_mm"],
-                        numeric_values["temp_c"],
-                    ),
+                    "items": assessment["items"],
+                    "counts": assessment["counts"],
+                    "model_used": assessment["model_used"],
                 }
 
             except (

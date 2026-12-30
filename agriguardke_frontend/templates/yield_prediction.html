@@ -10,63 +10,112 @@
     <p class="lead">Pick a county, crop and season. Typical rain and temperature fill in, and you can change them.</p>
 
     <div class="split">
-        <form method="post" class="box form-card">
-            <div class="form-card-heading">
-                <span class="step-number">01</span>
-                <p>Set the growing context</p>
-            </div>
-            <label for="county">County</label>
-            <select class="form-select" id="county" name="county" required>
-                <option value="">Choose county</option>
-                {% for o in counties %}
-                    <option {% if form and form.get('county') == o %}selected{% endif %}>
-                        {{ o }}
-                    </option>
-                {% endfor %}
-            </select>
+        <div class="yield-input-column">
+            <form method="post" class="box form-card">
+                <div class="form-card-heading">
+                    <span class="step-number">01</span>
+                    <p>Set the growing context</p>
+                </div>
+                <label for="county">County</label>
+                <select class="form-select" id="county" name="county" required>
+                    <option value="">Choose county</option>
+                    {% for o in counties %}
+                        <option {% if form and form.get('county') == o %}selected{% endif %}>
+                            {{ o }}
+                        </option>
+                    {% endfor %}
+                </select>
 
-            <label for="crop">Crop</label>
-            <select class="form-select" id="crop" name="crop" required>
-                <option value="">Choose crop</option>
-                {% for o in crops %}
-                    <option {% if form and form.get('crop') == o %}selected{% endif %}>
-                        {{ o }}
-                    </option>
-                {% endfor %}
-            </select>
+                <label for="crop">Crop</label>
+                <select class="form-select" id="crop" name="crop" required>
+                    <option value="">Choose crop</option>
+                    {% for o in crops %}
+                        <option {% if form and form.get('crop') == o %}selected{% endif %}>
+                            {{ o }}
+                        </option>
+                    {% endfor %}
+                </select>
 
-            <label for="season">Season</label>
-            <select class="form-select" id="season" name="season" required>
-                <option value="">Choose season</option>
-                {% for o in ['Long', 'Short', 'Annual'] %}
-                    <option {% if form and form.get('season') == o %}selected{% endif %}>
-                        {{ o }}
-                    </option>
-                {% endfor %}
-            </select>
+                <label for="season">Season</label>
+                <select class="form-select" id="season" name="season" required>
+                    <option value="">Choose season</option>
+                    {% for o in ['Long', 'Short', 'Annual'] %}
+                        <option {% if form and form.get('season') == o %}selected{% endif %}>
+                            {{ o }}
+                        </option>
+                    {% endfor %}
+                </select>
 
-            <label for="season_rain_mm">Expected season rainfall (mm)</label>
-            <input
-                class="form-control"
-                type="number"
-                step="any"
-                id="season_rain_mm"
-                name="season_rain_mm"
-                value="{{ form.get('season_rain_mm', '') if form else '' }}"
-            >
+                <label for="season_rain_mm">Expected season rainfall (mm)</label>
+                <input
+                    class="form-control"
+                    type="number"
+                    step="any"
+                    id="season_rain_mm"
+                    name="season_rain_mm"
+                    value="{{ form.get('season_rain_mm', '') if form else '' }}"
+                >
 
-            <label for="mean_temp_c">Mean temperature (°C)</label>
-            <input
-                class="form-control"
-                type="number"
-                step="any"
-                id="mean_temp_c"
-                name="mean_temp_c"
-                value="{{ form.get('mean_temp_c', '') if form else '' }}"
-            >
+                <label for="mean_temp_c">Mean temperature (°C)</label>
+                <input
+                    class="form-control"
+                    type="number"
+                    step="any"
+                    id="mean_temp_c"
+                    name="mean_temp_c"
+                    value="{{ form.get('mean_temp_c', '') if form else '' }}"
+                >
 
-            <button class="btn btn-go">Estimate yield <span aria-hidden="true">↗</span></button>
-        </form>
+                <button class="btn btn-go">Estimate yield <span aria-hidden="true">↗</span></button>
+            </form>
+
+            {% if result and result.status == 'model' %}
+                <aside class="yield-quality" aria-labelledby="yield-quality-title">
+                    <p class="card-label">Compared with the latest harvest</p>
+                    <h2 id="yield-quality-title">Estimate quality</h2>
+
+                    {% if result.comparison %}
+                        <div class="yield-quality-scoreboard">
+                            <svg viewBox="0 0 220 130" aria-hidden="true">
+                                <path class="yield-quality-gauge-track" d="M 18 110 A 92 92 0 0 1 202 110" pathLength="100"></path>
+                                <path
+                                    class="yield-quality-gauge-value"
+                                    d="M 18 110 A 92 92 0 0 1 202 110"
+                                    pathLength="100"
+                                    stroke-dasharray="{{ result.comparison.score }} 100"
+                                ></path>
+                            </svg>
+                            <strong>{{ result.comparison.score }}<span>%</span></strong>
+                            <p>Historical closeness</p>
+                        </div>
+
+                        <p class="yield-quality-difference">
+                            The estimate is {{ result.comparison.difference_pct }}%
+                            {{ result.comparison.direction }} the {{ result.comparison.year }} recorded yield.
+                        </p>
+                        <dl class="yield-quality-values">
+                            <div>
+                                <dt>This estimate</dt>
+                                <dd>{{ result.yield_t_ha }} t/ha</dd>
+                            </div>
+                            <div>
+                                <dt>{{ result.comparison.year }} harvest</dt>
+                                <dd>{{ result.comparison.yield_t_ha }} t/ha</dd>
+                            </div>
+                        </dl>
+                        <p class="note">
+                            Score is 100% minus the percentage difference from the latest recorded yield
+                            (minimum 0%). This is a one-year comparison, not a validated model-accuracy score.
+                        </p>
+                    {% else %}
+                        <p class="yield-quality-empty">
+                            No positive recent harvest record is available for this county, crop, and season,
+                            so a comparison score cannot be calculated.
+                        </p>
+                    {% endif %}
+                </aside>
+            {% endif %}
+        </div>
 
         <section aria-live="polite">
             {% if result %}
@@ -114,6 +163,7 @@
                         </div>
                         <p class="note">A visual planning aid for this result. It is not a confidence interval or a national benchmark.</p>
                     </div>
+
                 {% endif %}
             {% else %}
                 <div class="empty-state">
@@ -124,4 +174,76 @@
             {% endif %}
         </section>
     </div>
+
+    {% if result and result.status == 'model' %}
+        <section class="yield-history" aria-labelledby="yield-history-title">
+            <div class="yield-history-heading">
+                <div>
+                    <p class="card-label">Recorded harvests</p>
+                    <h2 id="yield-history-title">Yield history</h2>
+                    <p>
+                        {{ submitted.county }}, {{ submitted.crop }}, {{ submitted.season }} season
+                    </p>
+                </div>
+                {% if result.history %}
+                    <p class="yield-history-latest">
+                        Latest record <strong>{{ result.history[-1].year }}</strong>
+                    </p>
+                {% endif %}
+            </div>
+
+            {% if result.history %}
+                <div class="yield-history-chart">
+                    <svg
+                        id="yield-history-chart"
+                        viewBox="0 0 800 320"
+                        data-through="{{ result.history_through }}"
+                        role="img"
+                        aria-label="Observed yield in tonnes per hectare by harvest year"
+                    >
+                        <title>Observed yield by harvest year</title>
+                        <desc>Annual recorded yields for this county, crop, and season, from 2020 onward.</desc>
+                    </svg>
+                    <div
+                        class="yield-history-tooltip"
+                        id="yield-history-tooltip"
+                        role="status"
+                        aria-live="polite"
+                        hidden
+                    ></div>
+                </div>
+                <div class="yield-history-legend">
+                    <span aria-hidden="true"></span>
+                    Recorded yield (t/ha)
+                </div>
+                <p class="note">
+                    Historical records in the source run through {{ result.history_through }}.
+                    Missing years are left blank; this chart does not extend the series with a forecast.
+                </p>
+                <details class="yield-history-data">
+                    <summary>View yearly values</summary>
+                    <table>
+                        <caption>
+                            Observed yield in tonnes per hectare for {{ submitted.county }},
+                            {{ submitted.crop }}, {{ submitted.season }} season
+                        </caption>
+                        <thead>
+                            <tr><th scope="col">Harvest year</th><th scope="col">Yield (t/ha)</th></tr>
+                        </thead>
+                        <tbody>
+                            {% for point in result.history %}
+                                <tr><th scope="row">{{ point.year }}</th><td>{{ '%.2f'|format(point['yield']) }}</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </details>
+                <script type="application/json" id="yield-history-data">{{ result.history|tojson }}</script>
+            {% else %}
+                <p class="yield-history-empty">
+                    No recorded harvests match this county, crop, and season from 2020 onward.
+                    Try another season to see available history.
+                </p>
+            {% endif %}
+        </section>
+    {% endif %}
 {% endblock %}

@@ -1,12 +1,15 @@
 
-"""Rule-based disease and pest advice. Not a trained model."""
+"""Disease and pest advice combining rules with an optional RCMRD-trained classifier."""
 
 from pathlib import Path
 
 import pandas as pd
+import joblib
+import sklearn
 
 
 DATA = Path(__file__).resolve().parents[2] / "data"
+MODEL_FILE = DATA.parent / "models" / "disease_risk_model.pkl"
 
 RULES = pd.read_csv(DATA / "reference" / "crop_disease_risk.csv")
 
@@ -57,8 +60,61 @@ TRIGGERS = {
 }  # MSV depends mainly on planting date, so it has no weather rule
 
 
+def predict_risk(crop, pest_name, rainfall_ratio, temp_c):
+    """Predict Low, Medium, or High risk from RCMRD-trained observations."""
+    if not MODEL_FILE.exists():
+        return None
+
+    try:
+        bundle = joblib.load(MODEL_FILE)
+        saved_version = bundle.get("sklearn_version")
+        if saved_version and saved_version != sklearn.__version__:
+            return None
+    except (AttributeError, EOFError, ImportError, OSError, TypeError, ValueError):
+        return None
+    features = bundle["features"]
+    cleaned = pd.read_csv(DATA / "processed" / "rcmrd_disease_risk_clean.csv",
+                          usecols=["crop_name", "latitude", "longitude", "crop_age"])
+
+    crop_key = str(CROP.get(crop, crop)).upper()
+    crop_aliases = {
+        "SWEET POTATO": ["SWEET POTATO", "SWEET POTATOES"],
+        "POTATO": ["POTATO", "POTATOES"],
+        "BEANS": ["BEANS", "BEANS (COMMON BEANS, FRENCH BEANS, PEAS)"],
+        "MAIZE": ["MAIZE"],
+    }
+    aliases = crop_aliases.get(crop_key, [crop_key])
+    crop_rows = cleaned[
+        cleaned["crop_name"].astype("string").str.upper().isin(aliases)
+    ]
+    if crop_rows.empty:
+        crop_rows = cleaned
+
+    rainfall = "HIGH" if rainfall_ratio >= 1 else ("LOW" if rainfall_ratio < 0.75 else "MEDIUM")
+    vegetation = "DRYING" if rainfall_ratio < 0.75 or temp_c > 30 else "GREEN"
+
+    observation = {
+        "category": "DISEASE",
+        "crop_name": crop_key,
+        "pest_name": str(pest_name).upper(),
+        "crop_stage": "VEGETATIVE",
+        "rainfall": rainfall,
+        "vegetation": vegetation,
+        "crop_age": crop_rows["crop_age"].median(),
+        "latitude": crop_rows["latitude"].median(),
+        "longitude": crop_rows["longitude"].median(),
+    }
+    row = pd.DataFrame([{column: observation[column] for column in features}])
+    return str(bundle["model"].predict(row)[0]).title()
+
+
 def assess(county, crop, season, rain_mm, temp_c):
     """Return the diseases listed for this county and crop, with a concern level."""
+    return assess_details(county, crop, season, rain_mm, temp_c)["items"]
+
+
+def assess_details(county, crop, season, rain_mm, temp_c):
+    """Return disease items and a summary of the RCMRD model result."""
 
     climate = pd.read_csv(DATA / "processed" / "county_climate_yearly.csv")
 
@@ -87,13 +143,31 @@ def assess(county, crop, season, rain_mm, temp_c):
             and trigger(rain_mm / usual, temp_c)
         )
 
+        model_level = predict_risk(
+            crop,
+            rule.disease_name,
+            rain_mm / usual,
+            temp_c,
+        )
+        level = model_level if model_level is not None else (
+            "High" if raised else "Low"
+        )
+
         results.append({
             "disease": rule.disease_name,
-            "level": "Higher concern" if raised else "Watch",
+            "level": level,
             "advice": rule.risk_notes,
         })
 
-    return results
+    counts = {
+        level: sum(item["level"] == level for item in results)
+        for level in ["Low", "Medium", "High"]
+    }
+    return {
+        "items": results,
+        "counts": counts,
+        "model_used": MODEL_FILE.exists(),
+    }
 
 
 if __name__ == "__main__":

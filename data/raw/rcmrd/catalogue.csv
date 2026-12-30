@@ -1,0 +1,6 @@
+layer,title,crop,rows,status,columns
+geonode:Kakamega_heat_2025,Kakamega Heatmap For Plant Pest 2025,maize,0,failed: Expecting value: line 1 column 1 (char 0),
+geonode:Kakamega_FAW,Kakamega_Fall Armyworm,maize,218,saved,"fid, Latitude, Longitude, prec_mm, mintempdeg, maxtempdeg, pc_humdity, Solar_DHI, Wind_Speed, Date, pest_name, Tarehe, test, testy, avgtempdeg, longitude, latitude"
+geonode:Kakamega_surveillance_data,Kakamega_surveillance_data,maize,16888,saved,"fid, crop_name, village_na, category, pest_name, latitude, longitude, crop_varie, crop_stage, planting_d, initial_de, area_infes, infestatio, infestat_1, yield_loss, control_me, pest_photo, rainfall, vegetation, comments, pesticide, crop_categ, pest_stage, symptoms, crop_age, report_typ"
+geonode:Kilifi_Surveillance_Data,Kilifi_Surveillance_Data,maize,10839,saved,"fid, crop_name, village_na, category, pest_name, latitude, longitude, crop_varie, crop_stage, planting_d, initial_de, area_infes, infestatio, infestat_1, yield_loss, control_me, pest_photo, rainfall, vegetation, comments, pesticide, crop_categ, pest_stage, symptoms, crop_age, report_typ"
+geonode:Kenya_Overall_Pests_Presence,Kenya Overall Pests Occurances,other,7750,saved,"fid_1, FID, Date, Pest, Month_Year, longitude, latitude"

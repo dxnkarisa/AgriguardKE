@@ -76,6 +76,11 @@
             {% if result %}
                 <div class="result">
                     <p>For {{ result.rain }} mm and {{ result.temp }} °C.</p>
+                    <div class="risk-summary" aria-label="Disease risk summary">
+                        <div><strong>{{ result.counts.High }}</strong><span>High</span></div>
+                        <div><strong>{{ result.counts.Medium }}</strong><span>Medium</span></div>
+                        <div><strong>{{ result.counts.Low }}</strong><span>Low</span></div>
+                    </div>
 
                     {% for i in result['items'] %}
                         <div class="row-item">
@@ -84,7 +89,7 @@
                                 {{ i.advice }}
                             </div>
 
-                            <span class="tag {{ 'high' if i.level == 'Higher concern' }}">
+                            <span class="tag {{ i.level|lower }} {{ 'high' if i.level == 'Higher concern' }}">
                                 {{ i.level }}
                             </span>
                         </div>
@@ -105,7 +110,11 @@
                         </p>
                     {% endfor %}
 
-                    <p>These are rules, not a diagnosis.</p>
+                    <p>
+                        {{ 'RCMRD-trained classification with county and weather context.' if result.model_used
+                           else 'Weather rule assessment.' }}
+                        This supports monitoring and is not a diagnosis.
+                    </p>
                 </div>
             {% else %}
                 <p class="box">Choose a county, crop and season.</p>
