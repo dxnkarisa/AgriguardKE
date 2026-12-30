@@ -11,10 +11,12 @@ import pandas as pd
 
 from flask import (
     Flask,
+    abort,
     flash,
     redirect,
     render_template,
     request,
+    send_from_directory,
     url_for,
 )
 
@@ -39,6 +41,21 @@ ROOT = FRONTEND_DIR.parent
 
 REFERENCE_FILE = ROOT / "data" / "reference" / "county_soil_aez.csv"
 CLIMATE_FILE = ROOT / "data" / "processed" / "county_climate_yearly.csv"
+COUNTY_CENTROIDS_FILE = ROOT / "data" / "reference" / "county_centroids.csv"
+CROP_IMAGE_FILES = {
+    "maize.jpg",
+    "beans.jpg",
+    "potatoes.jpg",
+    "sorghum.jpg",
+    "millet.jpeg",
+    "mungbean.jpeg",
+    "cowpea.jpeg",
+    "sweetpotatoes.jpeg",
+    "cassava.jpeg",
+    "wheat.jpeg",
+    "rice.jpeg",
+    "banana.jpeg",
+}
 MODEL_FILE = ROOT / "models" / "yield_model.pkl"
 RAINFALL_MODEL_FILE = ROOT / "models" / "rainfall_model.pkl"
 
@@ -167,6 +184,26 @@ def load_county_reference():
         reference
         .drop_duplicates(subset=["county"])
         .sort_values("county")
+    )
+
+
+def load_county_centroids():
+    """Load county coordinates for the dashboard weather lookup."""
+    if not COUNTY_CENTROIDS_FILE.exists():
+        return []
+
+    centroids = pd.read_csv(COUNTY_CENTROIDS_FILE)
+    required = {"county", "latitude", "longitude"}
+
+    if required.difference(centroids.columns):
+        return []
+
+    return (
+        centroids
+        .dropna(subset=["county", "latitude", "longitude"])
+        .drop_duplicates(subset=["county"])
+        .sort_values("county")
+        .to_dict("records")
     )
 
 
@@ -371,6 +408,19 @@ def home():
     return render_template("home.html")
 
 
+@app.route("/cropimages/<path:filename>")
+def crop_image(filename):
+    if filename not in CROP_IMAGE_FILES:
+        abort(404)
+
+    mimetype = "image/png" if filename == "potatoes.jpg" else "image/jpeg"
+    return send_from_directory(
+        FRONTEND_DIR / "cropimages",
+        filename,
+        mimetype=mimetype,
+    )
+
+
 @app.route("/dashboard")
 def dashboard():
     model_ready = MODEL_FILE.exists()
@@ -378,6 +428,7 @@ def dashboard():
     return render_template(
         "dashboard.html",
         model_ready=model_ready,
+        dashboard_counties=load_county_centroids(),
     )
 
 

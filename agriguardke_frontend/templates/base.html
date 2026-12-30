@@ -66,6 +66,15 @@
         {% block content %}{% endblock %}
     </main>
 
+    {% if request.endpoint == 'home' %}
+        <aside class="welcome-toast" id="welcome-toast" role="status" aria-live="polite" hidden>
+            <button class="welcome-toast-close" type="button" aria-label="Dismiss welcome message">&times;</button>
+            <p class="card-label">Welcome to AgriGuardKE</p>
+            <strong>Make a local farm decision.</strong>
+            <p>Explore the dashboard for county-based yield, rainfall and disease guidance.</p>
+        </aside>
+    {% endif %}
+
     <footer class="wrap site-footer">
         <div>
             <strong>AgriGuard<span class="brand-accent">KE</span></strong>
@@ -79,6 +88,7 @@
     </script>
 
     <script src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
 
     <script>
         const defaults = JSON.parse(

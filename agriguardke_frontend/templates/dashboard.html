@@ -3,95 +3,147 @@
 {% block title %}Dashboard | AgriguardKE{% endblock %}
 
 {% block content %}
-    <div class="bar page-heading">
+    <div class="dashboard-heading">
         <div>
             <p class="eyebrow">Your decision desk</p>
             <h1>Farm advisory dashboard</h1>
-            <p>Start with one question, then keep the context close to the result.</p>
+            <p>See the crop context, weather ahead and signals worth checking next.</p>
         </div>
-
-        <a class="btn btn-go" href="{{ url_for('yield_prediction') }}">
-            New yield request <span aria-hidden="true">↗</span>
-        </a>
     </div>
 
-    <section class="section-intro dashboard-intro">
-        <p class="eyebrow">Country-wide crop lens</p>
-        <h2>Know the conditions each crop prefers</h2>
-        <p>
-            Use these broad benchmarks as a starting point, then check the county-level
-            tools for a more local estimate. They are planning guides, not prescriptions.
-        </p>
+    <section class="dashboard-board" aria-label="Farm overview">
+        <div class="dashboard-board-topline">
+            <span class="dashboard-board-brand"><span class="dashboard-board-mark">A</span> AgriGuardKE</span>
+            <span>County-aware crop planning</span>
+        </div>
+
+        <div class="dashboard-board-grid">
+            <section class="plant-panel" aria-labelledby="plant-panel-title" id="crop-carousel">
+                <div class="dashboard-panel-label">Featured plant</div>
+
+                <div class="plant-stage">
+                    <span class="plant-glow" aria-hidden="true"></span>
+                    <img
+                        id="crop-feature-image"
+                        class="crop-feature-image is-visible"
+                        src="{{ url_for('crop_image', filename='maize.jpg') }}"
+                        alt="Maize growing in a field"
+                    >
+                    <img
+                        id="crop-feature-image-next"
+                        class="crop-feature-image"
+                        alt=""
+                        aria-hidden="true"
+                    >
+                </div>
+
+                <div class="plant-panel-copy">
+                    <div>
+                        <p class="dashboard-panel-label">Reference crop</p>
+                        <h2 id="plant-panel-title">Maize</h2>
+                    </div>
+                    <p id="crop-description">A staple cereal grown across Kenya; variety, season and rainfall shape local planning.</p>
+                </div>
+
+                <div class="crop-carousel-controls" aria-label="Crop carousel controls">
+                    <label for="crop-selector">Choose a crop</label>
+                    <select id="crop-selector" class="crop-select">
+                        <option value="maize">Maize</option>
+                        <option value="beans">Beans</option>
+                        <option value="potato">Potato</option>
+                        <option value="sorghum">Sorghum</option>
+                        <option value="millet">Millet</option>
+                        <option value="mung-bean">Mung bean</option>
+                        <option value="cowpea">Cowpea</option>
+                        <option value="sweet-potato">Sweet potato</option>
+                        <option value="cassava">Cassava</option>
+                        <option value="wheat">Wheat</option>
+                        <option value="rice">Rice</option>
+                        <option value="banana">Banana</option>
+                    </select>
+                    <div class="crop-carousel-buttons">
+                        <button class="crop-carousel-button" id="crop-previous" type="button" aria-label="Previous crop">Previous</button>
+                        <button class="crop-carousel-button crop-rotation-toggle" id="crop-rotation-toggle" type="button" aria-pressed="false">Pause rotation</button>
+                        <button class="crop-carousel-button" id="crop-next" type="button" aria-label="Next crop">Next</button>
+                    </div>
+                    <p class="visually-hidden" id="crop-carousel-status" aria-live="polite"></p>
+                </div>
+            </section>
+
+            <section class="weather-panel" aria-labelledby="weather-title">
+                <div class="weather-panel-heading">
+                    <div>
+                        <div class="dashboard-panel-label">Live weather</div>
+                        <h2 id="weather-title">7-day forecast</h2>
+                    </div>
+                    <label class="weather-location">
+                        <span class="visually-hidden">Forecast county</span>
+                        <select id="weather-county" class="weather-select">
+                            {% for county in dashboard_counties %}
+                                <option value="{{ county.county }}" data-lat="{{ county.latitude }}" data-lon="{{ county.longitude }}" {% if county.county == 'Nairobi' %}selected{% endif %}>{{ county.county }}</option>
+                            {% endfor %}
+                        </select>
+                    </label>
+                </div>
+
+                <p id="weather-status" class="weather-status">Loading forecast…</p>
+                <div id="weather-forecast" class="forecast-list" aria-live="polite"></div>
+                <p class="weather-source">
+                    Forecast by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>.
+                </p>
+            </section>
+
+            <section class="radar-panel" aria-label="Crop fit profile">
+                <div class="dashboard-panel-label">Crop fit profile</div>
+                <div class="radar-profile-stack">
+                    <div class="radar-profile-layer is-visible">
+                        <h2 class="radar-title" id="radar-title">Maize planning profile</h2>
+                        <p class="radar-subtitle">A visual guide to the conditions used in the advisory tools.</p>
+
+                        <svg class="radar-chart" viewBox="0 0 340 290" role="img" aria-label="Illustrative maize planning profile for rainfall, soil, temperature, disease and yield">
+                            <g class="radar-grid">
+                                <polygon points="170,35 258,99 224,203 116,203 82,99" />
+                                <polygon points="170,58 240,109 213,188 127,188 100,109" />
+                                <polygon points="170,81 222,119 202,172 138,172 118,119" />
+                                <line x1="170" y1="35" x2="170" y2="203" />
+                                <line x1="82" y1="99" x2="224" y2="203" />
+                                <line x1="258" y1="99" x2="116" y2="203" />
+                            </g>
+                            <polygon class="radar-area" points="170,51 236,114 207,182 128,181 107,111" />
+                            <g class="radar-labels">
+                                <text x="170" y="20" text-anchor="middle">Rainfall</text>
+                                <text x="274" y="101">Soil</text>
+                                <text x="229" y="222">Temperature</text>
+                                <text x="62" y="222" text-anchor="end">Disease watch</text>
+                                <text x="66" y="101" text-anchor="end">Yield context</text>
+                            </g>
+                        </svg>
+                        <p class="radar-note">Illustrative profile, not a model score or crop suitability rating.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="dashboard-metrics" aria-label="Dashboard summary">
+                <article>
+                    <span class="metric-icon" aria-hidden="true">◒</span>
+                    <div><small>Crop family</small><strong id="crop-family">Cereal</strong></div>
+                </article>
+                <article>
+                    <span class="metric-icon" aria-hidden="true">⌁</span>
+                    <div><small>Crop in view</small><strong id="crop-metric">Maize</strong></div>
+                </article>
+                <article>
+                    <span class="metric-icon" aria-hidden="true">↗</span>
+                    <div><small>Planning cue</small><strong id="crop-cue">Season &amp; rainfall</strong></div>
+                </article>
+            </section>
+        </div>
     </section>
 
-    <div class="crop-grid">
-        <article class="crop-card crop-card-maize">
-            <div class="crop-card-topline"><span>Sample crop</span><strong>Maize</strong></div>
-            <p class="crop-stat">500–800 <small>mm seasonal rain</small></p>
-            <dl>
-                <div><dt>Temperature</dt><dd>18–30°C</dd></div>
-                <div><dt>Soil cue</dt><dd>Well-drained, fertile loam</dd></div>
-                <div><dt>Watch</dt><dd>Moisture at flowering</dd></div>
-            </dl>
-        </article>
-
-        <article class="crop-card crop-card-beans">
-            <div class="crop-card-topline"><span>Sample crop</span><strong>Beans</strong></div>
-            <p class="crop-stat">300–600 <small>mm seasonal rain</small></p>
-            <dl>
-                <div><dt>Temperature</dt><dd>15–27°C</dd></div>
-                <div><dt>Soil cue</dt><dd>Loose soil with good drainage</dd></div>
-                <div><dt>Watch</dt><dd>Waterlogging and leaf disease</dd></div>
-            </dl>
-        </article>
-
-        <article class="crop-card crop-card-potato">
-            <div class="crop-card-topline"><span>Sample crop</span><strong>Potato</strong></div>
-            <p class="crop-stat">400–700 <small>mm seasonal rain</small></p>
-            <dl>
-                <div><dt>Temperature</dt><dd>15–22°C</dd></div>
-                <div><dt>Soil cue</dt><dd>Deep, friable soil</dd></div>
-                <div><dt>Watch</dt><dd>Even moisture during bulking</dd></div>
-            </dl>
-        </article>
-    </div>
-
-    <div class="dashboard-lower">
-        <section class="box insight-panel">
-            <p class="card-label">Farm insight</p>
-            <h2>Keep one decision in view</h2>
-            <p>
-                Compare rainfall, crop requirements and disease signals before changing
-                inputs. Small, timely adjustments are easier to verify in the field.
-            </p>
-            <a class="text-link" href="{{ url_for('rainfall_drought') }}">Review seasonal rainfall</a>
-        </section>
-
-        <section class="box field-notes">
-            <p class="card-label">Field notes</p>
-            <h2>Coming into focus</h2>
-            <p>Short explainers on soil health, irrigation timing and practical crop care can live here as the advisory library grows.</p>
-            <div class="note-list">
-                <span>Soil moisture basics</span>
-                <span>Planning for the rain seasons</span>
-                <span>Understanding crop stress</span>
-            </div>
-        </section>
-    </div>
-
-    <div class="community-strip">
-        <div>
-            <p class="eyebrow">Farmer network</p>
-            <h2>Share what is working in your field.</h2>
-            <p>Community discussion and farmer-to-farmer learning are planned additions to this decision desk.</p>
-        </div>
-        <span class="status-pill">Planned feature</span>
-    </div>
-
-    <section class="dashboard-tools">
+    <section class="dashboard-tools" aria-labelledby="dashboard-tools-title">
         <div class="section-intro">
             <p class="eyebrow">Choose a tool</p>
-            <h2>Turn the crop context into a farm decision</h2>
+            <h2 id="dashboard-tools-title">Turn crop conditions into a farm decision</h2>
         </div>
 
         <div class="grid3">
@@ -99,31 +151,57 @@
                 <p class="card-label">01 · Estimate</p>
                 <h3>Crop yield</h3>
                 <p>Estimated tonnes per hectare for your county, crop and season.</p>
-
-                <a class="btn btn-go" href="{{ url_for('yield_prediction') }}">
-                    Open yield form <span aria-hidden="true">↗</span>
-                </a>
+                <a class="btn btn-go" href="{{ url_for('yield_prediction') }}">Open yield form <span aria-hidden="true">↗</span></a>
             </article>
 
             <article class="box">
                 <p class="card-label">02 · Compare</p>
                 <h3>Rainfall &amp; drought</h3>
                 <p>What your county has usually received. No drought forecast is made.</p>
-
-                <a class="btn btn-go" href="{{ url_for('rainfall_drought') }}">
-                    See rainfall <span aria-hidden="true">↗</span>
-                </a>
+                <a class="btn btn-go" href="{{ url_for('rainfall_drought') }}">See rainfall <span aria-hidden="true">↗</span></a>
             </article>
 
             <article class="box">
                 <p class="card-label">03 · Watch</p>
                 <h3>Disease risk</h3>
                 <p>Rule-based warnings for diseases and pests to watch.</p>
+                <a class="btn btn-go" href="{{ url_for('disease_risk') }}">Check risks <span aria-hidden="true">↗</span></a>
+            </article>
+        </div>
+    </section>
 
-                <a class="btn btn-go" href="{{ url_for('disease_risk') }}">
-                    Check risks <span aria-hidden="true">↗</span>
+    <section class="farmer-reading" aria-labelledby="farmer-reading-title">
+        <div class="section-intro">
+            <p class="eyebrow">From agriculture publishers</p>
+            <h2 id="farmer-reading-title">News and ideas for the field</h2>
+            <p>Read the latest reporting and practical stories from these independent agriculture publications.</p>
+        </div>
+
+        <div class="grid3 farmer-reading-grid">
+            <article class="box farmer-reading-card">
+                <h3>Kilimo News</h3>
+                <p>Agriculture news and developments from Kenya and East Africa.</p>
+                <a class="text-link" href="https://kilimonews.co.ke/" target="_blank" rel="noopener noreferrer">
+                    Read latest articles <span aria-hidden="true">↗</span>
+                </a>
+            </article>
+
+            <article class="box farmer-reading-card">
+                <h3>The Kenyan Wallstreet</h3>
+                <p>Agriculture news, analysis and business coverage.</p>
+                <a class="text-link" href="https://kenyanwallstreet.com/category/agriculture" target="_blank" rel="noopener noreferrer">
+                    Read agriculture coverage <span aria-hidden="true">↗</span>
+                </a>
+            </article>
+
+            <article class="box farmer-reading-card">
+                <h3>Smart Farmer Kenya</h3>
+                <p>Stories and information for farmers and agribusiness.</p>
+                <a class="text-link" href="https://smartfarmerkenya.com/" target="_blank" rel="noopener noreferrer">
+                    Read latest stories <span aria-hidden="true">↗</span>
                 </a>
             </article>
         </div>
-    </div>
+        <p class="farmer-reading-note">Articles are published by and remain the property of their respective publishers.</p>
+    </section>
 {% endblock %}
