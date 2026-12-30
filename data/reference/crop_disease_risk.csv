@@ -14,3 +14,19 @@ BB,tea,Blister blight / stem canker complex,Exobasidium / Phomopsis,"Kericho,Nan
 ARM,tea,Armillaria root rot,Armillaria spp.,"Kericho,Nandi,Bomet,Kisii,Nyamira,Kiambu",Waterlogged or recently cleared forest soils,Estate and smallholder tea
 CBSD,cassava,Cassava brown streak,CBSV / UCBSV,"Busia,Siaya,Kisumu,Homa Bay,Migori,Kilifi,Kwale,Mombasa,Taita Taveta,Kakamega,Bungoma",Warm humid LM/CL,Use clean cuttings
 CMD,cassava,Cassava mosaic disease,CMD viruses,"Busia,Siaya,Kisumu,Homa Bay,Migori,Kakamega,Bungoma,Vihiga,Kilifi,Kwale",Whitefly pressure,Resistant varieties
+ANTH,sorghum,Sorghum anthracnose,Colletotrichum sublineola,All,Warm wet conditions and prolonged leaf wetness,Use clean seed and rotate away from sorghum residues
+SFLY,sorghum,Sorghum shoot fly,Atherigona soccata,All,Dry spell after emergence,Early planting and field sanitation reduce pressure
+DM,millet,Millet downy mildew,Sclerospora graminicola,All,Wet cool weather during early growth,Use tolerant seed and remove affected plants early
+PB,millet,Millet stem and ear borers,Multiple stem-boring larvae,All,Warm weather with crop residue nearby,Destroy infested residues and monitor stems and ears
+APH,mung bean,Mung bean aphids,Aphis craccivora,All,Dry spell and tender new growth,Monitor leaf undersides and protect beneficial insects
+PB2,mung bean,Mung bean pod borer,Maruca vitrata,All,Warm humid flowering period,Scout flowers and pods before using a crop-approved control
+APH2,cowpea,Cowpea aphids,Aphis craccivora,All,Dry spell and tender new growth,Use clean seed and monitor growing points
+PB3,cowpea,Cowpea pod borer,Maruca vitrata,All,Warm humid flowering period,Scout flowers and pods and use an integrated control plan
+SWB,sweet potatoes,Sweet potato weevil,Cylas formicarius,All,Dry conditions and cracked soil,Use clean vines and harvest promptly when mature
+CMD2,sweet potatoes,Sweet potato virus disease,Potyvirus complex,All,Vector pressure and infected planting material,Use clean vines and remove plants with strong virus symptoms
+RUST,wheat,Wheat rust complex,Puccinia spp.,All,Cool wet weather and prolonged leaf wetness,Use resistant varieties and scout leaves regularly
+APH3,wheat,Wheat aphids,Several aphid species,All,Dry weather followed by tender growth,Monitor colonies and conserve natural enemies
+BLAST,rice,Rice blast,Pyricularia oryzae,All,Wet humid weather and dense canopy,Avoid excess nitrogen and use clean or tolerant seed
+SB,rice,Rice stem borer,Scirpophaga spp.,All,Warm weather and standing crop residue,Remove volunteer rice and monitor tillers
+SIG,banana,Banana black leaf streak,Mycosphaerella fijiensis,All,Warm humid weather and persistent leaf wetness,Remove badly affected leaves and improve field airflow
+WEEVIL,banana,Banana weevil,Cosmopolites sordidus,All,Weak planting material and crop residue,Use clean planting material and remove old corm residues

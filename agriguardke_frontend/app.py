@@ -60,13 +60,10 @@ NUMERIC_FEATURES = [
 
 MODEL_FEATURES = TEXT_FEATURES + NUMERIC_FEATURES
 
-DISEASE_CROPS = [
+YIELD_CROPS = [
     "Maize",
     "Beans (mixed)",
     "Potato",
-]
-
-YIELD_CROPS = DISEASE_CROPS + [
     "Sorghum",
     "Millet",
     "Mung bean",
@@ -77,6 +74,8 @@ YIELD_CROPS = DISEASE_CROPS + [
     "Rice",
     "Banana",
 ]
+
+DISEASE_CROPS = YIELD_CROPS
 
 DISEASE_SEASONS = ["Long", "Short", "Annual"]
 

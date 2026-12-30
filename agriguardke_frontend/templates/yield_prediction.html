@@ -85,7 +85,36 @@
                         Soil: {{ result.dominant_fao_soil }}, pH {{ result.typical_ph }}<br>
                         Zone: {{ result.agro_ecological_zone }}
                     </p>
+
+                    <div class="recommendation-box">
+                        <p class="card-label">Input guidance</p>
+                        <h3>Build toward this estimate</h3>
+                        <p>
+                            Start with a soil test and use a locally recommended balanced
+                            fertilizer. Apply nitrogen in split doses and adjust to the crop
+                            stage instead of applying the full amount at planting.
+                        </p>
+                        <p class="note">Confirm the product and rate with an agricultural extension officer.</p>
+                    </div>
                 </div>
+
+                {% if result.status == 'model' and result.yield_t_ha is not none %}
+                    <div class="yield-analysis" aria-label="Yield estimate analysis">
+                        <div class="yield-analysis-heading">
+                            <div>
+                                <p class="card-label">Yield analysis</p>
+                                <h2>Where the estimate sits</h2>
+                            </div>
+                            <strong>{{ result.yield_t_ha }} t/ha</strong>
+                        </div>
+                        <div class="yield-scale">
+                            <span class="yield-marker" style="--yield-position: {{ [result.yield_t_ha * 18, 92]|min }}%;"></span>
+                            <span class="yield-scale-low">0 t/ha</span>
+                            <span class="yield-scale-high">5 t/ha planning scale</span>
+                        </div>
+                        <p class="note">A visual planning aid for this result. It is not a confidence interval or a national benchmark.</p>
+                    </div>
+                {% endif %}
             {% else %}
                 <div class="empty-state">
                     <p class="card-label">Your result will appear here</p>

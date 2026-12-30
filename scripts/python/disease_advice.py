@@ -1,5 +1,5 @@
 
-"""Rule-based disease and pest advice for maize, beans and potato. Not a trained model."""
+"""Rule-based disease and pest advice. Not a trained model."""
 
 from pathlib import Path
 
@@ -14,6 +14,15 @@ CROP = {
     "Maize": "maize",
     "Beans (mixed)": "beans",
     "Potato": "potato",
+    "Sorghum": "sorghum",
+    "Millet": "millet",
+    "Mung bean": "mung bean",
+    "Cowpea": "cowpea",
+    "Sweet Potatoes": "sweet potatoes",
+    "Cassava": "cassava",
+    "Wheat": "wheat",
+    "Rice": "rice",
+    "Banana": "banana",
 }
 
 RAIN = {
@@ -32,6 +41,19 @@ TRIGGERS = {
     "ANT": lambda ratio, temp: ratio >= 1,  # wet
     "BR": lambda ratio, temp: ratio >= 1,  # humid
     "ALS": lambda ratio, temp: ratio >= 1,  # long leaf wetness
+    "ANTH": lambda ratio, temp: ratio >= 1 and temp >= 20,
+    "SFLY": lambda ratio, temp: ratio < 0.85,
+    "DM": lambda ratio, temp: ratio >= 1 and temp <= 24,
+    "PB": lambda ratio, temp: ratio >= 1 and temp >= 24,
+    "APH": lambda ratio, temp: ratio < 0.85,
+    "SWB": lambda ratio, temp: ratio < 0.9,
+    "RUST": lambda ratio, temp: ratio >= 1 and temp <= 24,
+    "BLAST": lambda ratio, temp: ratio >= 1 and temp <= 28,
+    "SB": lambda ratio, temp: ratio >= 1 and temp >= 24,
+    "SIG": lambda ratio, temp: ratio >= 1 and temp >= 20,
+    "WEEVIL": lambda ratio, temp: ratio < 0.9,
+    "CBSD": lambda ratio, temp: ratio >= 1 and temp >= 24,
+    "CMD": lambda ratio, temp: ratio < 0.9,
 }  # MSV depends mainly on planting date, so it has no weather rule
 
 

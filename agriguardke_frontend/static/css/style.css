@@ -105,7 +105,7 @@ form label { color: var(--forest-deep); display: block; font-size: .85rem; font-
 .form-control, .form-select { background-color: var(--surface); border: 1px solid #aeb9ae; border-radius: 0; min-height: 50px; }
 .form-control:focus, .form-select:focus { border-color: var(--forest); box-shadow: 0 0 0 3px rgba(24, 61, 43, .15); }
 .form-card { box-shadow: var(--shadow); }
-.form-card .btn-go { margin-top: 1.25rem; }
+.form-card .btn-go { margin-top: 2rem; min-height: 50px; width: 100%; }
 .form-card-heading { align-items: center; border-bottom: 1px solid var(--line); display: flex; gap: .75rem; margin-bottom: 1.4rem; padding-bottom: 1rem; }
 .form-card-heading p { font-weight: 700; margin: 0; }
 .result { background: var(--forest); color: #fff; padding: clamp(1.5rem, 4vw, 2.7rem); }
@@ -120,6 +120,38 @@ form label { color: var(--forest-deep); display: block; font-size: .85rem; font-
 .tag.high { background: var(--maize); color: var(--forest-deep); padding: .2rem .5rem; }
 .note { color: var(--muted); font-size: .85rem; }
 .result .note { color: rgba(255, 255, 255, .72); margin-top: 1.5rem; }
+.recommendation-box { background: rgba(255, 255, 255, .1); border-top: 1px solid rgba(255, 255, 255, .25); margin-top: 2rem; padding-top: 1.25rem; }
+.recommendation-box h3 { color: #fff; font-size: 1.45rem; }
+.recommendation-box .card-label { color: var(--maize); }
+.yield-analysis { background: var(--surface); border: 1px solid var(--line); margin-top: 1.25rem; min-width: 0; padding: clamp(1.5rem, 4vw, 2.5rem); }
+.yield-analysis-heading { align-items: start; display: flex; flex-direction: column; gap: .55rem; }
+.yield-analysis-heading h2 { font-size: 1.75rem; margin-bottom: 0; }
+.yield-analysis-heading > strong { color: var(--forest); font: 500 clamp(2.4rem, 6vw, 3.8rem)/1 Georgia, serif; }
+.yield-scale { background: linear-gradient(90deg, var(--leaf), var(--maize)); height: 12px; margin: 2.75rem 0 2.35rem; position: relative; width: 100%; }
+.yield-marker { background: var(--forest-deep); border: 3px solid var(--surface); border-radius: 50%; height: 22px; left: var(--yield-position); position: absolute; top: 50%; transform: translate(-50%, -50%); width: 22px; }
+.yield-scale-low, .yield-scale-high { color: var(--muted); font-size: .75rem; position: absolute; top: 1rem; }
+.yield-scale-low { left: 0; }.yield-scale-high { right: 0; }
+.treatment-note { background: rgba(255, 255, 255, .08); border-left: 2px solid var(--maize); margin: .25rem 0 1.2rem; padding: .85rem 1rem; }
+.treatment-note p { color: rgba(255, 255, 255, .78); font-size: .88rem; margin: .25rem 0 0; }
+.dashboard-intro { margin-top: 5rem; }
+.dashboard-tools { margin-top: 5rem; }
+.dashboard-tools .section-intro { margin-top: 0; }
+.crop-grid { display: grid; gap: 1rem; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 2rem; }
+.crop-card { border-top: 4px solid var(--forest); padding: 1.4rem; }
+.crop-card-maize { background: #f4ead0; border-color: var(--maize); }
+.crop-card-beans { background: #e7efe2; border-color: var(--leaf); }
+.crop-card-potato { background: #e7edf0; border-color: var(--rain); }
+.crop-card-topline { display: flex; font-size: .72rem; justify-content: space-between; letter-spacing: .08em; text-transform: uppercase; }
+.crop-card-topline strong { color: var(--forest-deep); }
+.crop-stat { color: var(--forest-deep); font: 500 clamp(2rem, 4vw, 3rem)/1 Georgia, serif; margin: 2rem 0 1.5rem; }
+.crop-stat small { color: var(--muted); display: block; font: 700 .78rem/1.4 "Avenir Next", sans-serif; letter-spacing: .05em; margin-top: .45rem; text-transform: uppercase; }
+.crop-card dl { margin: 0; }.crop-card dl div { border-top: 1px solid rgba(24, 61, 43, .18); display: flex; gap: 1rem; justify-content: space-between; padding: .65rem 0; }
+.crop-card dt { color: var(--muted); font-size: .82rem; }.crop-card dd { font-size: .84rem; font-weight: 700; margin: 0; text-align: right; }
+.dashboard-lower { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; margin-top: 1rem; }
+.insight-panel { background: var(--forest); color: #fff; }.insight-panel h2, .insight-panel .card-label { color: #fff; }.insight-panel .card-label { color: var(--maize); }.insight-panel p:not(.card-label) { color: rgba(255, 255, 255, .75); }
+.text-link { color: #fff; font-weight: 700; }.field-notes h2, .insight-panel h2 { font-size: 2rem; }.field-notes p:not(.card-label) { color: var(--muted); }
+.note-list { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }.note-list span, .status-pill { border: 1px solid var(--line); color: var(--forest); font-size: .78rem; padding: .4rem .65rem; }.status-pill { background: rgba(255, 255, 255, .15); border-color: rgba(255, 255, 255, .35); color: #fff; white-space: nowrap; }
+.community-strip { align-items: center; background: var(--forest-deep); color: #fff; display: flex; gap: 2rem; justify-content: space-between; margin-top: 1rem; padding: clamp(1.5rem, 4vw, 2.5rem); }.community-strip h2 { color: #fff; font-size: clamp(1.7rem, 4vw, 2.8rem); }.community-strip p:not(.eyebrow) { color: rgba(255, 255, 255, .72); margin-bottom: 0; max-width: 38rem; }.community-strip .eyebrow { color: var(--maize); }
 .year { display: grid; gap: 3px; grid-template-columns: repeat(12, 1fr); margin: 2rem 0 .5rem; }
 .year span { background: #e8ece5; font-size: .75rem; padding: 1.6rem 0 .4rem; text-align: center; }
 .year .wet { background: var(--rain); color: #fff; }
@@ -138,6 +170,7 @@ form label { color: var(--forest-deep); display: block; font-size: .85rem; font-
     .hero { min-height: 0; }
     .context { margin: 1rem auto 0; max-width: 500px; width: 100%; }
     .grid3 { grid-template-columns: 1fr; }
+    .crop-grid, .dashboard-lower { grid-template-columns: 1fr; }
     .page-heading { align-items: start; flex-direction: column; }
 }
 @media (max-width: 520px) {
@@ -148,4 +181,5 @@ form label { color: var(--forest-deep); display: block; font-size: .85rem; font-
     .year span { padding-top: 1rem; }
     .site-footer { align-items: start; flex-direction: column; }
     .site-footer p { text-align: left; }
+    .community-strip { align-items: start; flex-direction: column; }
 }
