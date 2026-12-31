@@ -13,10 +13,10 @@
                 rainfall and disease risk before the next farm decision.
             </p>
 
-            <a class="btn btn-go" href="{{ url_for('dashboard') }}">
-                Open dashboard <span aria-hidden="true">↗</span>
+            <a class="btn btn-go" href="{{ url_for('login') }}">
+                Sign in to open dashboard <span aria-hidden="true">↗</span>
             </a>
-            <span class="microcopy">No account required · Built for Kenyan counties</span>
+            <span class="microcopy">Sign in to use the advisory tools and save results.</span>
         </div>
 
         <aside class="context">
@@ -53,7 +53,7 @@
                 Explore an estimated tonnes-per-hectare outcome for your county, crop and season.
             </p>
 
-            <a class="btn btn-go" href="{{ url_for('yield_prediction') }}">
+            <a class="btn btn-go" href="{{ url_for('login') }}">
                 Estimate yield <span aria-hidden="true">↗</span>
             </a>
         </article>
@@ -65,7 +65,7 @@
                 Compare a model estimate with recent historical rainfall for your county.
             </p>
 
-            <a class="btn btn-go" href="{{ url_for('rainfall_drought') }}">
+            <a class="btn btn-go" href="{{ url_for('login') }}">
                 Review rainfall <span aria-hidden="true">↗</span>
             </a>
         </article>
@@ -77,7 +77,7 @@
                 Surface rule-based disease and pest concerns for a crop and season.
             </p>
 
-            <a class="btn btn-go" href="{{ url_for('disease_risk') }}">
+            <a class="btn btn-go" href="{{ url_for('login') }}">
                 Check disease risk <span aria-hidden="true">↗</span>
             </a>
         </article>

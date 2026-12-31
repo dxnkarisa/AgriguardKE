@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+
+{% block title %}Saved results | AgriGuardKE{% endblock %}
+
+{% block content %}
+    <div class="page-heading history-heading">
+        <div>
+            <p class="eyebrow">Your account</p>
+            <h1>Saved results</h1>
+            <p>Only results you chose to save appear here.</p>
+        </div>
+        <a class="btn btn-go" href="{{ url_for('dashboard') }}">Back to dashboard</a>
+    </div>
+
+    {% if records %}
+        <div class="history-list">
+            {% for record in records %}
+                <article class="history-record" aria-labelledby="history-title-{{ record.id }}">
+                    <header class="history-record-heading">
+                        <div>
+                            <p class="card-label">{{ 'Yield estimate' if record.kind == 'yield' else 'Disease-risk assessment' }}</p>
+                            <h2 id="history-title-{{ record.id }}">
+                                {{ record.inputs.county }} · {{ record.inputs.crop }} · {{ record.inputs.season }}
+                            </h2>
+                        </div>
+                        <time datetime="{{ record.created_at }}">{{ record.created_at[:16].replace('T', ' ') }} UTC</time>
+                    </header>
+
+                    {% if record.kind == 'yield' %}
+                        <div class="history-yield-summary">
+                            <div>
+                                <p class="card-label">{{ record.result.basis }}</p>
+                                <p class="figure">{{ record.result.yield_t_ha }} t/ha</p>
+                                <p>Estimated yield for {{ record.inputs.county }}.</p>
+                                <p class="history-context">
+                                    Rainfall: {{ record.inputs.season_rain_mm }} mm ·
+                                    Mean temperature: {{ record.inputs.mean_temp_c }} °C
+                                </p>
+                            </div>
+                            <div class="history-yield-details">
+                                <p><strong>Soil:</strong> {{ record.result.dominant_fao_soil }}, pH {{ record.result.typical_ph }}</p>
+                                <p><strong>Agro-ecological zone:</strong> {{ record.result.agro_ecological_zone }}</p>
+                                {% if record.result.get('comparison') %}
+                                    <div class="yield-quality-scoreboard history-scoreboard">
+                                        <svg viewBox="0 0 220 130" aria-hidden="true">
+                                            <path class="yield-quality-gauge-track" d="M 18 110 A 92 92 0 0 1 202 110" pathLength="100"></path>
+                                            <path
+                                                class="yield-quality-gauge-value"
+                                                d="M 18 110 A 92 92 0 0 1 202 110"
+                                                pathLength="100"
+                                                stroke-dasharray="{{ record.result.comparison.score }} 100"
+                                            ></path>
+                                        </svg>
+                                        <strong>{{ record.result.comparison.score }}<span>%</span></strong>
+                                        <p>Historical closeness</p>
+                                    </div>
+                                    <p class="history-context">
+                                        {{ record.result.comparison.difference_pct }}%
+                                        {{ record.result.comparison.direction }} the
+                                        {{ record.result.comparison.year }} recorded yield
+                                        ({{ record.result.comparison.yield_t_ha }} t/ha).
+                                    </p>
+                                {% else %}
+                                    <p class="history-context">No positive recent harvest was available for a comparison.</p>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="yield-scale history-yield-scale" aria-label="Visual planning scale, not a confidence interval">
+                            <span
+                                class="yield-marker"
+                                style="--yield-position: {{ [record.result.yield_t_ha * 18, 92]|min }}%;"
+                            ></span>
+                            <span class="yield-scale-low">0 t/ha</span>
+                            <span class="yield-scale-high">5 t/ha planning scale</span>
+                        </div>
+                        <p class="note">Planning aid only; this scale is not a confidence interval or national benchmark.</p>
+
+                        {% if record.result.history %}
+                            <div class="yield-history history-yield-chart-wrap">
+                                <h3>Recorded harvests</h3>
+                                <p class="history-context">
+                                    Historical records run through {{ record.result.history_through }}.
+                                    Missing years are not filled with forecasts.
+                                </p>
+                                <div class="yield-history-chart">
+                                    <svg
+                                        id="history-chart-{{ record.id }}"
+                                        class="yield-history-chart-svg"
+                                        viewBox="0 0 800 320"
+                                        data-through="{{ record.result.history_through }}"
+                                        data-history-data="history-data-{{ record.id }}"
+                                        role="img"
+                                        aria-label="Observed yield in tonnes per hectare by harvest year"
+                                    >
+                                        <title>Observed yield by harvest year</title>
+                                    </svg>
+                                    <div class="yield-history-tooltip" role="status" aria-live="polite" hidden></div>
+                                </div>
+                                <div class="yield-history-legend">
+                                    <span aria-hidden="true"></span>
+                                    Recorded yield (t/ha)
+                                </div>
+                                <details class="yield-history-data">
+                                    <summary>View yearly values</summary>
+                                    <table>
+                                        <caption>Observed yield in tonnes per hectare</caption>
+                                        <thead>
+                                            <tr><th scope="col">Harvest year</th><th scope="col">Yield (t/ha)</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for point in record.result.history %}
+                                                <tr><th scope="row">{{ point.year }}</th><td>{{ '%.2f'|format(point['yield']) }}</td></tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </details>
+                                <script type="application/json" id="history-data-{{ record.id }}">{{ record.result.history|tojson }}</script>
+                            </div>
+                        {% endif %}
+                    {% else %}
+                        <p class="history-context">
+                            Assessment used {{ record.result.rain }} mm rainfall and
+                            {{ record.result.temp }} °C.
+                        </p>
+                        <div class="result history-disease-result">
+                            <div class="risk-summary" aria-label="Disease risk summary">
+                                <div><strong>{{ record.result.counts.High }}</strong><span>High</span></div>
+                                <div><strong>{{ record.result.counts.Medium }}</strong><span>Medium</span></div>
+                                <div><strong>{{ record.result.counts.Low }}</strong><span>Low</span></div>
+                            </div>
+                            {% for item in record.result['items'] %}
+                                <div class="row-item">
+                                    <div>
+                                        <h3>{{ item.disease }}</h3>
+                                        {{ item.advice }}
+                                    </div>
+                                    <span class="tag {{ item.level|lower }}">{{ item.level }}</span>
+                                </div>
+                                <div class="treatment-note">
+                                    <strong>What may help</strong>
+                                    <p>
+                                        Remove heavily affected plant material where practical,
+                                        improve airflow and avoid wetting leaves late in the day.
+                                        Use only a crop-approved pesticide or biological control
+                                        labelled for this issue, following its label and local guidance.
+                                    </p>
+                                </div>
+                            {% else %}
+                                <p>Nothing was listed for this crop and county. That does not mean there is no risk.</p>
+                            {% endfor %}
+                            <p class="note">
+                                {{ 'RCMRD-trained classification with county and weather context.' if record.result.model_used else 'Weather rule assessment.' }}
+                                This supports monitoring and is not a diagnosis.
+                            </p>
+                        </div>
+                    {% endif %}
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <section class="history-empty" aria-labelledby="history-empty-title">
+            <p class="card-label">Nothing saved yet</p>
+            <h2 id="history-empty-title">No saved results.</h2>
+            <p>Run a yield estimate or disease-risk check, then choose “Save to history” to keep it here.</p>
+            <a class="btn btn-go" href="{{ url_for('dashboard') }}">Open dashboard</a>
+        </section>
+    {% endif %}
+{% endblock %}

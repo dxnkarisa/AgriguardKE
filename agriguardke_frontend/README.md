@@ -37,15 +37,18 @@ python app.py
 
 Open `http://127.0.0.1:5000`.
 
-## Current model behaviour
+## Current advisory behaviour
 
 - If `models/yield_model.pkl` is absent, the app displays an explicitly labelled placeholder. It does **not** fabricate a yield value.
 - Once the model exists, the app calls `model.predict()` with the feature names and order above.
-- Rainfall/drought and disease-risk pages are reserved placeholders until their models and inference inputs are ready.
+- Rainfall estimates use the trained rainfall model. Disease risk combines county/weather rules with an optional RCMRD-trained classifier.
 
 ## Notes
 
 - County-derived features are read from `data/reference/county_soil_aez.csv`; users do not enter them.
-- The form currently supports Maize, Beans (mixed), Potato and Long, Short, Annual seasons as requested.
-- Authentication, user roles, farm profiles, SQLite history, officer views and administration are not implemented in this first frontend increment. They remain in the wider SRS scope and can be added in subsequent increments.
-- Replace the development `secret_key` before deployment. Do not run Flask's development server in production.
+- Yield and disease forms support the crops configured in `app.py`; rainfall supports Long and Short seasons.
+- Public registration creates farmer accounts only. Agricultural officer accounts must be provisioned from the command line with `flask --app agriguardke_frontend.app create-user <username> --role agricultural_officer`; the command prompts for a password.
+- Signed-in users can choose to save yield estimates and disease-risk results. The save action preserves the exact displayed result in a signed snapshot; the history page rebuilds the result view without re-running the model or showing the original form. Rainfall results are not saved in this increment.
+- SQLite is created at `instance/agriguard.sqlite3` when first needed. Set `AGRIGUARD_DATABASE` to change the database path. The `users` table stores a role and password hash; the `predictions` table links each saved result to its owner.
+- Role-specific permissions, farm profiles, officer dashboards and administration remain future work. Roles are recorded now, but both supported roles currently use the same advisory tools.
+- Set a stable `FLASK_SECRET_KEY` before deployment so sessions remain valid across restarts. Do not run Flask's development server in production.

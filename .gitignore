@@ -25,5 +25,8 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 
+# Local application database
+agriguardke_frontend/instance/
+
 # Node.js dependencies
 node_modules/

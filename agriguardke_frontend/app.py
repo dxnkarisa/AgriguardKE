@@ -1,24 +1,35 @@
 
 import hmac
+import json
 import os
+import re
 import secrets
+import sqlite3
 import sys
+import threading
+from datetime import datetime, timezone
 
 from pathlib import Path
 
+import click
 import joblib
 import pandas as pd
 
 from flask import (
     Flask,
     abort,
+    current_app,
     flash,
+    g,
     redirect,
     render_template,
     request,
     send_from_directory,
+    session,
     url_for,
 )
+from itsdangerous import BadSignature, URLSafeTimedSerializer
+from werkzeug.security import check_password_hash, generate_password_hash
 
 
 FRONTEND_DIR = Path(__file__).resolve().parent
@@ -108,6 +119,15 @@ app = Flask(__name__)
 app.secret_key = (
     os.environ.get("FLASK_SECRET_KEY") or secrets.token_hex(32)
 )
+app.config["DATABASE"] = os.environ.get(
+    "AGRIGUARD_DATABASE",
+    str(FRONTEND_DIR / "instance" / "agriguard.sqlite3"),
+)
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+
+_initialized_databases = set()
+_database_initialization_lock = threading.Lock()
 
 ACCESS_USERNAME = os.environ.get("AGRIGUARD_ACCESS_USERNAME")
 ACCESS_PASSWORD = os.environ.get("AGRIGUARD_ACCESS_PASSWORD")
@@ -148,6 +168,365 @@ def require_tunnel_authentication():
     )
 
     return response
+
+
+def get_db():
+    if "db" not in g:
+        database_path = Path(current_app.config["DATABASE"])
+        database_path.parent.mkdir(parents=True, exist_ok=True)
+        connection = sqlite3.connect(database_path)
+        connection.row_factory = sqlite3.Row
+        connection.execute("PRAGMA foreign_keys = ON")
+        database_key = str(database_path.resolve())
+        if database_key not in _initialized_databases:
+            with _database_initialization_lock:
+                if database_key not in _initialized_databases:
+                    connection.executescript(
+                        """
+                        CREATE TABLE IF NOT EXISTS users (
+                            id INTEGER PRIMARY KEY,
+                            username TEXT NOT NULL UNIQUE COLLATE NOCASE,
+                            password_hash TEXT NOT NULL,
+                            role TEXT NOT NULL
+                                CHECK (role IN ('farmer', 'agricultural_officer')),
+                            created_at TEXT NOT NULL
+                        );
+
+                        CREATE TABLE IF NOT EXISTS predictions (
+                            id INTEGER PRIMARY KEY,
+                            user_id INTEGER NOT NULL REFERENCES users(id)
+                                ON DELETE CASCADE,
+                            kind TEXT NOT NULL
+                                CHECK (kind IN ('yield', 'disease')),
+                            input_data TEXT NOT NULL,
+                            result_data TEXT NOT NULL,
+                            created_at TEXT NOT NULL
+                        );
+
+                        CREATE INDEX IF NOT EXISTS
+                            idx_predictions_user_created
+                        ON predictions (user_id, created_at DESC);
+                        """
+                    )
+                    _initialized_databases.add(database_key)
+        g.db = connection
+
+    return g.db
+
+
+@app.teardown_appcontext
+def close_db(_error=None):
+    database = g.pop("db", None)
+    if database is not None:
+        database.close()
+
+
+def csrf_token():
+    token = session.get("_csrf_token")
+    if token is None:
+        token = secrets.token_urlsafe(32)
+        session["_csrf_token"] = token
+    return token
+
+
+app.jinja_env.globals["csrf_token"] = csrf_token
+
+
+def valid_csrf_token():
+    expected = session.get("_csrf_token", "")
+    submitted = request.form.get("csrf_token", "")
+    return bool(expected and submitted) and hmac.compare_digest(
+        expected,
+        submitted,
+    )
+
+
+@app.before_request
+def load_user_and_require_login():
+    user_id = session.get("user_id")
+    g.user = None
+
+    if user_id is not None:
+        g.user = get_db().execute(
+            "SELECT id, username, role FROM users WHERE id = ?",
+            (user_id,),
+        ).fetchone()
+        if g.user is None:
+            session.clear()
+
+    public_endpoints = {
+        "home",
+        "login",
+        "register",
+        "static",
+        "crop_image",
+    }
+    if request.endpoint is None or request.endpoint in public_endpoints:
+        return None
+
+    if g.user is None:
+        flash("Sign in to access the advisory tools.", "warning")
+        return redirect(url_for("login"))
+
+    return None
+
+
+@app.after_request
+def prevent_authenticated_page_caching(response):
+    if getattr(g, "user", None) is not None:
+        response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+def save_prediction(kind, input_data, result_data):
+    database = get_db()
+    database.execute(
+        """
+        INSERT INTO predictions
+            (user_id, kind, input_data, result_data, created_at)
+        VALUES (?, ?, ?, ?, ?)
+        """,
+        (
+            g.user["id"],
+            kind,
+            json.dumps(input_data, ensure_ascii=False),
+            json.dumps(result_data, ensure_ascii=False),
+            datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        ),
+    )
+    database.commit()
+
+
+def create_prediction_token(kind, input_data, result_data):
+    serializer = URLSafeTimedSerializer(
+        current_app.secret_key,
+        salt="agriguard-prediction-save",
+    )
+    return serializer.dumps({
+        "user_id": g.user["id"],
+        "kind": kind,
+        "input_data": input_data,
+        "result_data": result_data,
+    })
+
+
+@app.route("/save-prediction", methods=["POST"])
+def save_prediction_route():
+    if not valid_csrf_token():
+        abort(400)
+
+    serializer = URLSafeTimedSerializer(
+        current_app.secret_key,
+        salt="agriguard-prediction-save",
+    )
+    try:
+        snapshot = serializer.loads(
+            request.form.get("result_token", ""),
+            max_age=3600,
+        )
+    except BadSignature:
+        flash(
+            "This result could not be verified or has expired. "
+            "Run the advisory again before saving.",
+            "warning",
+        )
+        return redirect(url_for("dashboard"))
+
+    if (
+        not isinstance(snapshot, dict)
+        or snapshot.get("user_id") != g.user["id"]
+        or snapshot.get("kind") not in {"yield", "disease"}
+        or not isinstance(snapshot.get("input_data"), dict)
+        or not isinstance(snapshot.get("result_data"), dict)
+    ):
+        abort(400)
+
+    try:
+        save_prediction(
+            snapshot["kind"],
+            snapshot["input_data"],
+            snapshot["result_data"],
+        )
+    except sqlite3.Error:
+        current_app.logger.exception("Could not save an advisory result.")
+        flash(
+            "The result could not be saved. Run the advisory again and retry.",
+            "danger",
+        )
+        endpoint = (
+            "yield_prediction"
+            if snapshot["kind"] == "yield"
+            else "disease_risk"
+        )
+        return redirect(url_for(endpoint))
+
+    label = (
+        "Yield estimate"
+        if snapshot["kind"] == "yield"
+        else "Disease-risk assessment"
+    )
+    flash(f"{label} saved to your history.", "success")
+    return redirect(url_for("prediction_history"))
+
+
+@app.cli.command("create-user")
+@click.argument("username")
+@click.option(
+    "--role",
+    type=click.Choice(["farmer", "agricultural_officer"]),
+    default="agricultural_officer",
+    show_default=True,
+)
+@click.password_option()
+def create_user_command(username, role, password):
+    """Create an account privately from the server command line."""
+    if not re.fullmatch(r"[A-Za-z0-9_.-]{3,32}", username):
+        raise click.ClickException(
+            "Username must be 3 to 32 letters, numbers, dots, "
+            "underscores, or hyphens."
+        )
+    if len(password) < 10:
+        raise click.ClickException("Password must be at least 10 characters.")
+
+    try:
+        get_db().execute(
+            """
+            INSERT INTO users (username, password_hash, role, created_at)
+            VALUES (?, ?, ?, ?)
+            """,
+            (
+                username,
+                generate_password_hash(password),
+                role,
+                datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            ),
+        )
+        get_db().commit()
+    except sqlite3.IntegrityError as exc:
+        raise click.ClickException("That username is already in use.") from exc
+
+    click.echo(f"Created {role.replace('_', ' ')} account: {username}")
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if g.user is not None:
+        return redirect(url_for("dashboard"))
+
+    if request.method == "POST":
+        if not valid_csrf_token():
+            abort(400)
+
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+        user = get_db().execute(
+            "SELECT id, username, password_hash, role FROM users "
+            "WHERE username = ?",
+            (username,),
+        ).fetchone()
+
+        if user is None or not check_password_hash(
+            user["password_hash"],
+            password,
+        ):
+            flash("Username or password is incorrect.", "danger")
+        else:
+            session.clear()
+            session["user_id"] = user["id"]
+            flash(f"Welcome back, {user['username']}.", "success")
+            return redirect(url_for("dashboard"))
+
+    return render_template("login.html")
+
+
+@app.route("/register", methods=["GET", "POST"])
+def register():
+    if g.user is not None:
+        return redirect(url_for("dashboard"))
+
+    username = ""
+    if request.method == "POST":
+        if not valid_csrf_token():
+            abort(400)
+
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+        confirmation = request.form.get("confirm_password", "")
+        errors = []
+
+        if not re.fullmatch(r"[A-Za-z0-9_.-]{3,32}", username):
+            errors.append(
+                "Username must be 3 to 32 letters, numbers, dots, "
+                "underscores, or hyphens."
+            )
+        if len(password) < 10:
+            errors.append("Password must be at least 10 characters.")
+        if password != confirmation:
+            errors.append("The passwords do not match.")
+
+        for error in errors:
+            flash(error, "danger")
+
+        if not errors:
+            try:
+                cursor = get_db().execute(
+                    """
+                    INSERT INTO users
+                        (username, password_hash, role, created_at)
+                    VALUES (?, ?, 'farmer', ?)
+                    """,
+                    (
+                        username,
+                        generate_password_hash(password),
+                        datetime.now(timezone.utc).isoformat(
+                            timespec="seconds"
+                        ),
+                    ),
+                )
+                get_db().commit()
+            except sqlite3.IntegrityError:
+                flash("That username is already in use.", "danger")
+            else:
+                session.clear()
+                session["user_id"] = cursor.lastrowid
+                flash("Your farmer account is ready.", "success")
+                return redirect(url_for("dashboard"))
+
+    return render_template("register.html", username=username)
+
+
+@app.route("/logout", methods=["POST"])
+def logout():
+    if not valid_csrf_token():
+        abort(400)
+
+    session.clear()
+    flash("You have been signed out.", "success")
+    return redirect(url_for("home"))
+
+
+@app.route("/prediction-history")
+def prediction_history():
+    rows = get_db().execute(
+        """
+        SELECT id, kind, input_data, result_data, created_at
+        FROM predictions
+        WHERE user_id = ?
+        ORDER BY created_at DESC, id DESC
+        """,
+        (g.user["id"],),
+    ).fetchall()
+    records = [
+        {
+            "id": row["id"],
+            "kind": row["kind"],
+            "inputs": json.loads(row["input_data"]),
+            "result": json.loads(row["result_data"]),
+            "created_at": row["created_at"],
+        }
+        for row in rows
+    ]
+    return render_template("prediction_history.html", records=records)
 
 
 def load_county_reference():
@@ -512,8 +891,12 @@ def yield_prediction():
 
     result = None
     submitted = None
+    result_token = None
 
     if request.method == "POST":
+        if not valid_csrf_token():
+            abort(400)
+
         submitted = {
             "county": request.form.get("county", "").strip(),
             "crop": request.form.get("crop", "").strip(),
@@ -592,6 +975,7 @@ def yield_prediction():
                     defaults=defaults,
                     result=None,
                     submitted=submitted,
+                    result_token=None,
                 )
 
             model_input = pd.DataFrame(
@@ -711,6 +1095,9 @@ def yield_prediction():
                         "warning",
                     )
 
+    if result is not None and result.get("status") == "model":
+        result_token = create_prediction_token("yield", submitted, result)
+
     return render_template(
         "yield_prediction.html",
         counties=counties,
@@ -718,6 +1105,7 @@ def yield_prediction():
         defaults=defaults,
         result=result,
         submitted=submitted,
+        result_token=result_token,
     )
 
 
@@ -744,6 +1132,9 @@ def rainfall_drought():
     result = None
 
     if request.method == "POST":
+        if not valid_csrf_token():
+            abort(400)
+
         form = {
             "county": request.form.get("county", "").strip(),
             "season": request.form.get("season", "").strip(),
@@ -810,8 +1201,12 @@ def disease_risk():
 
     form = None
     result = None
+    result_token = None
 
     if request.method == "POST":
+        if not valid_csrf_token():
+            abort(400)
+
         form = {
             "county": request.form.get("county", "").strip(),
             "crop": request.form.get("crop", "").strip(),
@@ -884,6 +1279,9 @@ def disease_risk():
                     "danger",
                 )
 
+    if result is not None:
+        result_token = create_prediction_token("disease", form, result)
+
     return render_template(
         "disease.html",
         counties=counties,
@@ -892,6 +1290,7 @@ def disease_risk():
         defaults=defaults,
         form=form,
         result=result,
+        result_token=result_token,
     )
 
 

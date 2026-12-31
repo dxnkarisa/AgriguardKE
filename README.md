@@ -10,7 +10,8 @@ A Flask web app that helps explore crop yield, seasonal rainfall and drought, an
 |---|---|---|
 | Yield estimate | Yield in t/ha for 12 crops | Random Forest for maize, historical county average for the rest |
 | Rainfall and drought | Long or short rains estimate, with a drought flag | Linear regression |
-| Disease and pest risk | Concern level and notes for maize, beans and potato | Rule-based, not a trained model |
+| Disease and pest risk | Concern level and notes across supported crops | Weather rules plus an optional RCMRD-trained classifier |
+| Saved results | Keeps selected yield and disease-risk results private to the signed-in user | SQLite |
 
 **Crops:** maize, beans, potato, sorghum, millet, green grams (mung bean), cowpea, sweet potatoes, cassava, wheat, rice and banana.
 
@@ -109,13 +110,24 @@ Retrain after changing `residual_yields.py`, and keep any copy in `agriguardke_f
 python agriguardke_frontend/app.py
 ```
 
+Farmer accounts can be created from the home page. To provision an agricultural officer account privately, run this from the project root; Flask prompts for the password without echoing it:
+
+```bash
+flask --app agriguardke_frontend.app create-user officer1 --role agricultural_officer
+```
+
+Yield and disease-risk results are stored only after the signed-in user selects **Save to history**. The saved-results page is available from the dashboard. Rainfall estimates are not saved in this first increment. The SQLite database is created at `agriguardke_frontend/instance/agriguard.sqlite3`; set `AGRIGUARD_DATABASE` to use another path. User passwords are stored as password hashes, not plaintext.
+
 | Route | Page |
 |---|---|
 | `/` | Home |
+| `/login` | Sign in |
+| `/register` | Create a farmer account |
 | `/dashboard` | Dashboard |
 | `/yield-prediction` | Yield estimate |
 | `/rainfall-drought` | Rainfall and drought |
 | `/disease-risk` | Disease and pest risk |
+| `/prediction-history` | Saved yield and disease-risk results |
 
 ### Optional settings
 
@@ -123,7 +135,8 @@ python agriguardke_frontend/app.py
 |---|---|
 | `PORT` | Port to run on (default 5000) |
 | `FLASK_SECRET_KEY` | Session secret (random if unset) |
-| `AGRIGUARD_ACCESS_USERNAME`, `AGRIGUARD_ACCESS_PASSWORD` | Set both to require a login |
+| `AGRIGUARD_DATABASE` | Optional path for the SQLite database |
+| `AGRIGUARD_ACCESS_USERNAME`, `AGRIGUARD_ACCESS_PASSWORD` | Optional extra HTTP Basic Auth layer for a demo tunnel |
 
 ## Data sources
 

@@ -13,6 +13,7 @@
 
     <div class="split">
         <form method="post" class="box form-card">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <div class="form-card-heading">
                 <span class="step-number">01</span>
                 <p>Choose a county and season</p>

@@ -12,6 +12,7 @@
     <div class="split">
         <div class="yield-input-column">
             <form method="post" class="box form-card">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <div class="form-card-heading">
                     <span class="step-number">01</span>
                     <p>Set the growing context</p>
@@ -66,7 +67,9 @@
                     value="{{ form.get('mean_temp_c', '') if form else '' }}"
                 >
 
-                <button class="btn btn-go">Estimate yield <span aria-hidden="true">↗</span></button>
+                <button class="btn btn-go" type="submit">
+                    Estimate yield <span aria-hidden="true">↗</span>
+                </button>
             </form>
 
             {% if result and result.status == 'model' %}
@@ -163,7 +166,14 @@
                         </div>
                         <p class="note">A visual planning aid for this result. It is not a confidence interval or a national benchmark.</p>
                     </div>
+                {% endif %}
 
+                {% if result.status == 'model' %}
+                    <form method="post" action="{{ url_for('save_prediction_route') }}" class="save-result-form">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="result_token" value="{{ result_token }}">
+                        <button class="btn btn-save" type="submit">Save to history</button>
+                    </form>
                 {% endif %}
             {% else %}
                 <div class="empty-state">
@@ -196,6 +206,7 @@
                 <div class="yield-history-chart">
                     <svg
                         id="yield-history-chart"
+                        data-history-data="yield-history-data"
                         viewBox="0 0 800 320"
                         data-through="{{ result.history_through }}"
                         role="img"

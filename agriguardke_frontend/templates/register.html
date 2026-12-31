@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Create an account | AgriGuardKE{% endblock %}
+
+{% block content %}
+    <section class="auth-layout" aria-labelledby="register-title">
+        <div class="auth-copy">
+            <p class="eyebrow">A personal place for your results</p>
+            <h1 id="register-title">Create your account.</h1>
+            <p>Farmer accounts can use the advisory tools and save selected results to a private history.</p>
+        </div>
+
+        <form method="post" class="box form-card auth-card">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label for="username">Username</label>
+            <input
+                class="form-control"
+                id="username"
+                name="username"
+                type="text"
+                autocomplete="username"
+                minlength="3"
+                maxlength="32"
+                pattern="[A-Za-z0-9_.\-]{3,32}"
+                value="{{ username }}"
+                aria-describedby="username-help"
+                required
+                autofocus
+            >
+            <p class="field-help" id="username-help">Use 3–32 letters, numbers, dots, underscores, or hyphens.</p>
+
+            <label for="password">Password</label>
+            <input
+                class="form-control"
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="new-password"
+                minlength="10"
+                required
+            >
+
+            <label for="confirm-password">Confirm password</label>
+            <input
+                class="form-control"
+                id="confirm-password"
+                name="confirm_password"
+                type="password"
+                autocomplete="new-password"
+                minlength="10"
+                required
+            >
+
+            <button class="btn btn-go" type="submit">Create farmer account</button>
+            <p class="auth-switch">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+        </form>
+    </section>
+{% endblock %}

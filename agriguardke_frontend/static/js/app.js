@@ -361,123 +361,128 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 document.addEventListener('DOMContentLoaded', () => {
-  const chart = document.getElementById('yield-history-chart');
-  const data = document.getElementById('yield-history-data');
-  const tooltip = document.getElementById('yield-history-tooltip');
-  if (!chart || !data || !tooltip) return;
+  document.querySelectorAll('svg[data-history-data]').forEach((chart) => {
+    const data = document.getElementById(chart.dataset.historyData);
+    const tooltip = chart.parentElement.querySelector('.yield-history-tooltip');
+    if (!data || !tooltip) return;
 
-  const points = JSON.parse(data.textContent)
-    .filter((point) => Number.isFinite(point.year) && Number.isFinite(point.yield))
-    .sort((a, b) => a.year - b.year);
-  if (!points.length) return;
+    const points = JSON.parse(data.textContent)
+      .filter((point) => Number.isFinite(point.year) && Number.isFinite(point.yield))
+      .sort((a, b) => a.year - b.year);
+    if (!points.length) return;
 
-  const namespace = 'http://www.w3.org/2000/svg';
-  const width = 800;
-  const height = 320;
-  const margin = { top: 20, right: 26, bottom: 48, left: 70 };
-  const plotWidth = width - margin.left - margin.right;
-  const plotHeight = height - margin.top - margin.bottom;
-  const firstYear = 2020;
-  const lastYear = Math.max(
-    firstYear,
-    points[points.length - 1].year,
-    Number(chart.dataset.through) || firstYear
-  );
-  const highestYield = Math.max(...points.map((point) => point.yield));
-  const desiredMaximum = Math.max(0.1, highestYield * 1.15);
-  const stepMagnitude = 10 ** Math.floor(Math.log10(desiredMaximum / 4));
-  const normalizedStep = desiredMaximum / 4 / stepMagnitude;
-  const niceStep = normalizedStep <= 1 ? 1 : normalizedStep <= 2 ? 2 : normalizedStep <= 5 ? 5 : 10;
-  const yStep = niceStep * stepMagnitude;
-  const yMaximum = Math.ceil(desiredMaximum / yStep) * yStep;
-  const x = (year) => margin.left + (
-    lastYear === firstYear
-      ? plotWidth / 2
-      : ((year - firstYear) / (lastYear - firstYear)) * plotWidth
-  );
-  const y = (value) => margin.top + plotHeight - (value / yMaximum) * plotHeight;
-  const add = (tag, attributes, parent = chart) => {
-    const element = document.createElementNS(namespace, tag);
-    Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, value));
-    parent.append(element);
-    return element;
-  };
+    const namespace = 'http://www.w3.org/2000/svg';
+    const width = 800;
+    const height = 320;
+    const margin = { top: 20, right: 26, bottom: 48, left: 70 };
+    const plotWidth = width - margin.left - margin.right;
+    const plotHeight = height - margin.top - margin.bottom;
+    const firstYear = 2020;
+    const lastYear = Math.max(
+      firstYear,
+      points[points.length - 1].year,
+      Number(chart.dataset.through) || firstYear
+    );
+    const highestYield = Math.max(...points.map((point) => point.yield));
+    const desiredMaximum = Math.max(0.1, highestYield * 1.15);
+    const stepMagnitude = 10 ** Math.floor(Math.log10(desiredMaximum / 4));
+    const normalizedStep = desiredMaximum / 4 / stepMagnitude;
+    const niceStep = normalizedStep <= 1 ? 1 : normalizedStep <= 2 ? 2 : normalizedStep <= 5 ? 5 : 10;
+    const yStep = niceStep * stepMagnitude;
+    const yMaximum = Math.ceil(desiredMaximum / yStep) * yStep;
+    const x = (year) => margin.left + (
+      lastYear === firstYear
+        ? plotWidth / 2
+        : ((year - firstYear) / (lastYear - firstYear)) * plotWidth
+    );
+    const y = (value) => margin.top + plotHeight - (value / yMaximum) * plotHeight;
+    const add = (tag, attributes, parent = chart) => {
+      const element = document.createElementNS(namespace, tag);
+      Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, value));
+      parent.append(element);
+      return element;
+    };
 
-  const defs = add('defs', {});
-  const gradient = add('linearGradient', { id: 'yield-history-fill', x1: '0', x2: '0', y1: '0', y2: '1' }, defs);
-  add('stop', { offset: '0%', 'stop-color': '#70b99a', 'stop-opacity': '.32' }, gradient);
-  add('stop', { offset: '100%', 'stop-color': '#70b99a', 'stop-opacity': '0' }, gradient);
+    const fillId = `yield-history-fill-${chart.id}`;
+    const tooltipId = `yield-history-tooltip-${chart.id}`;
+    tooltip.id = tooltipId;
+    const defs = add('defs', {});
+    const gradient = add('linearGradient', { id: fillId, x1: '0', x2: '0', y1: '0', y2: '1' }, defs);
+    add('stop', { offset: '0%', 'stop-color': '#70b99a', 'stop-opacity': '.32' }, gradient);
+    add('stop', { offset: '100%', 'stop-color': '#70b99a', 'stop-opacity': '0' }, gradient);
 
-  for (let value = 0; value <= yMaximum + yStep / 100; value += yStep) {
-    const position = y(value);
-    add('line', {
-      x1: margin.left, x2: width - margin.right, y1: position, y2: position,
-      class: 'yield-chart-gridline'
+    for (let value = 0; value <= yMaximum + yStep / 100; value += yStep) {
+      const position = y(value);
+      add('line', {
+        x1: margin.left, x2: width - margin.right, y1: position, y2: position,
+        class: 'yield-chart-gridline'
+      });
+      const label = add('text', {
+        x: margin.left - 12, y: position + 4, 'text-anchor': 'end',
+        class: 'yield-chart-axis-label'
+      });
+      label.textContent = String(Number(value.toFixed(4)));
+    }
+
+    for (let year = firstYear; year <= lastYear; year += 1) {
+      const position = x(year);
+      add('line', {
+        x1: position, x2: position, y1: margin.top, y2: height - margin.bottom,
+        class: 'yield-chart-gridline yield-chart-gridline-vertical'
+      });
+      const label = add('text', {
+        x: position, y: height - 17, 'text-anchor': 'middle',
+        class: 'yield-chart-axis-label'
+      });
+      label.textContent = String(year);
+    }
+
+    const segments = [];
+    points.forEach((point, index) => {
+      if (index === 0 || point.year > points[index - 1].year + 1) segments.push([]);
+      segments[segments.length - 1].push(point);
     });
-    const label = add('text', {
-      x: margin.left - 12, y: position + 4, 'text-anchor': 'end',
-      class: 'yield-chart-axis-label'
+    const line = segments.map((segment) => segment.map((point, index) =>
+      `${index ? 'L' : 'M'} ${x(point.year).toFixed(1)} ${y(point.yield).toFixed(1)}`
+    ).join(' ')).join(' ');
+    const baseline = y(0);
+    add('path', {
+      d: segments.map((segment) => {
+        const segmentLine = segment.map((point, index) =>
+          `${index ? 'L' : 'M'} ${x(point.year).toFixed(1)} ${y(point.yield).toFixed(1)}`
+        ).join(' ');
+        return `${segmentLine} L ${x(segment[segment.length - 1].year).toFixed(1)} ${baseline.toFixed(1)} L ${x(segment[0].year).toFixed(1)} ${baseline.toFixed(1)} Z`;
+      }).join(' '),
+      class: 'yield-chart-area',
+      style: `fill: url(#${fillId})`
     });
-    label.textContent = String(Number(value.toFixed(4)));
-  }
+    add('path', { d: line, class: 'yield-chart-line' });
 
-  for (let year = firstYear; year <= lastYear; year += 1) {
-    const position = x(year);
-    add('line', {
-      x1: position, x2: position, y1: margin.top, y2: height - margin.bottom,
-      class: 'yield-chart-gridline yield-chart-gridline-vertical'
+    const showTooltip = (point, circle) => {
+      tooltip.textContent = `${point.year}: ${point.yield.toFixed(2)} t/ha`;
+      tooltip.hidden = false;
+      const bounds = chart.getBoundingClientRect();
+      tooltip.style.left = `${(x(point.year) / width) * bounds.width}px`;
+      tooltip.style.top = `${(y(point.yield) / height) * bounds.height}px`;
+      circle.setAttribute('aria-describedby', tooltipId);
+    };
+    const hideTooltip = (circle) => {
+      tooltip.hidden = true;
+      circle.removeAttribute('aria-describedby');
+    };
+
+    points.forEach((point) => {
+      const circle = add('circle', {
+        cx: x(point.year), cy: y(point.yield), r: 6,
+        class: 'yield-chart-point', tabindex: '0',
+        'aria-label': `${point.year}: ${point.yield.toFixed(2)} tonnes per hectare`
+      });
+      const title = add('title', {}, circle);
+      title.textContent = `${point.year}: ${point.yield.toFixed(2)} t/ha`;
+      circle.addEventListener('pointerenter', () => showTooltip(point, circle));
+      circle.addEventListener('pointerleave', () => hideTooltip(circle));
+      circle.addEventListener('focus', () => showTooltip(point, circle));
+      circle.addEventListener('blur', () => hideTooltip(circle));
     });
-    const label = add('text', {
-      x: position, y: height - 17, 'text-anchor': 'middle',
-      class: 'yield-chart-axis-label'
-    });
-    label.textContent = String(year);
-  }
-
-  const segments = [];
-  points.forEach((point, index) => {
-    if (index === 0 || point.year > points[index - 1].year + 1) segments.push([]);
-    segments[segments.length - 1].push(point);
-  });
-  const line = segments.map((segment) => segment.map((point, index) =>
-    `${index ? 'L' : 'M'} ${x(point.year).toFixed(1)} ${y(point.yield).toFixed(1)}`
-  ).join(' ')).join(' ');
-  const baseline = y(0);
-  add('path', {
-    d: segments.map((segment) => {
-      const segmentLine = segment.map((point, index) =>
-        `${index ? 'L' : 'M'} ${x(point.year).toFixed(1)} ${y(point.yield).toFixed(1)}`
-      ).join(' ');
-      return `${segmentLine} L ${x(segment[segment.length - 1].year).toFixed(1)} ${baseline.toFixed(1)} L ${x(segment[0].year).toFixed(1)} ${baseline.toFixed(1)} Z`;
-    }).join(' '),
-    class: 'yield-chart-area'
-  });
-  add('path', { d: line, class: 'yield-chart-line' });
-
-  const showTooltip = (point, circle) => {
-    tooltip.textContent = `${point.year}: ${point.yield.toFixed(2)} t/ha`;
-    tooltip.hidden = false;
-    const bounds = chart.getBoundingClientRect();
-    tooltip.style.left = `${(x(point.year) / width) * bounds.width}px`;
-    tooltip.style.top = `${(y(point.yield) / height) * bounds.height}px`;
-    circle.setAttribute('aria-describedby', 'yield-history-tooltip');
-  };
-  const hideTooltip = (circle) => {
-    tooltip.hidden = true;
-    circle.removeAttribute('aria-describedby');
-  };
-
-  points.forEach((point) => {
-    const circle = add('circle', {
-      cx: x(point.year), cy: y(point.yield), r: 6,
-      class: 'yield-chart-point', tabindex: '0',
-      'aria-label': `${point.year}: ${point.yield.toFixed(2)} tonnes per hectare`
-    });
-    const title = add('title', {}, circle);
-    title.textContent = `${point.year}: ${point.yield.toFixed(2)} t/ha`;
-    circle.addEventListener('pointerenter', () => showTooltip(point, circle));
-    circle.addEventListener('pointerleave', () => hideTooltip(circle));
-    circle.addEventListener('focus', () => showTooltip(point, circle));
-    circle.addEventListener('blur', () => hideTooltip(circle));
   });
 });
